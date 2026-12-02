@@ -9,11 +9,11 @@ Static demo (HTML, CSS, JS) for the Kyiv barbershop [@barbaron.bc](https://www.i
 - Prices: the Instagram "Price" story (4 barber levels).
 - Address, gift certificate (1500 UAH): Instagram stories.
 - Photos: cropped from Instagram screenshots, in `images/`.
-- Master names: only those mentioned in post captions (Dmytro, Yulia).
+- Master names: none shown for now; cards are labelled by level only.
 
 ## To confirm with the shop
 
-- [ ] Master names and portraits. Only two names are visible; cards show work photos instead of portraits. Two levels have an "Ім'я уточнюється" placeholder.
+- [ ] Master names and portraits. Cards show only the level and a work photo for two of them (no portraits in the screenshots).
 - [ ] Opening hours: "daily 10:00 – 20:00" is a placeholder (`SHOP.hours` in `data.js`). Booking slots run 10:00–19:30 every 30 min.
 - [ ] Telegram link: `t.me/+380677272577` is built from the phone number, a real username is needed.
 - [ ] "Father + son" service: not in the price screenshots, so it is not listed. Add it with a price to `SERVICES` in `data.js`.

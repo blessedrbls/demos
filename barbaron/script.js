@@ -43,9 +43,9 @@
   MASTERS.forEach(m => {
     const card = el("article", "m");
     const photo = el("div", "m-ph");
-    if (m.photo) { const i = new Image(); i.src = m.photo; i.alt = "Робота майстра: " + m.name; i.loading = "lazy"; photo.append(i); }
+    if (m.photo) { const i = new Image(); i.src = m.photo; i.alt = "Робота майстра: " + m.note; i.loading = "lazy"; photo.append(i); }
     else photo.append(el("span", "", "?"));
-    const body = el("div", "m-in", `<span class="m-lv">${m.note}</span><span class="m-name">${m.name}</span><span class="m-from">стрижка від ${SERVICES[0].prices[m.level]} грн</span>`);
+    const body = el("div", "m-in", `<span class="m-lv">Майстер</span><span class="m-name">${m.note}</span><span class="m-from">стрижка від ${SERVICES[0].prices[m.level]} грн</span>`);
     const b = el("button", "btn", "Записатися до майстра"); b.type = "button";
     b.onclick = () => openBooking({ master: m.id });
     body.append(b); card.append(photo, body); grid.append(card);
@@ -101,7 +101,7 @@
     MASTERS.forEach(m => {
       const v = svc.prices[m.level], off = v == null;
       box.append(radio("master", m.id,
-        `<span>${m.name}<small>${m.note}${off ? ", цієї послуги немає в прайсі" : ""}</small></span><span class="p">${off ? "" : money(v)}</span>`,
+        `<span>${m.note}${off ? "<small>цієї послуги немає в прайсі</small>" : ""}</span><span class="p">${off ? "" : money(v)}</span>`,
         st.master === m.id && !off, off, "opt" + (off ? " off" : "")));
     });
   }

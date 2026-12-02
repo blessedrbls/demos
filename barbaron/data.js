@@ -37,10 +37,10 @@ window.SERVICES = [
 
 // photo: null = фото майстра немає на скрінах (плейсхолдер)
 window.MASTERS = [
-  { id: "dmytro", name: "Дмитро",           level: "brand",  photo: "images/cut-4.jpg", note: "Бренд-барбер" },
-  { id: "yulia",  name: "Юлія",             level: "top",    photo: "images/cut-6.jpg", note: "Топ-барбер" },
-  { id: "barber", name: "Ім'я уточнюється", level: "barber", photo: null,               note: "Барбер" },
-  { id: "junior", name: "Ім'я уточнюється", level: "junior", photo: null,               note: "Молодший барбер" }
+  { id: "brand",  name: "",level: "brand",  photo: "images/cut-4.jpg", note: "Бренд-барбер" },
+  { id: "top",    name: "",level: "top",    photo: "images/cut-6.jpg", note: "Топ-барбер" },
+  { id: "barber", name: "", level: "barber", photo: null,               note: "Барбер" },
+  { id: "junior", name: "", level: "junior", photo: null,               note: "Молодший барбер" }
 ];
 
 window.GALLERY = [
