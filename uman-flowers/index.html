@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uman Flowers — свіжі букети в Умані</title>
+  <meta name="description" content="Свіжі букети в Умані. Доставка за годину. Дивіться, що є в наявності сьогодні.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#top">Uman Flowers <span>8</span></a>
+  <a class="topbar__tel" href="tel:+380996517144">+38 099 651 71 44</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">Квіти · Умань</p>
+      <h1>Свіжі букети в Умані. Доставка за годину</h1>
+      <p class="hero__sub">Асортимент оновлюється кожні 2 дні — дивіться, що є в наявності просто зараз.</p>
+      <div class="hero__btns">
+        <a class="btn btn--primary" href="#today">Що є сьогодні</a>
+        <button class="btn btn--ghost" type="button" data-order="">Замовити свій букет</button>
+      </div>
+    </div>
+    <img class="hero__img" src="images/korayini.jpg" alt="Композиція з рожевих троянд і хризантем у коробці">
+  </section>
+
+  <section class="section" id="today">
+    <div class="section__head">
+      <h2>В наявності сьогодні</h2>
+      <span class="badge" id="updated">Оновлено: —</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Фільтр за бюджетом">
+      <button class="chip is-active" type="button" data-filter="all">Усі</button>
+      <button class="chip" type="button" data-filter="lt1000">До 1000 грн</button>
+      <button class="chip" type="button" data-filter="1000-2000">1000–2000 грн</button>
+      <button class="chip" type="button" data-filter="gt2000">2000+ грн</button>
+    </div>
+    <p class="filters__note" id="filterNote" hidden>Букети без вказаної ціни ("ціна за запитом") показано у розділі «Усі».</p>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>У цьому бюджеті зараз нічого немає. Напишіть нам — підберемо букет під вашу суму.</p>
+  </section>
+
+  <section class="section section--soft" id="contacts">
+    <h2>Контакти</h2>
+    <p class="lead">Оберіть квіти у магазині або замовте на доставку / самовивіз: повідомленням в Instagram, дзвінком, у Viber чи Telegram.</p>
+    <div class="contacts">
+      <a class="btn btn--viber" href="viber://chat?number=%2B380996517144">Viber</a>
+      <a class="btn btn--tg" href="https://t.me/+380996517144" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn--ghost" href="tel:+380996517144">Подзвонити</a>
+    </div>
+    <ul class="info">
+      <li><b>Телефон:</b> <a href="tel:+380996517144">+380 99 651 71 44</a></li>
+      <li><b>Адреса:</b> м. Умань, вул. Незалежності 8а, павільйон 8</li>
+      <li><b>Доставка:</b> по Умані та району власним кур'єром, по місту — за 1 годину</li>
+      <li><b>Години роботи:</b> уточнюйте за телефоном</li>
+      <li><b>Instagram:</b> <a href="https://www.instagram.com/_uman_flowers_8/" target="_blank" rel="noopener">@_uman_flowers_8</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Демо-версія</p>
+</footer>
+
+<!-- Модалка замовлення (демо: дані нікуди не відправляються) -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" data-close aria-label="Закрити">×</button>
+
+    <form id="orderForm" novalidate>
+      <h3 id="modalTitle">Замовлення букета</h3>
+
+      <label>Букет
+        <select name="bouquet" id="fBouquet" required></select>
+      </label>
+      <label>Ваше ім'я
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" autocomplete="tel" placeholder="+380" required>
+      </label>
+      <label>Отримувач (ім'я)
+        <input type="text" name="recipient">
+      </label>
+
+      <fieldset>
+        <legend>Отримання</legend>
+        <label class="radio"><input type="radio" name="delivery" value="delivery" checked> Доставка</label>
+        <label class="radio"><input type="radio" name="delivery" value="pickup"> Самовивіз</label>
+      </fieldset>
+      <label id="addrWrap">Адреса доставки
+        <input type="text" name="address" id="fAddress" autocomplete="street-address">
+      </label>
+
+      <div class="row">
+        <label>Дата
+          <input type="date" name="date" id="fDate" required>
+        </label>
+        <label>Час
+          <input type="time" name="time" required>
+        </label>
+      </div>
+
+      <label>Текст листівки
+        <textarea name="card" rows="3"></textarea>
+      </label>
+
+      <p class="form-error" id="formError" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit">Відправити заявку</button>
+      <p class="demo-note">Демо: заявка нікуди не відправляється.</p>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <div class="thanks__icon">✿</div>
+      <h3>Дякуємо! Заявка прийнята</h3>
+      <p>Це демо-версія — дані нікуди не надсилались.</p>
+      <button class="btn btn--primary" type="button" data-close>Закрити</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
