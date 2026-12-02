@@ -60,9 +60,9 @@
   // Список букетів у формі
   select.innerHTML =
     `<option value="">Свій букет / підберіть мені</option>` +
-    inStock.map(b => `<option value="${b.id}">${b.name} — ${b.price != null ? money(b.price) : "ціна за запитом"}</option>`).join("");
+    inStock.map(b => `<option value="${b.id}">${b.name}, ${b.price != null ? money(b.price) : "ціна за запитом"}</option>`).join("");
 
-  // Мінімальна дата — сьогодні
+  // Мінімальна дата: сьогодні
   const dateInput = document.getElementById("fDate");
   dateInput.min = new Date().toISOString().slice(0, 10);
 
@@ -91,7 +91,7 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-  // Відправка (демо — нікуди не надсилається)
+  // Відправка (демо, нікуди не надсилається)
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(form);

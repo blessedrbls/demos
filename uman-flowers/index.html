@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uman Flowers — свіжі букети в Умані</title>
+  <title>Uman Flowers: свіжі букети в Умані</title>
   <meta name="description" content="Свіжі букети в Умані. Доставка за годину. Дивіться, що є в наявності сьогодні.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div class="hero__text">
       <p class="eyebrow">Квіти · Умань</p>
       <h1>Свіжі букети в Умані. Доставка за годину</h1>
-      <p class="hero__sub">Асортимент оновлюється кожні 2 дні — дивіться, що є в наявності просто зараз.</p>
+      <p class="hero__sub">Асортимент оновлюється кожні 2 дні. Дивіться, що є в наявності просто зараз.</p>
       <div class="hero__btns">
         <a class="btn btn--primary" href="#today">Що є сьогодні</a>
         <button class="btn btn--ghost" type="button" data-order="">Замовити свій букет</button>
@@ -34,7 +34,7 @@
   <section class="section" id="today">
     <div class="section__head">
       <h2>В наявності сьогодні</h2>
-      <span class="badge" id="updated">Оновлено: —</span>
+      <span class="badge" id="updated">Оновлено:</span>
     </div>
 
     <div class="filters" role="group" aria-label="Фільтр за бюджетом">
@@ -46,7 +46,7 @@
     <p class="filters__note" id="filterNote" hidden>Букети без вказаної ціни ("ціна за запитом") показано у розділі «Усі».</p>
 
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>У цьому бюджеті зараз нічого немає. Напишіть нам — підберемо букет під вашу суму.</p>
+    <p class="empty" id="empty" hidden>У цьому бюджеті зараз нічого немає. Напишіть нам, підберемо букет під вашу суму.</p>
   </section>
 
   <section class="section section--soft" id="contacts">
@@ -60,7 +60,7 @@
     <ul class="info">
       <li><b>Телефон:</b> <a href="tel:+380996517144">+380 99 651 71 44</a></li>
       <li><b>Адреса:</b> м. Умань, вул. Незалежності 8а, павільйон 8</li>
-      <li><b>Доставка:</b> по Умані та району власним кур'єром, по місту — за 1 годину</li>
+      <li><b>Доставка:</b> по Умані та району власним кур'єром, по місту за 1 годину</li>
       <li><b>Години роботи:</b> уточнюйте за телефоном</li>
       <li><b>Instagram:</b> <a href="https://www.instagram.com/_uman_flowers_8/" target="_blank" rel="noopener">@_uman_flowers_8</a></li>
     </ul>
@@ -117,13 +117,13 @@
 
       <p class="form-error" id="formError" hidden></p>
       <button class="btn btn--primary btn--block" type="submit">Відправити заявку</button>
-      <p class="demo-note">Демо: заявка нікуди не відправляється.</p>
+      <p class="demo-note">Демо: дані з форми не зберігаються і нікуди не передаються.</p>
     </form>
 
     <div class="thanks" id="thanks" hidden>
       <div class="thanks__icon">✿</div>
       <h3>Дякуємо! Заявка прийнята</h3>
-      <p>Це демо-версія — дані нікуди не надсилались.</p>
+      <p>Це демо-версія, дані нікуди не надсилались.</p>
       <button class="btn btn--primary" type="button" data-close>Закрити</button>
     </div>
   </div>
