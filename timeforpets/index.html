@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time for pets - грумінг у Києві</title>
+  <meta name="description" content="Грумінг для собак і котів у Києві. Порахуйте вартість онлайн і запишіться на зручний час. Демо-версія сайту.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#top" aria-label="Time for pets">Time for pets</a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#calc">Ціни</a>
+      <a href="#services">Послуги</a>
+      <a href="#gallery">Роботи</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <button class="btn btn--small" type="button" data-open-booking>Записатися</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow">Грумінг-салон, Київ</p>
+        <h1>Грумінг для собак і котів</h1>
+        <p class="lead">Працюємо без седації, з професійною косметикою і терпінням. Порахуйте приблизну вартість за хвилину, а час ми підтвердимо в Telegram.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#calc">Порахувати вартість</a>
+          <button class="btn btn--ghost" type="button" data-open-booking>Записатися</button>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <img src="images/pomeranian.jpg" alt="Білий шпіц після грумінгу сидить у кріслі" width="800" height="860">
+        <figcaption>Шпіц після комплексу</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--mint" id="calc">
+    <div class="wrap">
+      <h2>Скільки це коштує</h2>
+      <p class="section__lead">Три кроки. Ціна показана "від", точну назве майстер після огляду шерсті.</p>
+
+      <div class="calc">
+        <div class="calc__form">
+          <fieldset class="step">
+            <legend><span class="step__n">1</span> Хто до нас їде</legend>
+            <div class="choice" id="animalChoice" role="radiogroup"></div>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span class="step__n">2</span> Розмір за вагою</legend>
+            <div class="choice choice--sizes" id="sizeChoice" role="radiogroup"></div>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span class="step__n">3</span> Послуга</legend>
+            <div class="choice choice--services" id="serviceChoice" role="radiogroup"></div>
+          </fieldset>
+          <p class="calc__note" id="resultNote"></p>
+        </div>
+
+        <aside class="result" aria-live="polite">
+          <p class="result__label" id="resultLabel">Ваш вибір</p>
+          <p class="result__price"><span id="resultPrice">від 0 грн</span></p>
+          <button class="btn btn--primary btn--block" type="button" id="bookFromCalc">Записатися на цю послугу</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <h2>Послуги</h2>
+      <p class="section__lead">Що входить у кожну послугу.</p>
+      <ol class="svc" id="serviceList"></ol>
+
+      <div class="extras">
+        <h3>Додатково</h3>
+        <dl class="extras__list" id="extrasList"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="gallery">
+    <div class="wrap">
+      <h2>До / після</h2>
+      <p class="section__lead">Улюбленці наших клієнтів після візиту.</p>
+      <div class="gal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="wrap rules">
+      <div>
+        <h2>Як ми працюємо</h2>
+        <p>Усі процедури проходять без седації, приймаємо лише здорових тварин. Ми не працюємо з агресивними собаками, а котів стрижемо за присутності власника.</p>
+        <p>Вартість залежить від ваги, стану шерсті, ковтунів і часу з останнього грумінгу. Тому ми просимо вказати вагу і дату останнього візиту.</p>
+      </div>
+      <div>
+        <h3>Скасування візиту</h3>
+        <ul class="plain">
+          <li>За 24 години і раніше: безкоштовно.</li>
+          <li>Менш ніж за 24 години: 50% вартості.</li>
+          <li>Менш ніж за 3 години або неявка: 100% вартості.</li>
+        </ul>
+        <p class="small">Максимальне запізнення 15 хвилин, потім запис переносимо.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--green" id="contacts">
+    <div class="wrap contacts">
+      <div>
+        <h2>Контакти</h2>
+        <p class="contacts__phone"><a href="tel:+380963134455" id="phoneLink">096 313 44 55</a></p>
+        <div class="contacts__buttons">
+          <a class="btn btn--light" id="viberLink" href="viber://chat?number=%2B380963134455">Viber</a>
+          <a class="btn btn--light" id="tgLink" href="https://t.me/+380963134455" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn--outline-light" id="igLink" href="https://www.instagram.com/time_forpets/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="small">Київ. Адресу підкажемо при записі.</p>
+      </div>
+      <div>
+        <h3>Години роботи</h3>
+        <dl class="hours" id="hoursList"></dl>
+        <button class="btn btn--light" type="button" data-open-booking>Записатися онлайн</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <strong>Демо-версія</strong>
+    <span>Це демонстраційний сайт. Заявки нікуди не надсилаються.</span>
+  </div>
+</footer>
+
+<dialog class="modal" id="bookingModal" aria-labelledby="bookingTitle">
+  <form method="dialog" class="modal__close-form">
+    <button class="modal__close" aria-label="Закрити">Закрити</button>
+  </form>
+
+  <form class="booking" id="bookingForm" novalidate>
+    <h2 id="bookingTitle">Запис на грумінг</h2>
+    <p class="small">Демо: дані нікуди не надсилаються і не зберігаються.</p>
+
+    <div class="grid2">
+      <label>Кличка
+        <input name="pet" required autocomplete="off" placeholder="Бублик">
+      </label>
+      <label>Порода
+        <input name="breed" required autocomplete="off" placeholder="Мальтіпу">
+      </label>
+      <label>Вага, кг
+        <input name="weight" type="number" min="0.5" max="80" step="0.5" required inputmode="decimal" placeholder="6">
+      </label>
+      <label>Послуга
+        <select name="service" id="bookService" required></select>
+      </label>
+      <label>День
+        <input name="day" type="date" required id="bookDay">
+      </label>
+      <label>Бажаний час
+        <select name="time" id="bookTime" required></select>
+      </label>
+      <label>Ім'я власника
+        <input name="owner" required autocomplete="name" placeholder="Олена">
+      </label>
+      <label>Телефон
+        <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+380 ...">
+      </label>
+    </div>
+    <p class="form__error" id="formError" role="alert" hidden>Заповніть усі поля.</p>
+    <button class="btn btn--primary btn--block" type="submit">Надіслати заявку</button>
+  </form>
+
+  <div class="thanks" id="thanks" hidden>
+    <h2>Дякуємо!</h2>
+    <p>Ми підтвердимо час у Telegram.</p>
+    <p class="small" id="thanksSummary"></p>
+    <button class="btn btn--primary" type="button" id="thanksClose">Готово</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
