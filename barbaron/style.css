@@ -140,7 +140,7 @@ label.f input:focus{outline:2px solid var(--brass)}
 @media (min-width:760px){
   .nav{display:flex}
   .tabs{grid-template-columns:repeat(4,1fr)}
-  .masters{grid-template-columns:repeat(4,1fr)}
+  .masters{grid-template-columns:repeat(2,1fr);max-width:640px}
   .gallery{columns:3;column-gap:12px}
   .gallery img{margin-bottom:12px}
   .contacts{grid-template-columns:1fr 1.2fr;align-items:stretch}

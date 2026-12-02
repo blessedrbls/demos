@@ -1,7 +1,6 @@
 (function () {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("empty");
-  const note = document.getElementById("filterNote");
   const modal = document.getElementById("modal");
   const form = document.getElementById("orderForm");
   const thanks = document.getElementById("thanks");
@@ -44,7 +43,6 @@
         </div>
       </article>`).join("");
     empty.hidden = list.length > 0;
-    note.hidden = filter === "all";
   }
 
   // Фільтри

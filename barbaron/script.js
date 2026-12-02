@@ -40,7 +40,7 @@
     return Math.min(...nums);
   }
   const grid = $("#mastersGrid");
-  MASTERS.forEach(m => {
+  MASTERS.filter(m => m.photo).forEach(m => {
     const card = el("article", "m");
     const photo = el("div", "m-ph");
     if (m.photo) { const i = new Image(); i.src = m.photo; i.alt = "Робота майстра: " + m.note; i.loading = "lazy"; photo.append(i); }
