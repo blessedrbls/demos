@@ -1,35 +1,28 @@
-# BARBARON: демо-сайт барбершопу
+# BARBARON: barbershop demo site
 
-Неофіційний демо-сайт для Instagram-акаунта [@barbaron.bc](https://www.instagram.com/barbaron.bc/) (Київ, вул. В'ячеслава Чорновола, 25). Статичний сайт без збірки: `index.html`, `style.css`, `script.js`, `data.js`. Мова: українська. Готовий до GitHub Pages.
+Live site: https://blessedrbls.github.io/demos/barbaron/
 
-Це демо. Форма запису нікуди не відправляє дані, відгуків на сайті немає.
+Static demo (HTML, CSS, JS) for the Kyiv barbershop [@barbaron.bc](https://www.instagram.com/barbaron.bc/) (Chornovola St, 25). The site is in Ukrainian. The booking form sends nothing anywhere, and there are no reviews.
 
-## Що взято зі скрінів Instagram
+## Source of content
 
-- Ціни: сторіс "Price" (4 рівні майстрів: молодший барбер, барбер, топ-барбер, бренд-барбер).
-- Адреса: сторіс "Як нас знайти".
-- Подарунковий сертифікат 1500 грн: сторіс із сертифікатами.
-- Фото робіт та інтер'єру обрізані без інтерфейсу Instagram, лежать у `images/`.
-- Імена майстрів: тільки з підписів до публікацій ("бренд-барбер Дмитро", "топ-барбер Юлія").
+- Prices: the Instagram "Price" story (4 barber levels).
+- Address, gift certificate (1500 UAH): Instagram stories.
+- Photos: cropped from Instagram screenshots, in `images/`.
+- Master names: only those mentioned in post captions (Dmytro, Yulia).
 
-## Що треба уточнити в барбершопу
+## To confirm with the shop
 
-- [ ] Імена і фото майстрів. Імена тільки двох майстрів видно в підписах (Дмитро, Юлія), портретів на скрінах немає: у картках стоїть фото їхньої роботи. Для рівнів "Барбер" і "Молодший барбер" імена невідомі, стоїть плейсхолдер "Ім'я уточнюється".
-- [ ] Години роботи: "щодня 10:00 – 20:00" це плейсхолдер (`SHOP.hours` у `data.js`). Слоти запису: 10:00–19:30 кожні 30 хв.
-- [ ] Telegram: посилання `https://t.me/+380677272577` складене з номера, потрібен реальний username або посилання.
-- [ ] Послуга "батько + син": у прайсі на скрінах її немає, тому в списку її нема. Додати разом із ціною в `SERVICES` у `data.js`.
-- [ ] Актуальність цін: прайс зі сторіс від 28 серпня.
-- [ ] Дозвіл власників на використання фото.
-- Зайняті години в модалці запису умовні (генеруються для демо).
+- [ ] Master names and portraits. Only two names are visible; cards show work photos instead of portraits. Two levels have an "Ім'я уточнюється" placeholder.
+- [ ] Opening hours: "daily 10:00 – 20:00" is a placeholder (`SHOP.hours` in `data.js`). Booking slots run 10:00–19:30 every 30 min.
+- [ ] Telegram link: `t.me/+380677272577` is built from the phone number, a real username is needed.
+- [ ] "Father + son" service: not in the price screenshots, so it is not listed. Add it with a price to `SERVICES` in `data.js`.
+- [ ] Prices are from a story dated 28 August; check they are current.
+- [ ] Permission to use the photos.
+- Busy time slots in the booking modal are generated for the demo.
 
-## Де що правити
+## Editing
 
-Усі ціни, майстри, галерея, контакти, години слотів: `data.js`.
+Prices, masters, gallery, contacts and slot settings all live in `data.js`.
 
-## Локальний запуск
-
-```bash
-python3 -m http.server 8000
-```
-
-Папка `in/` (оригінальні скріншоти) не комітиться, див. `.gitignore`.
+Run locally: `python3 -m http.server 8000`
