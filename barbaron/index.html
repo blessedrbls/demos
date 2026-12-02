@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BARBARON, чоловічі стрижки на Чорновола 25, Київ</title>
+<meta name="description" content="Демо-сайт барбершопу BARBARON (@barbaron.bc): чоловічі стрижки, борода, запис онлайн. Київ, вул. Чорновола, 25.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top">BARBARON</a>
+  <nav class="nav" aria-label="Розділи">
+    <a href="#services">Послуги</a>
+    <a href="#masters">Майстри</a>
+    <a href="#gallery">Роботи</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+  <button class="btn btn-sm" data-book>Записатися</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <picture><source media="(min-width:760px)" srcset="images/hero.jpg"><img class="hero-img" src="images/work-1.jpg" alt="Барбер працює в BARBARON" fetchpriority="high"></picture>
+    <div class="hero-in wrap">
+      <p class="eyebrow">Barber club · Київ</p>
+      <h1>BARBARON</h1>
+      <p class="hero-sub">Чоловічі стрижки на Чорновола 25</p>
+      <div class="hero-cta">
+        <button class="btn" data-book>Записатися</button>
+        <a class="btn btn-ghost" href="tel:+380677272577">Подзвонити</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="sec wrap">
+    <h2>Послуги і ціни</h2>
+    <p class="lead">Ціна залежить від рівня майстра. Оберіть рівень.</p>
+    <div class="tabs" role="tablist" id="levelTabs"></div>
+    <ul class="prices" id="priceList"></ul>
+    <p class="gift" id="gift"></p>
+  </section>
+
+  <section id="masters" class="sec sec-alt">
+    <div class="wrap">
+      <h2>Наші майстри</h2>
+      <p class="lead">Імена та фото додамо після уточнення з барбершопом.</p>
+      <div class="masters" id="mastersGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="sec wrap">
+    <h2>Роботи</h2>
+    <div class="gallery" id="galleryGrid"></div>
+    <p class="note">Фото з Instagram @barbaron.bc</p>
+  </section>
+
+  <section id="contacts" class="sec sec-alt">
+    <div class="wrap contacts">
+      <div>
+        <h2>Контакти</h2>
+        <dl class="info">
+          <dt>Адреса</dt><dd id="cAddr"></dd>
+          <dt>Години</dt><dd id="cHours"></dd>
+          <dt>Телефон</dt><dd><a id="cPhone" href="#"></a></dd>
+          <dt>Instagram</dt><dd><a id="cIg" href="#" target="_blank" rel="noopener">@barbaron.bc</a></dd>
+        </dl>
+        <div class="contact-btns">
+          <a class="btn" id="bViber" href="#">Viber</a>
+          <a class="btn btn-ghost" id="bTg" href="#" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="BARBARON на карті" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%92%27%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%B0+%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%BB%D0%B0+25+%D0%9A%D0%B8%D1%97%D0%B2&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <strong>Демо-версія</strong>
+    <span>Неофіційний демо-сайт для @barbaron.bc. Запис не відправляється, відгуків немає.</span>
+  </div>
+</footer>
+
+<dialog id="bookDlg" aria-labelledby="bookTitle">
+  <form id="bookForm" method="dialog" novalidate>
+    <div class="dlg-head">
+      <h2 id="bookTitle">Запис</h2>
+      <button type="button" class="x" id="bookClose" aria-label="Закрити">×</button>
+    </div>
+
+    <div class="dlg-body" id="bookBody">
+      <fieldset><legend>1. Послуга</legend><div class="opts" id="stService"></div></fieldset>
+      <fieldset><legend>2. Майстер</legend><div class="opts" id="stMaster"></div></fieldset>
+      <fieldset><legend>3. День</legend><div class="days" id="stDay"></div></fieldset>
+      <fieldset><legend>4. Час</legend><div class="times" id="stTime"></div>
+        <p class="note">Зайняті години в демо умовні.</p></fieldset>
+      <fieldset><legend>5. Ваші дані</legend>
+        <label class="f">Ім'я<input id="fName" autocomplete="name" required></label>
+        <label class="f">Телефон<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
+      </fieldset>
+      <p class="err" id="bookErr" role="alert"></p>
+    </div>
+
+    <div class="dlg-foot">
+      <div class="sum" id="bookSum">Оберіть послугу</div>
+      <button type="submit" class="btn" id="bookSubmit">Записатися</button>
+    </div>
+
+    <div class="done" id="bookDone" hidden>
+      <h3>Заявку прийнято</h3>
+      <p>Майстер підтвердить у Telegram.</p>
+      <p class="note" id="doneSum"></p>
+      <button type="button" class="btn" id="doneClose">Закрити</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
