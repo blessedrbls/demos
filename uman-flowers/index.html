@@ -7,7 +7,7 @@
   <meta name="description" content="Свіжі букети в Умані. Доставка за годину. Дивіться, що є в наявності сьогодні.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,15 +20,26 @@
 <main id="top">
   <section class="hero">
     <div class="hero__text">
-      <p class="eyebrow">Квіти · Умань</p>
-      <h1>Свіжі букети в Умані. Доставка за годину</h1>
+      <p class="eyebrow">Квітковий магазин · Умань</p>
+      <h1>Свіжі букети в <em>Умані.</em> Доставка за годину</h1>
       <p class="hero__sub">Асортимент оновлюється кожні 2 дні. Дивіться, що є в наявності просто зараз.</p>
       <div class="hero__btns">
         <a class="btn btn--primary" href="#today">Що є сьогодні</a>
         <button class="btn btn--ghost" type="button" data-order="">Замовити свій букет</button>
       </div>
     </div>
-    <img class="hero__img" src="images/korayini.jpg" alt="Композиція з рожевих троянд і хризантем у коробці">
+    <div class="collage" aria-hidden="true">
+      <img class="collage__a" src="images/korayini.jpg" alt="">
+      <img class="collage__b" src="images/bride.jpg" alt="">
+      <img class="collage__c" src="images/pink-bunny.jpg" alt="">
+      <div class="sticker"><b>1</b><span>година<br>доставка</span></div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <p><b>Умань і район</b> власним кур'єром</p>
+    <p><b>Кожні 2 дні</b> нові букети</p>
+    <p><b>Самовивіз</b> вул. Незалежності 8а</p>
   </section>
 
   <section class="section" id="today">
@@ -47,6 +58,15 @@
 
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>У цьому бюджеті зараз нічого немає. Напишіть нам, підберемо букет під вашу суму.</p>
+  </section>
+
+  <section class="section steps">
+    <h2>Як замовити</h2>
+    <ol>
+      <li><span>1</span><p>Оберіть букет з наявних сьогодні або опишіть свій.</p></li>
+      <li><span>2</span><p>Залиште заявку тут, у Viber чи Telegram, або зателефонуйте.</p></li>
+      <li><span>3</span><p>Заберіть у павільйоні або чекайте кур'єра.</p></li>
+    </ol>
   </section>
 
   <section class="section section--soft" id="contacts">

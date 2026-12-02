@@ -28,18 +28,18 @@
 
   function render() {
     const list = inStock.filter(matches);
-    grid.innerHTML = list.map(b => `
-      <article class="card">
-        <img class="card__img" src="${b.image}" alt="${b.name}" loading="lazy">
+    grid.innerHTML = list.map((b, i) => `
+      <article class="card card--${i % 4}">
+        <div class="card__photo">
+          <img class="card__img" src="${b.image}" alt="${b.name}" loading="lazy">
+          ${b.price != null ? `<span class="tag">${money(b.price)}</span>` : `<span class="tag tag--ask">ціна за запитом</span>`}
+        </div>
         <div class="card__body">
           <span class="card__cat">${b.category}</span>
           <h3>${b.name}</h3>
           <p class="card__note">${b.note || ""}</p>
           <div class="card__foot">
-            ${b.price != null
-              ? `<span class="price">${money(b.price)}</span>`
-              : `<span class="price price--ask">ціна за запитом</span>`}
-            <button class="btn btn--primary" type="button" data-order="${b.id}">Замовити</button>
+            <button class="btn btn--primary btn--block" type="button" data-order="${b.id}">Замовити</button>
           </div>
         </div>
       </article>`).join("");
