@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LaVanda, квіткова майстерня в Чернігові</title>
   <meta name="description" content="Букети, весільне оформлення, новорічний і різдвяний декор, майстер-класи. Чернігів, доставка щодня. Замовлення в Telegram.">
-  <meta name="theme-color" content="#6d5a96">
+  <meta name="theme-color" content="#f6f1ea">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a href="#xmas">Новий рік</a>
     <a href="#catalog">Букети</a>
     <a href="#wedding">Весілля</a>
+    <a href="#terms">Умови</a>
     <a href="#contacts">Контакти</a>
   </nav>
   <a class="topbar__tel" href="tel:+380975982095">097 598 20 95</a>
@@ -34,47 +35,44 @@
       <p class="hero__sub">Чернігів, доставка щодня</p>
       <div class="hero__btns">
         <a class="btn btn--primary" href="#catalog">Замовити букет</a>
-        <a class="btn btn--light" href="#wedding">Весільне оформлення</a>
+        <a class="btn btn--ghost" href="#wedding">Весільне оформлення</a>
       </div>
+      <p class="hero__facts">Замовлення з 08:00 до 19:00 без вихідних. Готівка або безготівковий розрахунок.</p>
     </div>
   </section>
 
-  <ul class="strip">
-    <li><b>Доставка щодня</b> по Чернігову</li>
-    <li><b>08:00–19:00</b> приймаємо замовлення без вихідних</li>
-    <li><b>Готівка</b> або безготівковий розрахунок</li>
-  </ul>
-
   <!-- Новий рік і Різдво -->
-  <section class="section section--xmas" id="xmas">
-    <p class="eyebrow">Сезон</p>
-    <h2>Новий рік і Різдво</h2>
-    <p class="section__lead">Новорічні композиції з хвоєю, ягодами й ялинковими кулями, зимові букети та святковий декор для дому, офісу чи входу. Ціну рахуємо під розмір і склад.</p>
+  <section class="section" id="xmas">
+    <div class="head">
+      <p class="eyebrow">Сезон</p>
+      <h2>Новий рік і Різдво</h2>
+      <p class="lead">Новорічні композиції з хвоєю, ягодами й ялинковими кулями, зимові букети та святковий декор для дому, офісу чи входу. Ціну рахуємо під розмір і склад.</p>
+    </div>
 
-    <div class="xmas">
-      <figure class="xmas__item xmas__item--big">
+    <div class="strip-gallery">
+      <figure>
         <img src="images/xmas-red-box.jpg" alt="Новорічна композиція в червоній коробці з хвоєю, ягодами й золотими кулями" loading="lazy">
         <figcaption>Композиція в червоній коробці</figcaption>
       </figure>
-      <figure class="xmas__item">
+      <figure>
         <img src="images/xmas-berries-gold.jpg" alt="Декор з червоних ягід і золотих куль" loading="lazy">
         <figcaption>Ягоди й золоті кулі</figcaption>
       </figure>
-      <figure class="xmas__item">
+      <figure>
         <img src="images/xmas-winter.jpg" alt="Зимова композиція з хвої в кашпо на підставці" loading="lazy">
         <figcaption>Зимова композиція в кашпо</figcaption>
       </figure>
-      <figure class="xmas__item">
+      <figure>
         <img src="images/red-orange.jpg" alt="Зимовий букет з червоною трояндою, ягодами й орхідеями" loading="lazy">
         <figcaption>Зимовий букет з ягодами</figcaption>
       </figure>
-      <figure class="xmas__item">
+      <figure>
         <img src="images/xmas-storefront.jpg" alt="Хвойна гірлянда з червоними кулями над входом" loading="lazy">
         <figcaption>Гірлянда з хвої для входу</figcaption>
       </figure>
     </div>
 
-    <div class="xmas__actions">
+    <div class="actions">
       <button class="btn btn--primary" data-order="Хочу замовити новорічну композицію. Підкажіть, будь ласка, варіанти й ціни.">Замовити композицію</button>
       <button class="btn btn--ghost" data-order="Цікавить новорічний декор (гірлянди, оформлення входу чи приміщення). Підкажіть, будь ласка, умови.">Запитати про декор</button>
     </div>
@@ -92,10 +90,12 @@
   </section>
 
   <!-- Каталог -->
-  <section class="section" id="catalog">
-    <p class="eyebrow">Каталог</p>
-    <h2>Букети та композиції</h2>
-    <p class="section__lead">Ціни на сайті не вказуємо: склад і розмір підбираємо під ваш бюджет. Можна замовити схожий букет або попросити зібрати новий.</p>
+  <section class="section section--alt" id="catalog">
+    <div class="head">
+      <p class="eyebrow">Каталог</p>
+      <h2>Букети та композиції</h2>
+      <p class="lead">Ціни на сайті не вказуємо: склад і розмір підбираємо під ваш бюджет. Можна замовити схожий букет або попросити зібрати новий.</p>
+    </div>
 
     <div class="tabs" role="tablist" aria-label="Тип">
       <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">Усі</button>
@@ -105,85 +105,98 @@
 
     <div class="grid" id="bouquets"></div>
 
-    <div class="custom">
-      <p>Не знайшли потрібний? Напишіть привід, кольори й бюджет, і флорист запропонує варіанти.</p>
-      <button class="btn btn--ghost" data-order="Хочу індивідуальний букет. Привід: ___. Кольори: ___. Бюджет: ___ грн.">Зібрати свій букет</button>
-    </div>
+    <p class="custom">Не знайшли потрібний? Напишіть привід, кольори й бюджет, і флорист запропонує варіанти.
+      <button class="link-btn" data-order="Хочу індивідуальний букет. Привід: ___. Кольори: ___. Бюджет: ___ грн.">Зібрати свій букет</button>
+    </p>
   </section>
 
   <!-- Весілля -->
-  <section class="section section--wedding" id="wedding">
-    <p class="eyebrow">Весілля</p>
-    <h2>Весільне оформлення</h2>
-    <p class="section__lead">Флористика для всього весільного дня в одному стилі.</p>
+  <section class="section" id="wedding">
+    <div class="wedding">
+      <div class="wedding__info">
+        <p class="eyebrow">Весілля</p>
+        <h2>Весільне оформлення</h2>
+        <p class="lead">Флористика для всього весільного дня в одному стилі: букет нареченої та букети для дружок, прикраси для зачіски, бутоньєрка для нареченого, оформлення весільного кортежу, декор бокалів і весільні арки.</p>
 
-    <ul class="services">
-      <li>Букет нареченої та букети для дружок</li>
-      <li>Прикраси для зачіски</li>
-      <li>Бутоньєрка для нареченого</li>
-      <li>Оформлення весільного кортежу</li>
-      <li>Декор бокалів</li>
-      <li>Весільні арки</li>
-    </ul>
+        <div class="gallery">
+          <img src="images/wedding-white.jpg" alt="Білий весільний букет з еустоми й гвоздик, ручка обвита перлами" loading="lazy">
+          <img src="images/wedding-2.jpg" alt="Весільний букет з білих і рожевих квітів" loading="lazy">
+          <img src="images/wedding-1.jpg" alt="Круглий весільний букет з півоніями та трояндами" loading="lazy">
+        </div>
+      </div>
 
-    <div class="gallery">
-      <img src="images/wedding-white.jpg" alt="Білий весільний букет з еустоми й гвоздик, ручка обвита перлами" loading="lazy">
-      <img src="images/wedding-2.jpg" alt="Весільний букет з білих і рожевих квітів" loading="lazy">
-      <img src="images/wedding-1.jpg" alt="Круглий весільний букет з півоніями та трояндами" loading="lazy">
+      <form class="form" id="weddingForm" novalidate>
+        <h3>Заявка на весільне оформлення</h3>
+        <p class="muted">Після відправки відкриється Telegram з готовим текстом заявки.</p>
+        <label>Дата весілля
+          <input type="date" name="date" required>
+        </label>
+        <label>Місце
+          <input type="text" name="place" placeholder="Ресторан, садиба, місто" maxlength="120" required>
+        </label>
+        <label>Кількість гостей
+          <input type="number" name="guests" inputmode="numeric" min="1" max="1000" placeholder="Наприклад, 60" required>
+        </label>
+        <label>Побажання
+          <textarea name="wishes" rows="4" maxlength="800" placeholder="Кольори, стиль, що потрібно оформити"></textarea>
+        </label>
+        <p class="form__err" id="formErr" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">Надіслати заявку в Telegram</button>
+        <p class="form__note">Сайт не зберігає дані з форми: вони лише складаються в текст повідомлення, яке ви самі надсилаєте в Telegram.</p>
+      </form>
     </div>
-
-    <form class="form" id="weddingForm" novalidate>
-      <h3>Заявка на весільне оформлення</h3>
-      <p class="muted">Після відправки відкриється Telegram з готовим текстом заявки.</p>
-      <label>Дата весілля
-        <input type="date" name="date" required>
-      </label>
-      <label>Місце
-        <input type="text" name="place" placeholder="Ресторан, садиба, місто" maxlength="120" required>
-      </label>
-      <label>Кількість гостей
-        <input type="number" name="guests" inputmode="numeric" min="1" max="1000" placeholder="Наприклад, 60" required>
-      </label>
-      <label>Побажання
-        <textarea name="wishes" rows="4" maxlength="800" placeholder="Кольори, стиль, що потрібно оформити"></textarea>
-      </label>
-      <p class="form__err" id="formErr" role="alert" hidden></p>
-      <button class="btn btn--primary btn--block" type="submit">Надіслати заявку в Telegram</button>
-    </form>
   </section>
 
-  <!-- Доставка -->
-  <section class="section" id="delivery">
-    <p class="eyebrow">Доставка й оплата</p>
-    <h2>Як працює замовлення</h2>
-    <div class="steps">
-      <div class="step">
-        <h3>Замовлення</h3>
-        <p>Приймаємо з 08:00 до 19:00, без вихідних. Замовлення береться в роботу після повної передоплати.</p>
-      </div>
-      <div class="step">
-        <h3>Доставка</h3>
-        <p>Щодня по місту. Мінімальний час доставки 3 години після оплати. Вартість по місту фіксована, по області уточнюємо.</p>
-      </div>
-      <div class="step">
-        <h3>Додатково</h3>
-        <p>Доставка-сюрприз, доставка в точний час (±30 хвилин) і фото-звіт: кур'єр фотографує отримувача з букетом.</p>
-      </div>
+  <!-- Умови -->
+  <section class="section section--alt" id="terms">
+    <div class="head">
+      <p class="eyebrow">Доставка й умови</p>
+      <h2>Як працює замовлення</h2>
     </div>
-    <p class="note">Квіти свіжі, але кожен букет збирається вручну: до 30% квітів можуть бути замінені на схожі, колір пакування може відрізнятися від фото.</p>
+
+    <dl class="facts">
+      <div><dt>Прийом замовлень</dt><dd>З 08:00 до 19:00, без вихідних.</dd></div>
+      <div><dt>Оплата</dt><dd>Повна передоплата, готівка або безготівковий розрахунок.</dd></div>
+      <div><dt>Доставка</dt><dd>Щодня по місту, не раніше ніж через 3 години після оплати. По місту вартість фіксована, по області уточнюємо.</dd></div>
+      <div><dt>Додаткові послуги</dt><dd>Доставка-сюрприз, доставка в точний час (±30 хвилин), фото-звіт з отримувачем.</dd></div>
+    </dl>
+
+    <div class="terms">
+      <details>
+        <summary>Оформлення й оплата</summary>
+        <p>Замовлення вважається оформленим, коли ви вказали повні дані отримувача й контакти. У роботу воно йде після 100% передоплати. Деякі платіжні системи беруть комісію, вона додається до суми. За доставку додаткових товарів (цукерки, іграшки) може бути окрема плата.</p>
+      </details>
+      <details>
+        <summary>Доставка</summary>
+        <p>Доставляємо в обраний інтервал, не коротший за 3 години. Перед доставкою логіст зв'язується з отримувачем; якщо отримувач відмовляється прийняти замовлення, воно призупиняється і ми повідомляємо вас. У святкові дні доставка може тривати до 6 годин, у негоду чи затори можлива затримка до 6 годин.</p>
+        <p>Доставка-сюрприз: кур'єр не дзвонить заздалегідь і їде за вказаною адресою. Доставка в точний час: з похибкою до 30 хвилин. Фото-звіт: кур'єр фотографує отримувача з букетом, а якщо той відмовляється, ви отримаєте фото букета.</p>
+      </details>
+      <details>
+        <summary>Якість і заміни</summary>
+        <p>Квіти свіжі, кожен букет збирається вручну, тому він може відрізнятися від фото: до 30% квітів можуть бути замінені на схожі без погодження, колір пакування теж може бути іншим.</p>
+      </details>
+      <details>
+        <summary>Скарги й повернення</summary>
+        <p>Живі квіти за законом не підлягають обміну чи поверненню (ст. 9 Закону «Про захист прав споживачів»). Але майстерня може замінити букет або повернути кошти повністю чи частково.</p>
+        <p>Скаргу на якість приймаємо протягом 1 години після доставки, обов'язково з фото. Розглядаємо до 12 годин, повертаємо кошти протягом 3 днів після рішення, комісію платіжної системи сплачує клієнт. Якщо ми не змогли зв'язатися з отримувачем: повне повернення, поки квіти не закуплені, і до 75%, якщо букет уже зібраний.</p>
+        <p>У святкові дні (14 лютого, 8 березня, День матері, 31 грудня) замовлення збираються заздалегідь, тому повне повернення майже не розглядається.</p>
+      </details>
+    </div>
   </section>
 
   <!-- Контакти -->
-  <section class="section section--contacts" id="contacts">
-    <p class="eyebrow">Контакти</p>
-    <h2>Зв'язатися з нами</h2>
-    <p class="section__lead">Чернігів. Пишіть у зручний месенджер або телефонуйте.</p>
-    <div class="contacts">
-      <a class="contact" href="tel:+380975982095"><span>Телефон</span><b>097 598 20 95</b></a>
-      <a class="contact" href="viber://chat?number=%2B380975982095"><span>Viber</span><b>097 598 20 95</b></a>
-      <a class="contact" href="https://t.me/+380975982095" target="_blank" rel="noopener"><span>Telegram</span><b>Написати</b></a>
-      <a class="contact" href="https://www.instagram.com/lavanda_chernihiv/" target="_blank" rel="noopener"><span>Instagram</span><b>@lavanda_chernihiv</b></a>
+  <section class="section" id="contacts">
+    <div class="head">
+      <p class="eyebrow">Контакти</p>
+      <h2>Зв'язатися з нами</h2>
+      <p class="lead">Чернігів. Пишіть у зручний месенджер або телефонуйте.</p>
     </div>
+    <ul class="contacts">
+      <li><span>Телефон</span><a href="tel:+380975982095">097 598 20 95</a></li>
+      <li><span>Viber</span><a href="viber://chat?number=%2B380975982095">097 598 20 95</a></li>
+      <li><span>Telegram</span><a href="https://t.me/+380975982095" target="_blank" rel="noopener">Написати</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/lavanda_chernihiv/" target="_blank" rel="noopener">@lavanda_chernihiv</a></li>
+    </ul>
   </section>
 
 </main>
@@ -194,7 +207,7 @@
 </footer>
 
 <a class="fab" href="https://t.me/+380975982095" target="_blank" rel="noopener" aria-label="Написати в Telegram">
-  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6Z"/></svg>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6Z"/></svg>
 </a>
 
 <div class="toast" id="toast" role="status" hidden></div>

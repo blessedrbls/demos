@@ -29,7 +29,7 @@ grid.innerHTML = items.map((b) => `
     <div class="card__body">
       <h3>${b.name}</h3>
       <p class="card__price">Ціна за запитом</p>
-      <button class="btn btn--primary btn--block" data-order="Хочу замовити «${b.name}». Підкажіть, будь ласка, ціну та коли можлива доставка.">Замовити</button>
+      <button class="btn btn--ghost btn--block" data-order="Хочу замовити «${b.name}». Підкажіть, будь ласка, ціну та коли можлива доставка.">Замовити</button>
     </div>
   </article>`).join("");
 
