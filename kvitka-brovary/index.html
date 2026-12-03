@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kvitka — студія квітів у Броварах</title>
+  <meta name="description" content="Букети, новорічні вінки та майстер-класи з вінків у Броварах. Щодня 09:00–20:00. Замовлення в Telegram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#top">Kvitka<small>студія квітів</small></a>
+  <a class="topbar__tel" href="tel:+380733931010">073 393 10 10</a>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero__img" src="images/hero-chrysanthemum.jpg" alt="Великий букет білих хризантем" fetchpriority="high">
+    <div class="hero__body">
+      <p class="eyebrow">Бровари · щодня 09:00–20:00</p>
+      <h1>Квіти в&nbsp;Броварах</h1>
+      <p class="hero__sub">Букети з троянд, тюльпанів, хризантем і гортензій, новорічні вінки та майстер-класи. Замовлення — одним повідомленням у Telegram.</p>
+      <div class="hero__btns">
+        <a class="btn btn--primary" href="#catalog">Обрати букет</a>
+        <a class="btn btn--ghost" href="#workshop">Записатись на майстер-клас</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <p><b>Швидка доставка</b> по Броварах</p>
+    <p><b>Свіжі квіти</b> щодня</p>
+    <p><b>09:00–20:00</b> без вихідних</p>
+  </div>
+
+  <!-- Catalog -->
+  <section class="section" id="catalog">
+    <p class="eyebrow">Каталог</p>
+    <h2>Букети</h2>
+    <p class="section__lead">Ціни на букети уточнюємо в повідомленні: склад і розмір можна змінити під ваш бюджет.</p>
+    <div class="grid" id="bouquets"></div>
+
+    <article class="stem">
+      <img src="images/avalanche.jpg" alt="Білі троянди Аваланч" loading="lazy">
+      <div class="stem__body">
+        <p class="eyebrow">Поштучно</p>
+        <h3>Троянда Аваланч</h3>
+        <ul class="stem__prices">
+          <li><span>40 см</span><b>45 грн/шт</b></li>
+          <li><span>60 см</span><b>58 грн/шт</b></li>
+        </ul>
+        <button class="btn btn--primary btn--block" data-order="Хочу замовити троянди Аваланч поштучно. Висота: ___ см, кількість: ___ шт.">Замовити поштучно</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Wreaths -->
+  <section class="section section--dark" id="wreaths">
+    <p class="eyebrow">Сезон</p>
+    <h2>Новорічні вінки</h2>
+    <p class="section__lead">Збираємо новорічні вінки під замовлення — на двері чи на святковий стіл, у кольорах, які ви оберете.</p>
+    <div class="wreath">
+      <div class="wreath__ring" aria-hidden="true"></div>
+      <div class="wreath__body">
+        <p>Розмір, кольори й декор узгоджуємо в чаті. Фото готових вінків — в Instagram.</p>
+        <p class="price">Ціна за запитом</p>
+        <button class="btn btn--gold btn--block" data-order="Хочу замовити новорічний вінок. Розмір: ___, кольори: ___, на коли: ___.">Замовити вінок</button>
+        <a class="btn btn--line btn--block" href="https://www.instagram.com/kvitka.brovary/" target="_blank" rel="noopener">Дивитись в Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop -->
+  <section class="section section--soft" id="workshop">
+    <p class="eyebrow">Майстер-клас</p>
+    <h2>Збираємо новорічний вінок разом</h2>
+    <div class="workshop">
+      <div>
+      <ul class="workshop__list">
+        <li>Флорист покаже, як зібрати новорічний вінок своїми руками.</li>
+        <li>Можна прийти самостійно, з подругою або компанією — вкажіть кількість людей.</li>
+        <li>Тривалість, матеріали та вільні дати підкажемо в Telegram.</li>
+      </ul>
+      <p class="price">Ціна та вільні дати — за запитом</p>
+      </div>
+
+      <form class="form" id="workshopForm" novalidate>
+        <label>Ваше ім'я
+          <input type="text" name="name" autocomplete="given-name" required>
+        </label>
+        <label>Кількість людей
+          <input type="number" name="people" min="1" max="20" value="1" inputmode="numeric" required>
+        </label>
+        <label>Бажана дата
+          <input type="date" name="date" required>
+        </label>
+        <p class="form__err" id="formErr" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">Записатись у Telegram</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <p class="eyebrow">Відгуки</p>
+    <h2>Що пишуть клієнти</h2>
+    <div class="reviews">
+      <blockquote>«Квіти неймовірні, дякуємо Вам за швидку доставку та свіжі квіти»</blockquote>
+      <blockquote>«Дякую за швидку доставку, букет дуже сподобався)»</blockquote>
+      <figure class="reviews__photo">
+        <img src="images/review-tulips.jpg" alt="Відгук клієнтки з букетом тюльпанів" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="section section--dark" id="contacts">
+    <p class="eyebrow">Контакти</p>
+    <h2>Бровари</h2>
+    <dl class="contacts">
+      <div><dt>Телефон</dt><dd><a href="tel:+380733931010">073 393 10 10</a></dd></div>
+      <div><dt>Години роботи</dt><dd>Щодня 09:00–20:00</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kvitka.brovary/" target="_blank" rel="noopener">@kvitka.brovary</a></dd></div>
+    </dl>
+    <div class="contacts__btns">
+      <a class="btn btn--tg" href="https://t.me/+380733931010" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn--viber" href="viber://chat?number=%2B380733931010">Viber</a>
+      <a class="btn btn--line" href="tel:+380733931010">Подзвонити</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Демо-версія</p>
+  <p>Kvitka · студія квітів · Бровари</p>
+</footer>
+
+<a class="fab" href="https://t.me/+380733931010" target="_blank" rel="noopener" aria-label="Написати в Telegram">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
+</a>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
