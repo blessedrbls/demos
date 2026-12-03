@@ -3,4 +3,5 @@
 - [BARBARON barbershop](https://blessedrbls.github.io/demos/barbaron/)
 - [Uman Flowers](https://blessedrbls.github.io/demos/uman-flowers/)
 - [Time for pets grooming](https://blessedrbls.github.io/demos/timeforpets/)
+- [Kvitka Brovary flower studio](https://blessedrbls.github.io/demos/kvitka-brovary/)
 - [LaVanda flower workshop](https://blessedrbls.github.io/demos/lavanda/)
