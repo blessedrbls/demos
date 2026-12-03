@@ -46,7 +46,7 @@ function openTelegram(text) {
   const msg = `Вітаю! ${text}`;
   try { navigator.clipboard?.writeText(msg).catch(() => {}); } catch (e) {}
   window.open(`${TG}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  showToast("Відкриваємо Telegram. Текст замовлення скопійовано — вставте, якщо поле порожнє.");
+  showToast("Відкриваємо Telegram. Текст замовлення скопійовано: вставте його, якщо поле порожнє.");
 }
 
 document.addEventListener("click", (e) => {

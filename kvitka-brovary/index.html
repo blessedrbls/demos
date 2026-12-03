@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kvitka — студія квітів у Броварах</title>
+  <title>Kvitka, студія квітів у Броварах</title>
   <meta name="description" content="Букети, новорічні вінки та майстер-класи з вінків у Броварах. Щодня 09:00–20:00. Замовлення в Telegram.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
     <div class="hero__body">
       <p class="eyebrow">Бровари · щодня 09:00–20:00</p>
       <h1>Квіти в&nbsp;Броварах</h1>
-      <p class="hero__sub">Букети з троянд, тюльпанів, хризантем і гортензій, новорічні вінки та майстер-класи. Замовлення — одним повідомленням у Telegram.</p>
+      <p class="hero__sub">Букети з троянд, тюльпанів, хризантем і гортензій, новорічні вінки та майстер-класи. Замовити можна одним повідомленням у Telegram.</p>
       <div class="hero__btns">
         <a class="btn btn--primary" href="#catalog">Обрати букет</a>
         <a class="btn btn--ghost" href="#workshop">Записатись на майстер-клас</a>
@@ -64,11 +64,11 @@
   <section class="section section--dark" id="wreaths">
     <p class="eyebrow">Сезон</p>
     <h2>Новорічні вінки</h2>
-    <p class="section__lead">Збираємо новорічні вінки під замовлення — на двері чи на святковий стіл, у кольорах, які ви оберете.</p>
+    <p class="section__lead">Збираємо новорічні вінки під замовлення: на двері чи на святковий стіл, у кольорах, які ви оберете.</p>
     <div class="wreath">
       <div class="wreath__ring" aria-hidden="true"></div>
       <div class="wreath__body">
-        <p>Розмір, кольори й декор узгоджуємо в чаті. Фото готових вінків — в Instagram.</p>
+        <p>Розмір, кольори й декор узгоджуємо в чаті. Фото готових вінків дивіться в Instagram.</p>
         <p class="price">Ціна за запитом</p>
         <button class="btn btn--gold btn--block" data-order="Хочу замовити новорічний вінок. Розмір: ___, кольори: ___, на коли: ___.">Замовити вінок</button>
         <a class="btn btn--line btn--block" href="https://www.instagram.com/kvitka.brovary/" target="_blank" rel="noopener">Дивитись в Instagram</a>
@@ -77,17 +77,14 @@
   </section>
 
   <!-- Workshop -->
-  <section class="section section--soft" id="workshop">
+  <section class="section section--green" id="workshop">
     <p class="eyebrow">Майстер-клас</p>
     <h2>Збираємо новорічний вінок разом</h2>
     <div class="workshop">
-      <div>
-      <ul class="workshop__list">
-        <li>Флорист покаже, як зібрати новорічний вінок своїми руками.</li>
-        <li>Можна прийти самостійно, з подругою або компанією — вкажіть кількість людей.</li>
-        <li>Тривалість, матеріали та вільні дати підкажемо в Telegram.</li>
-      </ul>
-      <p class="price">Ціна та вільні дати — за запитом</p>
+      <div class="workshop__text">
+        <p>Флорист покаже, як зібрати новорічний вінок своїми руками. Приходьте самі, з подругою або компанією, тільки вкажіть у формі, скільки вас буде.</p>
+        <p>Тривалість, матеріали та вільні дати підкажемо в Telegram.</p>
+        <p class="price">Ціна та вільні дати за запитом</p>
       </div>
 
       <form class="form" id="workshopForm" novalidate>
@@ -102,6 +99,7 @@
         </label>
         <p class="form__err" id="formErr" role="alert" hidden></p>
         <button class="btn btn--primary btn--block" type="submit">Записатись у Telegram</button>
+        <p class="form__note">Сайт нічого не зберігає і нікуди не надсилає. Ім'я, кількість людей і дата лише підставляються в повідомлення, яке ви самі відправляєте нам у Telegram.</p>
       </form>
     </div>
   </section>
@@ -111,8 +109,10 @@
     <p class="eyebrow">Відгуки</p>
     <h2>Що пишуть клієнти</h2>
     <div class="reviews">
-      <blockquote>«Квіти неймовірні, дякуємо Вам за швидку доставку та свіжі квіти»</blockquote>
-      <blockquote>«Дякую за швидку доставку, букет дуже сподобався)»</blockquote>
+      <div class="reviews__quotes">
+        <blockquote>Квіти неймовірні, дякуємо Вам за швидку доставку та свіжі квіти<cite>з повідомлень клієнтів, листопад 2025</cite></blockquote>
+        <blockquote>Дякую за швидку доставку, букет дуже сподобався)<cite>з повідомлень клієнтів, жовтень 2025</cite></blockquote>
+      </div>
       <figure class="reviews__photo">
         <img src="images/review-tulips.jpg" alt="Відгук клієнтки з букетом тюльпанів" loading="lazy">
       </figure>
