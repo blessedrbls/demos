@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept Beauty Space, салон краси у Вишневому</title>
+  <meta name="description" content="Манікюр, подологія, волосся, брови й макіяж у Вишневому: ЖК «Акварелі 2», вул. Першотравнева, 24а. Запис у Telegram. Демо-версія сайту.">
+  <meta name="theme-color" content="#1f3a2c">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#top">Concept</a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#prices">Ціни</a>
+      <a href="#works">Роботи</a>
+      <a href="#booking">Запис</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__text">
+      <h1><span>Concept —</span> beauty-простір у&nbsp;Вишневому</h1>
+      <p>Манікюр, подологія, перукар, брови й макіяж у ЖК «Акварелі 2». Щодня з 9:00 до 20:00.</p>
+      <a class="btn btn--pink" href="#booking">Записатись</a>
+    </div>
+    <img class="hero__img" src="images/hero.jpg" width="1000" height="1114" fetchpriority="high" alt="Візажист працює з клієнткою біля дзеркала з лампами в салоні Concept">
+  </section>
+
+  <section class="section" id="prices">
+    <div class="wrap">
+      <h2>Прайс</h2>
+      <div class="chips" role="tablist" aria-label="Категорії послуг">
+        <button type="button" role="tab" id="tab-nails" aria-controls="panel-nails" aria-selected="true">Манікюр</button>
+        <button type="button" role="tab" id="tab-feet" aria-controls="panel-feet" aria-selected="false" tabindex="-1">Подологія</button>
+        <button type="button" role="tab" id="tab-hair" aria-controls="panel-hair" aria-selected="false" tabindex="-1">Волосся</button>
+        <button type="button" role="tab" id="tab-brows" aria-controls="panel-brows" aria-selected="false" tabindex="-1">Брови</button>
+        <button type="button" role="tab" id="tab-makeup" aria-controls="panel-makeup" aria-selected="false" tabindex="-1">Макіяж</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-nails" aria-labelledby="tab-nails" data-title="Манікюр">
+        <img class="panel__img" src="images/nails-red.jpg" width="624" height="770" loading="lazy" alt="Червоний манікюр поруч із палітрою відтінків">
+        <div>
+          <h3>Манікюр</h3>
+          <ul>
+            <li class="row" data-service="Манікюр"><span class="row__name">Манікюр</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Френч"><span class="row__name">Френч</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Манікюр + педикюр + брови"><span class="row__name">Манікюр + педикюр + брови<small>1,5 години на все</small></span><span class="row__price">ціна від — уточнюйте</span></li>
+          </ul>
+          <a class="btn btn--green" href="#booking" data-book="nails">Записатись</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-feet" aria-labelledby="tab-feet" data-title="Подологія">
+        <img class="panel__img" src="images/podology.jpg" width="1000" height="974" loading="lazy" alt="Подолог у рукавичках обробляє стопу">
+        <div>
+          <h3>Подологія</h3>
+          <p class="panel__note">Подолог працює зі стопами й нігтями, коли є біль або дискомфорт, і для профілактики.</p>
+          <ul>
+            <li class="row" data-service="Врослі нігті"><span class="row__name">Врослі нігті</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Мозолі й натоптиші"><span class="row__name">Мозолі й натоптиші</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Тріщини"><span class="row__name">Тріщини</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Зміна кольору чи форми нігтів"><span class="row__name">Зміна кольору чи форми нігтів</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Педикюр"><span class="row__name">Педикюр</span><span class="row__price">ціна від — уточнюйте</span></li>
+          </ul>
+          <a class="btn btn--green" href="#booking" data-book="feet">Записатись</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-hair" aria-labelledby="tab-hair" data-title="Волосся">
+        <img class="panel__img" src="images/hair-curls.jpg" width="622" height="768" loading="lazy" alt="Довге каштанове волосся, укладене хвилями">
+        <div>
+          <h3>Волосся</h3>
+          <ul>
+            <li class="row" data-service="Стрижка"><span class="row__name">Стрижка</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Фарбування"><span class="row__name">Фарбування</span><span class="row__price">ціна від — уточнюйте</span></li>
+          </ul>
+          <a class="btn btn--green" href="#booking" data-book="hair">Записатись</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-brows" aria-labelledby="tab-brows" data-title="Брови">
+        <img class="panel__img" src="images/brows-eye.jpg" width="440" height="440" loading="lazy" alt="Брова й око зблизька">
+        <div>
+          <h3>Брови</h3>
+          <ul>
+            <li class="row" data-service="Брови"><span class="row__name">Брови</span><span class="row__price">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Нарощування вій"><span class="row__name">Нарощування вій<small>від натурального ефекту до об’єму</small></span><span class="row__price">ціна від — уточнюйте</span></li>
+          </ul>
+          <a class="btn btn--green" href="#booking" data-book="brows">Записатись</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-makeup" aria-labelledby="tab-makeup" data-title="Макіяж">
+        <img class="panel__img" src="images/makeup-process.jpg" width="1000" height="1282" loading="lazy" alt="Візажист робить макіяж клієнтці">
+        <div>
+          <h3>Макіяж</h3>
+          <ul>
+            <li class="row" data-service="Макіяж"><span class="row__name">Макіяж</span><span class="row__price">ціна від — уточнюйте</span></li>
+          </ul>
+          <a class="btn btn--green" href="#booking" data-book="makeup">Записатись</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pink" id="works">
+    <div class="wrap">
+      <h2>Роботи</h2>
+      <div class="chips" role="group" aria-label="Фільтр робіт">
+        <button type="button" data-filter="all" aria-pressed="true">Усі</button>
+        <button type="button" data-filter="nails" aria-pressed="false">Манікюр</button>
+        <button type="button" data-filter="feet" aria-pressed="false">Подологія</button>
+        <button type="button" data-filter="hair" aria-pressed="false">Волосся</button>
+        <button type="button" data-filter="brows" aria-pressed="false">Брови</button>
+        <button type="button" data-filter="makeup" aria-pressed="false">Макіяж</button>
+      </div>
+      <ul class="works" id="worksList">
+        <li data-cat="nails"><img src="images/nails-chrome.jpg" width="622" height="770" loading="lazy" alt="Темний манікюр із металевим блиском"></li>
+        <li data-cat="hair"><img src="images/hair-curls.jpg" width="622" height="768" loading="lazy" alt="Довге каштанове волосся, укладене хвилями"></li>
+        <li data-cat="makeup"><img src="images/makeup-orange.jpg" width="622" height="770" loading="lazy" alt="Яскравий макіяж із зеленими й рожевими тінями"></li>
+        <li data-cat="feet"><img src="images/pedi-blue.jpg" width="622" height="770" loading="lazy" alt="Педикюр із блакитним покриттям"></li>
+        <li data-cat="nails"><img src="images/nails-cherry.jpg" width="1000" height="1264" loading="lazy" alt="Вишневий манікюр із золотими деталями"></li>
+        <li data-cat="brows hair"><img src="images/hair-dark.jpg" width="622" height="768" loading="lazy" alt="Портрет: темні брови й довге гладке волосся"></li>
+        <li data-cat="nails"><img src="images/nails-green.jpg" width="624" height="768" loading="lazy" alt="Світло-зелений манікюр із блиском"></li>
+        <li data-cat="feet"><img src="images/pedi-red.jpg" width="1000" height="1004" loading="lazy" alt="Педикюр із червоним покриттям"></li>
+        <li data-cat="makeup hair"><img src="images/portrait.jpg" width="622" height="768" loading="lazy" alt="Портрет: макіяж у природних тонах і темні локони"></li>
+        <li data-cat="nails"><img src="images/nails-nude.jpg" width="624" height="770" loading="lazy" alt="Довгі нігті в ніжному рожевому відтінку"></li>
+        <li data-cat="brows"><img src="images/brows-eye.jpg" width="440" height="440" loading="lazy" alt="Брова й вії зблизька"></li>
+        <li data-cat="nails"><img src="images/nails-red.jpg" width="624" height="770" loading="lazy" alt="Червоний манікюр поруч із палітрою відтінків"></li>
+        <li data-cat="makeup"><img src="images/makeup-process.jpg" width="1000" height="1282" loading="lazy" alt="Візажист робить макіяж клієнтці"></li>
+        <li data-cat="nails"><img src="images/nails-magazine.jpg" width="622" height="770" loading="lazy" alt="Рожевий манікюр із декором на одному нігті"></li>
+        <li data-cat="feet"><img src="images/podology.jpg" width="1000" height="974" loading="lazy" alt="Подолог обробляє стопу"></li>
+        <li data-cat="hair"><img src="images/guest-mirror.jpg" width="622" height="770" loading="lazy" alt="Зібране волосся з вільними пасмами біля обличчя"></li>
+        <li data-cat="nails"><img src="images/nails-french.jpg" width="1000" height="670" loading="lazy" alt="Френч на мигдалеподібних нігтях"></li>
+        <li data-cat="brows"><img src="images/brows-after.jpg" width="1000" height="566" loading="lazy" alt="Брови й вії після процедури"></li>
+        <li data-cat="feet"><img src="images/pedi-black.jpg" width="1000" height="1060" loading="lazy" alt="Педикюр із чорним покриттям"></li>
+        <li data-cat="nails"><img src="images/nails-plaid.jpg" width="624" height="768" loading="lazy" alt="Короткий бежевий манікюр"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--green" id="booking">
+    <div class="wrap booking">
+      <div>
+        <h2>Запис</h2>
+        <p>Заповніть форму, і відкриється Telegram із готовим текстом. Надішліть його, і салон підтвердить час.</p>
+      </div>
+      <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="service">Послуга</label>
+            <select id="service" name="service" aria-describedby="e-service"><option value="">Оберіть послугу</option></select>
+            <p class="err" id="e-service" aria-live="polite"></p>
+          </div>
+        <div class="pair">
+          <div class="field">
+            <label for="date">День</label>
+            <input id="date" name="date" type="date" aria-describedby="e-date">
+            <p class="err" id="e-date" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="time">Час</label>
+            <select id="time" name="time" aria-describedby="e-time">
+              <option value="">Оберіть час</option>
+              <option>09:00</option>
+              <option>09:30</option>
+              <option>10:00</option>
+              <option>10:30</option>
+              <option>11:00</option>
+              <option>11:30</option>
+              <option>12:00</option>
+              <option>12:30</option>
+              <option>13:00</option>
+              <option>13:30</option>
+              <option>14:00</option>
+              <option>14:30</option>
+              <option>15:00</option>
+              <option>15:30</option>
+              <option>16:00</option>
+              <option>16:30</option>
+              <option>17:00</option>
+              <option>17:30</option>
+              <option>18:00</option>
+              <option>18:30</option>
+              <option>19:00</option>
+              <option>19:30</option>
+            </select>
+            <p class="err" id="e-time" aria-live="polite"></p>
+          </div>
+        </div>
+          <div class="field">
+            <label for="name">Ім’я</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="e-name">
+            <p class="err" id="e-name" aria-live="polite"></p>
+          </div>
+        <button class="btn btn--pink" type="submit">Записатись у Telegram</button>
+        <p class="sent" id="sent" role="status" hidden>Telegram не відкрився? <a id="sentLink" href="https://t.me/+380983205520" target="_blank" rel="noopener">Відкрити чат</a> або зателефонуйте: <a href="tel:+380983205520">098 320 55 20</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="wrap contacts">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p>Вишневе, ЖК «Акварелі 2»,<br>вул. Першотравнева, 24а</p>
+          <p>Щодня з 9:00 до 20:00</p>
+          <a class="tel" href="tel:+380983205520">098 320 55 20</a>
+          <ul class="links">
+            <li><a href="viber://chat?number=%2B380983205520">Viber</a></li>
+            <li><a href="https://t.me/+380983205520" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://www.instagram.com/concept.beautyspace/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </address>
+      </div>
+      <iframe class="map" title="Салон на карті Google: Вишневе, вул. Першотравнева, 24а" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Concept%20Beauty%20Space%2C%20%D0%92%D0%B8%D1%88%D0%BD%D0%B5%D0%B2%D0%B5&amp;hl=uk&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Демо-версія</p>
+    <details>
+      <summary>Конфіденційність</summary>
+      <p>Сайт не зберігає дані з форми. Вони потрапляють лише в текст повідомлення, яке ви самі надсилаєте в Telegram. Карту й шрифти завантажує Google.</p>
+    </details>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
