@@ -1,0 +1,167 @@
+/* Кольори взяті з ігрової кімнати: жовті, сині й червоні мати */
+:root {
+  --yellow: #ffd02e;
+  --blue: #1b4aa0;
+  --red: #d92b3a;
+  --cream: #fff7e1;
+  --paper: #fffdf6;
+  --ink: #1c2440;
+  --line: #d9cda9;
+  --display: "Shantell Sans", "Trebuchet MS", sans-serif;
+  --body: "Golos Text", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 var(--body); }
+img { display: block; max-width: 100%; height: auto; background: var(--line); }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 10.8vw, 4.4rem); line-height: 1; }
+h2 { font-size: clamp(2rem, 8vw, 3.1rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ny :focus-visible, .book__grid > div :focus-visible { outline-color: var(--yellow); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.section { position: relative; padding: 76px 0 64px; }
+.nowrap { white-space: nowrap; }
+.lead { margin-top: 12px; max-width: 56ch; }
+
+/* Зубчастий край мата: колір попередньої секції заходить у наступну */
+.mat {
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='25' viewBox='0 0 72 25'%3E%3Cpath d='M0 0h72v5H49l5 14q1 5-4 5H22q-5 0-4-5l5-14H0z'/%3E%3C/svg%3E");
+  position: absolute; inset: -1px 0 auto; height: 25px;
+  -webkit-mask: var(--tooth) repeat-x 50% 0; mask: var(--tooth) repeat-x 50% 0;
+}
+.mat--yellow { background: var(--yellow); }
+.mat--blue { background: var(--blue); }
+.mat--cream { background: var(--cream); }
+
+.btn {
+  display: inline-block; padding: 14px 22px; border: 0; border-radius: 4px;
+  font: 600 1.05rem/1.25 var(--body); text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn--red { background: var(--red); color: #fff; }
+.btn--yellow { background: var(--yellow); color: var(--ink); }
+.btn--blue { background: var(--blue); color: #fff; }
+.btn--block { width: 100%; }
+.btn:active { transform: translateY(2px); }
+
+/* Шапка */
+.top { position: sticky; top: 0; z-index: 5; background: var(--yellow); }
+.top__row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 56px; }
+.brand { font: 800 1.35rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+.nav { display: none; gap: 24px; }
+.nav a { text-decoration: none; padding: 8px 0; }
+.nav a:hover { text-decoration: underline; }
+.top__tel { font-weight: 600; text-decoration: none; white-space: nowrap; padding: 10px 0; }
+
+/* Перший екран */
+.hero { background: var(--yellow); padding: 20px 0 36px; }
+.hero__grid { display: grid; gap: 28px; }
+.hero__text p { margin: 16px 0 22px; max-width: 34ch; font-size: 1.1rem; }
+.hero__img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; }
+
+/* Новий рік */
+.ny { background: var(--blue); color: #fff; }
+.ny__grid { display: grid; gap: 36px; }
+.ny__text p { margin-top: 14px; max-width: 48ch; }
+.ny .facts { margin: 22px 0 26px; }
+.ny .facts div { border-color: #5b7fc2; }
+.ny .facts dt { color: #d5e1f8; }
+.ny__pics { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: end; }
+
+/* Характеристики */
+.facts { margin: 0; }
+.facts div { display: grid; grid-template-columns: 7.2rem 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.facts dt { color: #555a6e; }
+.facts dd { margin: 0; }
+.facts .price { font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
+
+/* Каталог */
+.cards { margin-top: 28px; }
+.card { break-inside: avoid; margin-bottom: 24px; background: var(--paper); border: 2px solid var(--ink); }
+.card > img { width: 100%; max-height: 290px; object-fit: cover; object-position: 50% 70%; }
+.card > .card__poster { max-height: none; }
+.card__body { padding: 20px 18px 22px; }
+.card .facts { margin: 14px 0 18px; }
+
+/* Персонажі */
+.heroes__title { margin-top: 48px; scroll-margin-top: 24px; }
+.heroes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+.heroes a { display: block; height: 100%; text-decoration: none; font-weight: 600; }
+.heroes img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 8px; }
+.heroes a:hover span { text-decoration: underline; }
+.heroes .heroes__other { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 16px; background: var(--red); color: #fff; }
+.heroes__other strong { font: 800 1.3rem/1.15 var(--display); }
+.heroes__other span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Клуб */
+.club { background: var(--yellow); }
+.club__grid { display: grid; gap: 28px; }
+.club__img { width: 100%; }
+.club h3 { margin-top: 24px; }
+.club p { margin-top: 8px; max-width: 54ch; }
+.pass { width: 100%; margin-top: 18px; border-collapse: collapse; }
+.pass caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.pass th, .pass td { padding: 11px 0; border-top: 2px solid var(--ink); text-align: left; font-weight: 400; vertical-align: baseline; }
+.pass td { text-align: right; font-weight: 600; padding-left: 12px; }
+
+/* Бронювання */
+.book { background: var(--blue); color: #fff; }
+.book__grid { display: grid; gap: 28px; }
+.book__grid > div > p { margin-top: 14px; max-width: 44ch; }
+.form { display: grid; gap: 16px; padding: 20px 16px; background: var(--paper); color: var(--ink); min-width: 0; }
+.form__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; font-weight: 600; min-width: 0; align-content: start; }
+.field input, .field select {
+  width: 100%; min-width: 0; height: 50px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 4px;
+  background: #fff; color: var(--ink); font: 400 17px/1.2 var(--body);
+}
+.field input[type="date"] { -webkit-appearance: none; appearance: none; }
+.field ::placeholder { color: #6b7084; opacity: 1; }
+.form__err { color: #b01525; font-weight: 600; }
+.form__done { padding: 14px; background: var(--cream); border: 2px solid var(--line); min-width: 0; }
+.form__done pre { margin: 12px 0; font: 400 .95rem/1.5 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.form__donebtns { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.form__donebtns a, .form__donebtns button { padding: 8px 0; border: 0; background: none; color: var(--blue); font: 600 1rem/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.form__note { font-size: .92rem; }
+
+/* Контакти */
+.contacts { display: grid; gap: 28px; }
+.facts--big { margin: 18px 0 24px; }
+.map { display: block; width: 100%; height: 360px; border: 2px solid var(--ink); background: var(--line); }
+
+.foot { background: var(--ink); color: #fff; padding: 26px 0 30px; }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.foot p { margin-top: 14px; max-width: 76ch; font-size: .9rem; color: #cdd2e3; }
+
+@media (min-width: 760px) {
+  .wrap { padding: 0 28px; }
+  .section { padding: 104px 0 88px; }
+  .nav { display: flex; }
+  .hero { padding: 36px 0 60px; }
+  .hero__grid { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .hero__text p { font-size: 1.25rem; }
+  .hero__img { aspect-ratio: 624 / 768; max-height: 620px; }
+  .ny__grid { grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .cards { columns: 2; column-gap: 28px; }
+  .card { margin-bottom: 28px; }
+  .card > img { max-height: 440px; }
+  .card__body { padding: 24px 26px 28px; }
+  .heroes { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
+  .club__grid { grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .book__grid { grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .form { padding: 30px; }
+  .contacts { grid-template-columns: 1fr 1.3fr; gap: 56px; }
+  .map { height: 100%; min-height: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active { transform: none; }
+}
