@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROSTIR: fly-йога і стретчинг у Києві</title>
+  <meta name="description" content="Студія PROSTIR у Києві, вул. В'ячеслава Чорновола, 20. Fly-йога, стретчинг, пілатес, TRX. Запис на пробне заняття в Telegram.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#eef3e4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 0c0 36 22 36 22 0' fill='%230b7a52'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">До змісту</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#top" aria-label="PROSTIR, на початок">PROSTIR</a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#directions">Напрями</a>
+      <a href="#schedule">Розклад</a>
+      <a href="#prices">Ціни</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="top__tel" href="tel:+380673373796">067 337 37 96</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero__text">
+      <h1>PROSTIR&nbsp;— <span class="nowrap">fly-йога</span> і&nbsp;стретчинг у&nbsp;Києві</h1>
+      <p class="lead">Групові та персональні тренування для дорослих і дітей на вулиці В'ячеслава Чорновола, 20.</p>
+      <a class="btn" href="#trial">Записатись на пробне</a>
+    </div>
+    <div class="hero__sling">
+      <img src="images/hero.jpg" width="620" height="766" alt="Переворот у зеленому гамаку в залі PROSTIR" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="section wrap" id="directions">
+    <div class="section__head">
+      <h2>Напрями</h2>
+      <p>Вісім напрямів студії. Не знаєте, з чого почати? Напишіть, і вам підкажуть.</p>
+    </div>
+    <ul class="cards" id="cards"></ul>
+    <p class="note">На вивісці студії є ще Yoga, Body Sculpt і Fly Kids. Чи йде на них набір зараз, уточнюйте.</p>
+  </section>
+
+  <section class="section section--tint" id="schedule">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>Розклад тижня</h2>
+        <p>Наведено години занять п'ятниці, 28 квітня 2023 року. Вони могли змінитися, тому актуальний розклад уточнюйте.</p>
+      </div>
+      <div class="filter" id="filter" role="group" aria-label="Фільтр за напрямом"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Дні тижня"></div>
+      <div id="timetable"></div>
+      <p class="sr" id="status" role="status"></p>
+      <p class="note"><a href="https://n803904.alteg.io/" target="_blank" rel="noopener">Онлайн-розклад студії на Altegio</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap prices" id="prices">
+    <div class="section__head">
+      <h2>Ціни</h2>
+      <p>Перед записом уточнюйте актуальну вартість за телефоном або в Telegram.</p>
+    </div>
+    <dl class="price">
+      <div><dt>Групове заняття, 55 хв<small>Ціна за квітень 2023 року, актуальну уточнюйте</small></dt><dd>300 ₴</dd></div>
+      <div><dt>Пробне заняття</dt><dd class="ask">уточнюйте</dd></div>
+      <div><dt>Абонементи</dt><dd class="ask">уточнюйте</dd></div>
+      <div><dt>Персональне тренування</dt><dd class="ask">уточнюйте</dd></div>
+      <div><dt>Програма лояльності<small>Знижки 3, 5, 7 і 10%</small></dt><dd class="ask">умови уточнюйте</dd></div>
+    </dl>
+  </section>
+
+  <section class="section trial" id="trial">
+    <div class="wrap trial__grid">
+      <div>
+        <h2>Запис на пробне</h2>
+        <p>Оберіть напрям і день. Відкриється Telegram із готовим повідомленням для студії, залишиться його надіслати. Час узгодите в чаті.</p>
+      </div>
+      <form id="form" novalidate>
+        <label for="f-dir">Напрям</label>
+        <select id="f-dir" name="dir" required aria-describedby="e-dir"><option value="">Оберіть напрям</option></select>
+        <p class="err" id="e-dir"></p>
+        <label for="f-day">День</label>
+        <select id="f-day" name="day" required aria-describedby="e-day"><option value="">Оберіть день</option></select>
+        <p class="err" id="e-day"></p>
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-name">
+        <p class="err" id="e-name"></p>
+        <button class="btn btn--lime" type="submit">Відкрити Telegram</button>
+        <p class="form__after" id="after" role="status" hidden>Telegram не відкрився? <a id="again" href="https://t.me/+380673373796" target="_blank" rel="noopener">Відкрити ще раз</a> або зателефонуйте: <a href="tel:+380673373796">067 337 37 96</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section wrap contacts" id="contacts">
+    <div class="contacts__info">
+      <h2>Контакти</h2>
+      <address>Київ, вул. В'ячеслава Чорновола, 20<br>2 поверх</address>
+      <ul class="links">
+        <li><span>Телефон</span><a href="tel:+380673373796">067 337 37 96</a></li>
+        <li><span>Telegram</span><a href="https://t.me/+380673373796" target="_blank" rel="noopener">Написати в Telegram</a></li>
+        <li><span>Viber</span><a href="viber://chat?number=%2B380673373796">Написати у Viber</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/prostir_kyiv/" target="_blank" rel="noopener">@prostir_kyiv</a></li>
+        <li><span>Години роботи</span>уточнюйте</li>
+      </ul>
+      <figure>
+        <img src="images/entrance.jpg" width="460" height="260" loading="lazy" alt="Темна вивіска фітнес-студії PROSTIR над входом">
+        <figcaption>Вивіска над входом</figcaption>
+      </figure>
+    </div>
+    <div class="map">
+      <p>Карта завантажується…</p>
+      <iframe title="PROSTIR на карті Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%92%27%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%BB%D0%B0%2C%2020%2C%20%D0%9A%D0%B8%D1%97%D0%B2&amp;hl=uk&amp;z=16&amp;output=embed"></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%92%27%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%BB%D0%B0%2C%2020%2C%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Відкрити в Google Maps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__demo">Демо-версія</p>
+    <details>
+      <summary>Конфіденційність</summary>
+      <p>Сайт не зберігає дані з форми. Ім'я, напрям і день потрапляють лише в текст повідомлення, яке ви самі надсилаєте в Telegram. Карту і шрифти завантажує Google, який може отримати вашу IP-адресу та використати cookie.</p>
+    </details>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
