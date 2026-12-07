@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVOЇ Beauty Studio на Позняках, салон краси в Києві</title>
+  <meta name="description" content="Манікюр, вії, брови і волосся на Позняках: Київ, вул. Ахматової, 32/18. Ціни, роботи і запис у Telegram. Демо-версія сайту.">
+  <meta name="theme-color" content="#e7e4ee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#top" aria-label="SVOЇ, на початок">SVOЇ</a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#prices">Ціни</a>
+      <a href="#works">Роботи</a>
+      <a href="#booking">Запис</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1><span class="hero__name">SVOЇ</span> Beauty Studio на&nbsp;Позняках</h1>
+        <p>Манікюр, вії, брови і волосся в одному салоні на вул. Ахматової, 32/18.</p>
+        <a class="btn btn--yellow" href="#booking">Записатись</a>
+      </div>
+      <img class="hero__img" src="images/hero.jpg" width="628" height="768" fetchpriority="high" alt="Клієнтка з довгим хвилястим волоссям біля вивіски салону з підсвіткою">
+    </div>
+  </section>
+
+  <section class="section section--lilac" id="prices">
+    <div class="wrap">
+      <h2>Ціни</h2>
+      <div class="tabs" role="tablist" aria-label="Категорії послуг">
+        <button type="button" role="tab" id="tab-nails" aria-controls="panel-nails" aria-selected="true">Манікюр</button>
+        <button type="button" role="tab" id="tab-lashes" aria-controls="panel-lashes" aria-selected="false" tabindex="-1">Вії</button>
+        <button type="button" role="tab" id="tab-brows" aria-controls="panel-brows" aria-selected="false" tabindex="-1">Брови</button>
+        <button type="button" role="tab" id="tab-hair" aria-controls="panel-hair" aria-selected="false" tabindex="-1">Волосся</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-nails" aria-labelledby="tab-nails" data-title="Манікюр">
+        <img class="panel__img" src="images/nails-green.jpg" width="628" height="640" loading="lazy" alt="Довгі зелені нігті з глянцевим покриттям">
+        <div class="panel__list">
+          <h3>Комплекси</h3>
+          <ul class="rows">
+            <li class="row" data-service="Манікюр + покриття однотонне + зняття"><span class="row__name">Манікюр + покриття однотонне + зняття</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">1000 грн</span></li>
+            <li class="row" data-service="Манікюр + покриття однотонне"><span class="row__name">Манікюр + покриття однотонне</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">950 грн</span></li>
+            <li class="row" data-service="Педикюр + покриття однотонне + зняття"><span class="row__name">Педикюр + покриття однотонне + зняття</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Педикюр + покриття однотонне"><span class="row__name">Педикюр + покриття однотонне</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <h3>Нарощування нігтів</h3>
+          <ul class="rows">
+            <li class="row" data-service="Нарощування нігтів, 1-2 довжина"><span class="row__name">1-2 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">1400 грн</span></li>
+            <li class="row" data-service="Нарощування нігтів, 3-4 довжина"><span class="row__name">3-4 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">1500 грн</span></li>
+            <li class="row" data-service="Нарощування нігтів, 5-6 довжина"><span class="row__name">5-6 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">1600 грн</span></li>
+            <li class="row" data-service="Корекція нарощених нігтів"><span class="row__name">Корекція</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <h3>Без покриття</h3>
+          <ul class="rows">
+            <li class="row" data-service="Манікюр гігієнічний"><span class="row__name">Манікюр гігієнічний</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Педикюр гігієнічний"><span class="row__name">Педикюр гігієнічний</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <details class="more">
+            <summary>СПА і додаткові послуги</summary>
+          <ul class="rows">
+            <li class="row" data-service="СПА для ручок"><span class="row__name">СПА для ручок <small>пілінг + рукавички</small></span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Пілінг для рук"><span class="row__name">Пілінг</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Рукавички для рук"><span class="row__name">Рукавички</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Зняття гель-лаку + корекція форми"><span class="row__name">Зняття гель-лаку + корекція форми</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Зняття лаку"><span class="row__name">Зняття лаку</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Покриття прозорим лаком"><span class="row__name">Покриття прозорим лаком</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Покриття кольоровим лаком"><span class="row__name">Покриття кольоровим лаком</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Дизайн 1 нігтя"><span class="row__name">Дизайн 1 нігтя</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Ремонт 1 нігтя"><span class="row__name">Ремонт 1 нігтя</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Укріплення 1 нігтя"><span class="row__name">Укріплення 1 нігтя</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Нарощування 1 нігтя"><span class="row__name">Нарощування 1 нігтя</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Зміцнення гелем"><span class="row__name">Зміцнення гелем</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Френч"><span class="row__name">Френч</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          </details>
+          <a class="btn btn--ink" href="#booking" data-book="nails">Записатись на манікюр</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-lashes" aria-labelledby="tab-lashes" data-title="Вії">
+        <img class="panel__img" src="images/eye.jpg" width="510" height="262" loading="lazy" alt="Око з підкрученими віями крупним планом">
+        <div class="panel__list">
+          <ul class="rows">
+            <li class="row" data-service="Послуги для вій"><span class="row__name">Послуги для вій</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <p class="panel__note">Напишіть, який ефект хочете. Салон підкаже процедуру, тривалість і ціну.</p>
+          <a class="btn btn--ink" href="#booking" data-book="lashes">Записатись на вії</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-brows" aria-labelledby="tab-brows" data-title="Брови">
+        <img class="panel__img" src="images/eye.jpg" width="510" height="262" loading="lazy" alt="Доглянута темна брова крупним планом">
+        <div class="panel__list">
+          <ul class="rows">
+            <li class="row" data-service="Послуги для брів"><span class="row__name">Послуги для брів</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <p class="panel__note">Напишіть, яку форму чи колір хочете. Салон підкаже процедуру, тривалість і ціну.</p>
+          <a class="btn btn--ink" href="#booking" data-book="brows">Записатись на брови</a>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-hair" aria-labelledby="tab-hair" data-title="Волосся">
+        <img class="panel__img" src="images/hair-before-after.jpg" width="628" height="768" loading="lazy" alt="Руде волосся до і після процедури, праворуч гладке й блискуче">
+        <div class="panel__list">
+          <h3>Стрижки, укладки, фарбування</h3>
+          <ul class="rows">
+            <li class="row" data-service="Стрижка"><span class="row__name">Стрижка</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Чоловіча стрижка"><span class="row__name">Чоловіча стрижка</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Корекція бороди"><span class="row__name">Корекція бороди</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Укладка"><span class="row__name">Укладка</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Зачіска"><span class="row__name">Зачіска</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Завивка"><span class="row__name">Завивка</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Класичне фарбування"><span class="row__name">Класичне фарбування</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+            <li class="row" data-service="Балаяж"><span class="row__name">Балаяж</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price row__price--ask">ціна від — уточнюйте</span></li>
+          </ul>
+          <h3>Абсолютне щастя для волосся, Lebel (Японія)</h3>
+          <ul class="rows">
+            <li class="row" data-service="Абсолютне щастя для волосся, 2 довжина"><span class="row__name">2 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">2000 грн</span></li>
+            <li class="row" data-service="Абсолютне щастя для волосся, 3 довжина"><span class="row__name">3 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">2500 грн</span></li>
+            <li class="row" data-service="Абсолютне щастя для волосся, 4 довжина"><span class="row__name">4 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">3000 грн</span></li>
+            <li class="row" data-service="Абсолютне щастя для волосся, 5 довжина"><span class="row__name">5 довжина</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">3500 грн</span></li>
+          </ul>
+          <h3>Догляд</h3>
+          <ul class="rows">
+            <li class="row" data-service="Пілінг шкіри голови"><span class="row__name">Пілінг шкіри голови</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">650 грн</span></li>
+            <li class="row" data-service="Пілінг шкіри голови під час стрижки"><span class="row__name">Пілінг під час стрижки</span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">350 грн</span></li>
+            <li class="row" data-service="Ампула Nook Arganoil"><span class="row__name">Ампула Nook Arganoil <small>реструктуруюче лікування</small></span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">200 грн</span></li>
+            <li class="row" data-service="Система глибокої реконструкції Barex Olioseta ODM"><span class="row__name">Система глибокої реконструкції Barex Olioseta ODM <small>додається під час фарбування</small></span><span class="row__time">Тривалість: уточнюйте</span><span class="row__price">350 грн</span></li>
+          </ul>
+          <a class="btn btn--ink" href="#booking" data-book="hair">Записатись на волосся</a>
+        </div>
+      </div>
+      <p class="fine">Ціни взяті з Instagram салону. Остаточну вартість і тривалість підтвердять під час запису.</p>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <h2>Роботи</h2>
+      <div class="filters" role="group" aria-label="Фільтр робіт">
+        <button type="button" data-filter="all" aria-pressed="true">Усі</button>
+        <button type="button" data-filter="nails" aria-pressed="false">Манікюр</button>
+        <button type="button" data-filter="lashes" aria-pressed="false">Вії</button>
+        <button type="button" data-filter="brows" aria-pressed="false">Брови</button>
+        <button type="button" data-filter="hair" aria-pressed="false">Волосся</button>
+      </div>
+      <ul class="works" id="worksList">
+        <li data-cat="nails"><img src="images/nails-green.jpg" width="628" height="640" loading="lazy" alt="Довгі мигдалеподібні нігті зеленого кольору"></li>
+        <li data-cat="hair"><img src="images/hair-ash-blonde.jpg" width="628" height="768" loading="lazy" alt="Довге рівне волосся попелястого блонду біля вивіски салону"></li>
+        <li data-cat="hair"><img src="images/hair-bob.jpg" width="628" height="690" loading="lazy" alt="Світле каре, вигляд ззаду"></li>
+        <li data-cat="nails"><img src="images/nails-french.jpg" width="628" height="768" loading="lazy" alt="Френч на коротких нігтях"></li>
+        <li data-cat="lashes brows" class="wide"><img src="images/eye.jpg" width="510" height="262" loading="lazy" alt="Темні вії з вигином і доглянута брова"></li>
+        <li data-cat="hair"><img src="images/hair-long-dark.jpg" width="628" height="768" loading="lazy" alt="Дуже довге чорне волосся з рівним зрізом"></li>
+        <li data-cat="hair"><img src="images/hair-brunette.jpg" width="628" height="768" loading="lazy" alt="Темно-каштанове волосся з укладкою"></li>
+        <li data-cat="hair"><img src="images/hair-before-after.jpg" width="628" height="768" loading="lazy" alt="Руде волосся до і після процедури"></li>
+        <li data-cat="nails"><img src="images/nails-white.jpg" width="740" height="800" loading="lazy" alt="Білі короткі нігті з крапчастим дизайном"></li>
+        <li data-cat="hair"><img src="images/hair-straight-dark.jpg" width="628" height="768" loading="lazy" alt="Довге темне пряме волосся"></li>
+        <li data-cat="hair"><img src="images/hair-cutting.jpg" width="628" height="700" loading="lazy" alt="Майстер рівняє кінчики світлого волосся"></li>
+      </ul>
+      <p class="works__more"><a href="https://www.instagram.com/svoi.beautystudio/" target="_blank" rel="noopener">Більше робіт в Instagram</a></p>
+    </div>
+  </section>
+
+  <section class="section section--yellow" id="booking">
+    <div class="wrap booking">
+      <div class="booking__intro">
+        <h2>Запис</h2>
+        <p>Після заповнення відкриється Telegram з готовим повідомленням. Залишиться натиснути «Надіслати», і салон підтвердить час.</p>
+        <img src="images/salon.jpg" width="628" height="768" loading="lazy" alt="Зал салону: майстри працюють з клієнтами біля дзеркал">
+      </div>
+      <form class="form" id="bookForm" novalidate>
+        <div class="field">
+          <label for="f-service">Послуга</label>
+          <select id="f-service" name="service" required aria-describedby="e-service">
+            <option value="">Оберіть послугу</option>
+          </select>
+          <p class="err" id="e-service"></p>
+        </div>
+        <div class="form__pair">
+          <div class="field">
+            <label for="f-date">Бажаний день</label>
+            <input id="f-date" name="date" type="date" required aria-describedby="e-date">
+            <p class="err" id="e-date"></p>
+          </div>
+          <div class="field">
+            <label for="f-time">Бажаний час</label>
+            <input id="f-time" name="time" type="time" required aria-describedby="e-time">
+            <p class="err" id="e-time"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-name">Ім'я</label>
+          <input id="f-name" name="name" type="text" maxlength="60" autocomplete="given-name" required aria-describedby="e-name">
+          <p class="err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="0XX XXX XX XX" required aria-describedby="e-phone">
+          <p class="err" id="e-phone"></p>
+        </div>
+        <button class="btn btn--ink" type="submit">Відкрити Telegram</button>
+        <div class="sent" id="sent" role="status" hidden>
+          <p>Якщо Telegram не відкрився, <a id="sentLink" href="https://t.me/+380738883218" target="_blank" rel="noopener">відкрийте його за посиланням</a> або зателефонуйте: <a href="tel:+380738883218">073 888 32 18</a>.</p>
+        </div>
+        <noscript><p>Для форми потрібен JavaScript. Записатись можна за телефоном 073 888 32 18.</p></noscript>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="wrap contacts">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p class="contacts__addr">Київ, Позняки,<br>вул. Ахматової, 32/18</p>
+          <a class="contacts__tel" href="tel:+380738883218">073 888 32 18</a>
+          <ul class="links">
+            <li><a href="viber://chat?number=%2B380738883218">Viber</a></li>
+            <li><a href="https://t.me/+380738883218" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://www.instagram.com/svoi.beautystudio/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </address>
+      </div>
+      <iframe class="map" title="Салон на карті Google: вул. Ахматової, 32/18" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%90%D0%BD%D0%BD%D0%B8%20%D0%90%D1%85%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%BE%D1%97%2C%2032%2F18%2C%20%D0%9A%D0%B8%D1%97%D0%B2&amp;hl=uk&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__demo">Демо-версія</p>
+    <details>
+      <summary>Конфіденційність</summary>
+      <p>Сайт не зберігає дані з форми. Вони потрапляють лише в текст повідомлення, яке ви самі надсилаєте в Telegram. Карту і шрифти завантажує Google.</p>
+    </details>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
