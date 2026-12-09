@@ -5,3 +5,4 @@
 - [Time for pets grooming](https://blessedrbls.github.io/demos/timeforpets/)
 - [Kvitka Brovary flower studio](https://blessedrbls.github.io/demos/kvitka-brovary/)
 - [LaVanda flower workshop](https://blessedrbls.github.io/demos/lavanda/)
+- [Uspih kids club](https://blessedrbls.github.io/demos/uspih/)
