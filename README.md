@@ -6,3 +6,4 @@
 - [Kvitka Brovary flower studio](https://blessedrbls.github.io/demos/kvitka-brovary/)
 - [LaVanda flower workshop](https://blessedrbls.github.io/demos/lavanda/)
 - [Uspih kids club](https://blessedrbls.github.io/demos/uspih/)
+- [Helium Balloons Lviv](https://blessedrbls.github.io/demos/gelevi-kulki-lviv/)
