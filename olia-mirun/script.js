@@ -134,7 +134,7 @@ function renderTotal() {
     return p;
   };
   box.append(row(`${uah(f.price)} × ${num(kg)} кг`, uah(base)));
-  if (extra) box.append(row('Термінове, +20%', uah(extra)));
+  if (extra) box.append(row('Торт на завтра, +20%', uah(extra)));
   const s = el('p', 'total__row total__sum');
   s.append(el('span', '', 'Орієнтовно'), el('span', '', uah(sum)));
   box.append(s, el('p', 'hint', 'Без декору. Точну суму назве Оля.'));
@@ -205,7 +205,7 @@ form.addEventListener('submit', e => {
     `Начинка: ${f.name}`,
     `Вага: ${num(kg)} кг`,
     `Орієнтовна ціна: ${sum == null ? 'за запитом' : uah(sum)}`,
-    `Дата: ${date.value.split('-').reverse().join('.')}${rush.checked ? ' (термінове)' : ''}`,
+    `Дата: ${date.value.split('-').reverse().join('.')}${rush.checked ? ' (торт на завтра, +20%)' : ''}`,
     `Декор: ${decor || 'без побажань'}`,
     `Фото: ${photo.files[0] ? photo.files[0].name : 'немає'}`,
     '',
