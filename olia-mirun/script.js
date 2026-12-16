@@ -18,6 +18,9 @@ const FILLINGS = [
   { id: 'karamelnyi-arakhis', name: 'Карамельний арахіс', price: 950, parts: ['шоколадний бісквіт', 'карамель', 'арахіс'] }
 ];
 
+// Cloudflare Worker, який пересилає замовлення в Telegram (код у папці worker)
+const ORDER_URL = 'https://olia-mirun-orders.aleksstarichenko.workers.dev/';
+
 const RUSH_RATE = 0.2; // з правил замовлень: «торт на завтра» +20%
 const MIN_KG = 1, MAX_KG = 30, STEP_KG = 0.5;
 const MAX_PHOTO = 10 * 1024 * 1024;
@@ -183,8 +186,9 @@ function normalPhone(raw) {
 
 ['name', 'phone'].forEach(k => $('f-' + k).addEventListener('input', () => setError(k, '')));
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
+  if ($('submit').disabled) return;
   weight.value = readWeight();
   const name = $('f-name').value.trim();
   const phone = normalPhone($('f-phone').value);
@@ -198,31 +202,58 @@ form.addEventListener('submit', e => {
   if (bad) return bad.focus();
 
   const { f, kg, sum } = estimate();
-  const decor = $('f-decor').value.trim();
-  $('tgText').textContent = [
-    'Нове замовлення з сайту',
-    '',
-    `Начинка: ${f.name}`,
-    `Вага: ${num(kg)} кг`,
-    `Орієнтовна ціна: ${sum == null ? 'за запитом' : uah(sum)}`,
-    `Дата: ${date.value.split('-').reverse().join('.')}${rush.checked ? ' (торт на завтра, +20%)' : ''}`,
-    `Декор: ${decor || 'без побажань'}`,
-    `Фото: ${photo.files[0] ? photo.files[0].name : 'немає'}`,
-    '',
-    `Ім'я: ${name}`,
-    `Телефон: ${phone}`
-  ].join('\n');
+  setSending(true);
+  const ok = await sendOrder({
+    filling: f.name,
+    weight: kg,
+    price: sum,
+    date: date.value,
+    rush: rush.checked,
+    decor: $('f-decor').value.trim(),
+    hasPhoto: photo.files.length > 0,
+    name,
+    phone,
+    website: $('f-website').value
+  });
+  setSending(false);
 
+  if (!ok) {
+    const tel = el('a', '', '097 567 60 01');
+    tel.href = 'tel:+380975676001';
+    $('e-send').replaceChildren('Не вдалося надіслати, зателефонуйте ', tel);
+    return;
+  }
   form.hidden = true;
   $('done').hidden = false;
   $('done').focus({ preventScroll: true });
-  $('order').scrollIntoView({ behavior: smooth() });
+  $('order').scrollIntoView({ behavior: 'instant' });
 });
+
+async function sendOrder(order) {
+  try {
+    const res = await fetch(ORDER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order),
+      signal: AbortSignal.timeout(15000)
+    });
+    return res.ok && (await res.json()).ok === true;
+  } catch {
+    return false;
+  }
+}
+
+function setSending(on) {
+  $('submit').disabled = on;
+  $('submit').textContent = on ? 'Надсилаємо...' : 'Надіслати замовлення';
+  if (on) $('e-send').textContent = '';
+}
 
 function reset() {
   form.reset();
   clearPhoto();
   ['filling', 'date', 'photo', 'name', 'phone'].forEach(k => setError(k, ''));
+  $('e-send').textContent = '';
   $('done').hidden = true;
   form.hidden = false;
   renderTotal();

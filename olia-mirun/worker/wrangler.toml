@@ -1,0 +1,8 @@
+name = "olia-mirun-orders"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Secrets, set with `wrangler secret put`, never stored in this repo:
+# TELEGRAM_TOKEN, TELEGRAM_CHAT_ID

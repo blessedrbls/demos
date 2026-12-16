@@ -98,6 +98,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 42px; text-o
 .total__row { display: flex; justify-content: space-between; gap: 16px; }
 .total__sum { font: 600 26px/1.4 var(--serif); }
 .btn--wide { width: 100%; }
+.btn:disabled { background: var(--soft); cursor: wait; }
+#e-send a { white-space: nowrap; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .rules h3 { padding-top: 6px; }
 .rules dl { margin: 20px 0 0; }
@@ -106,9 +109,6 @@ select { -webkit-appearance: none; appearance: none; padding-right: 42px; text-o
 
 .done:focus { outline: none; }
 .done .btn { margin-top: 26px; }
-.owner { margin-top: 48px; padding-top: 26px; border-top: 1px solid var(--gold); }
-.owner p { margin: 10px 0 18px; }
-pre { margin: 0; padding: 20px; background: var(--cream); font: 400 16px/1.5 'Commissioner', sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .reviews { display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; }
 figure { margin: 0; padding: 28px 0; border-top: 1px solid var(--gold-pale); }

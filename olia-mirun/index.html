@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Lora:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -105,7 +105,7 @@
             <span class="label">Фото-референс <small>(за бажанням)</small></span>
             <input class="file" id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="h-photo e-photo">
             <label class="filebtn" for="f-photo">Додати фото</label>
-            <p class="hint" id="h-photo">Фото буде прикладом оформлення. Точних копій Оля не робить, кожен торт індивідуальний.</p>
+            <p class="hint" id="h-photo">Фото буде прикладом оформлення. Точних копій Оля не робить, кожен торт індивідуальний. Саме фото з сайту не надсилається, Оля попросить його в месенджері.</p>
             <p class="err" id="e-photo"></p>
             <div class="preview" id="preview" hidden>
               <img id="previewImg" alt="Ваш фото-референс">
@@ -128,17 +128,18 @@
 
           <div class="total field--wide" id="total" aria-live="polite"></div>
 
-          <button class="btn btn--wide field--wide" type="submit">Надіслати замовлення</button>
+          <div class="trap" aria-hidden="true">
+            <label for="f-website">Залиште це поле порожнім</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn--wide field--wide" id="submit" type="submit">Надіслати замовлення</button>
+          <p class="err field--wide" id="e-send" role="alert"></p>
         </form>
 
         <div class="done" id="done" tabindex="-1" hidden>
-          <h2>Дякуємо! Оля зв'яжеться з вами</h2>
+          <h2>Дякуємо! Замовлення прийнято, Оля зв'яжеться з вами</h2>
           <button class="btn" type="button" id="again">Нове замовлення</button>
-          <div class="owner">
-            <h3>Як це працюватиме</h3>
-            <p>Це демо, тому заявку нікуди не надіслано. У робочій версії вона одразу приходить Олі в Telegram, ось таким повідомленням:</p>
-            <pre id="tgText"></pre>
-          </div>
         </div>
       </div>
 
@@ -205,11 +206,11 @@
     <p>Оля Мирун, «Солодка історія». Демо-версія сайту.</p>
     <details>
       <summary>Конфіденційність та оферта</summary>
-      <p>У демо дані з форми й фото нікуди не надсилаються і не зберігаються. Політику конфіденційності та публічну оферту буде додано в робочій версії.</p>
+      <p>Дані з форми (замовлення, ім'я, телефон) надсилаються повідомленням у Telegram, щоб обробити замовлення. Сайт їх не зберігає, а фото лишається на вашому пристрої. Політику конфіденційності та публічну оферту буде додано в робочій версії.</p>
     </details>
   </div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
