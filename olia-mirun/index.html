@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Lora:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
   <section class="section" id="catalog">
     <div class="wrap">
       <h2>Начинки</h2>
-      <p class="lead">Ціна вказана за кілограм торта.</p>
+      <p class="lead">Ціна вказана за кілограм торта. Декор рахується окремо.</p>
       <ul class="fillings" id="fillings"></ul>
       <noscript><p>Щоб побачити начинки, увімкніть JavaScript або зателефонуйте: 097 567 60 01.</p></noscript>
     </div>
@@ -79,9 +79,10 @@
             <label for="f-weight">Вага, кг</label>
             <div class="stepper">
               <button type="button" id="minus" aria-label="Менше на 0,5 кг">-</button>
-              <input id="f-weight" name="weight" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="1">
+              <input id="f-weight" name="weight" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="1" aria-describedby="h-weight">
               <button type="button" id="plus" aria-label="Більше на 0,5 кг">+</button>
             </div>
+            <p class="hint" id="h-weight">Орієнтир: 150-200 г на дорослого, 100-150 г на дитину.</p>
           </div>
 
           <div class="field">
@@ -92,7 +93,7 @@
 
           <div class="field field--check">
             <label class="check"><input id="f-rush" name="rush" type="checkbox" aria-describedby="h-rush"><span>Термінове замовлення (24 год)</span></label>
-            <p class="hint" id="h-rush">Доплату за термінове замовлення уточнюйте.</p>
+            <p class="hint" id="h-rush">Торт на завтра, якщо є вільне місце або час. +20% до вартості.</p>
           </div>
 
           <div class="field field--wide">
@@ -102,8 +103,9 @@
 
           <div class="field field--wide">
             <span class="label">Фото-референс <small>(за бажанням)</small></span>
-            <input class="file" id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="e-photo">
+            <input class="file" id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="h-photo e-photo">
             <label class="filebtn" for="f-photo">Додати фото</label>
+            <p class="hint" id="h-photo">Фото буде прикладом оформлення. Точних копій Оля не робить, кожен торт індивідуальний.</p>
             <p class="err" id="e-photo"></p>
             <div class="preview" id="preview" hidden>
               <img id="previewImg" alt="Ваш фото-референс">
@@ -139,6 +141,20 @@
           </div>
         </div>
       </div>
+
+      <aside class="rules">
+        <h3>Перед замовленням</h3>
+        <dl>
+          <dt>Підтвердження</dt>
+          <dd>Замовлення вважається підтвердженим після отримання авансу.</dd>
+          <dt>Декор</dt>
+          <dd>Оплачується окремо. Для ярусних тортів додаються конструкція та індивідуальна підкладка.</dd>
+          <dt>Ярусні торти</dt>
+          <dd>1 ярус від 2 кг, 2 яруси від 4,5 кг, 3 яруси від 8-10 кг, 4 яруси від 12-16 кг.</dd>
+          <dt>Отримання</dt>
+          <dd>Самовивіз або таксі за тарифом на момент відправлення.</dd>
+        </dl>
+      </aside>
 
     </div>
   </section>
@@ -194,6 +210,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
