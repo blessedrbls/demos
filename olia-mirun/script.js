@@ -39,6 +39,7 @@ const perKg = f => f.price ? uah(f.price) + '/кг' : 'ціна за запит�
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 const form = $('orderForm');
+const list = $('fillingList');
 const filling = $('f-filling'), weight = $('f-weight'), date = $('f-date'), rush = $('f-rush');
 const photo = $('f-photo');
 
@@ -59,9 +60,7 @@ FILLINGS.forEach((f, i) => {
   pick.setAttribute('aria-label', `Замовити торт з начинкою «${f.name}»`);
   pick.addEventListener('click', () => {
     if (form.hidden) reset();
-    filling.value = f.id;
-    setError('filling', '');
-    renderTotal();
+    setFilling(f.id);
     $('order').scrollIntoView({ behavior: smooth() });
     filling.focus({ preventScroll: true });
   });
@@ -69,9 +68,76 @@ FILLINGS.forEach((f, i) => {
   li.append(img, body);
   $('fillings').append(li);
 
-  const opt = el('option', '', `${f.name}, ${perKg(f)}`);
-  opt.value = f.id;
-  filling.append(opt);
+  const opt = el('li', 'select__opt');
+  opt.id = 'opt-' + f.id;
+  opt.setAttribute('role', 'option');
+  opt.setAttribute('aria-selected', 'false');
+  const thumb = el('img');
+  thumb.src = img.src;
+  thumb.alt = '';
+  thumb.loading = 'lazy';
+  opt.append(thumb, el('span', 'select__name', f.name), el('span', 'select__price', perKg(f)));
+  opt.addEventListener('click', () => { setFilling(f.id); closeList(); });
+  opt.addEventListener('pointermove', () => setActive(i));
+  list.append(opt);
+});
+
+/* Список начинок у формі: керується мишею, дотиком і клавіатурою */
+let active = -1;
+let typed = '', typedAt = 0;
+
+function setFilling(id) {
+  const f = FILLINGS.find(x => x.id === id);
+  filling.value = f ? f.id : '';
+  filling.textContent = f ? `${f.name}, ${perKg(f)}` : 'Оберіть начинку';
+  [...list.children].forEach((o, i) => o.setAttribute('aria-selected', String(FILLINGS[i] === f)));
+  setError('filling', '');
+  renderTotal();
+}
+
+function setActive(i, scroll) {
+  active = i;
+  [...list.children].forEach((o, k) => o.classList.toggle('is-active', k === i));
+  const o = list.children[i];
+  if (!o) return filling.removeAttribute('aria-activedescendant');
+  filling.setAttribute('aria-activedescendant', o.id);
+  if (scroll) list.scrollTop = Math.min(o.offsetTop, Math.max(list.scrollTop, o.offsetTop + o.offsetHeight - list.clientHeight));
+}
+
+function openList() {
+  list.hidden = false;
+  filling.setAttribute('aria-expanded', 'true');
+  setActive(Math.max(0, FILLINGS.findIndex(f => f.id === filling.value)), true);
+  list.scrollIntoView({ block: 'nearest', behavior: smooth() });
+}
+
+function closeList() {
+  list.hidden = true;
+  filling.setAttribute('aria-expanded', 'false');
+  setActive(-1);
+}
+
+filling.addEventListener('click', () => list.hidden ? openList() : closeList());
+filling.addEventListener('blur', closeList);
+list.addEventListener('mousedown', e => e.preventDefault()); // фокус лишається на кнопці
+
+filling.addEventListener('keydown', e => {
+  const last = FILLINGS.length - 1;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (list.hidden) {
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); openList(); }
+    return;
+  }
+  const move = { ArrowDown: Math.min(last, active + 1), ArrowUp: Math.max(0, active - 1), Home: 0, End: last }[e.key];
+  if (move !== undefined) { e.preventDefault(); setActive(move, true); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFilling(FILLINGS[active].id); closeList(); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeList(); }
+  else if (e.key.length === 1) {
+    typed = (Date.now() - typedAt < 700 ? typed : '') + e.key.toLowerCase();
+    typedAt = Date.now();
+    const hit = FILLINGS.findIndex(f => f.name.toLowerCase().startsWith(typed));
+    if (hit >= 0) setActive(hit, true);
+  }
 });
 
 /* Дата і терміновість: термінове замовлення означає торт на завтра */
@@ -108,7 +174,6 @@ $('minus').addEventListener('click', () => setWeight(readWeight() - STEP_KG));
 $('plus').addEventListener('click', () => setWeight(readWeight() + STEP_KG));
 weight.addEventListener('change', () => setWeight(readWeight()));
 weight.addEventListener('input', renderTotal);
-filling.addEventListener('change', () => { setError('filling', ''); renderTotal(); });
 
 /* Розрахунок */
 function estimate() {
@@ -279,6 +344,7 @@ function setSending(on) {
 
 function reset() {
   form.reset();
+  setFilling('');
   clearPhoto();
   ['filling', 'date', 'photo', 'name', 'phone'].forEach(k => setError(k, ''));
   $('e-send').textContent = '';

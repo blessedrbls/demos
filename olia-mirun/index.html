@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Lora:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -68,10 +68,11 @@
           <h2>Замовити торт</h2>
 
           <div class="field">
-            <label for="f-filling">Начинка</label>
-            <select id="f-filling" name="filling" aria-describedby="e-filling">
-              <option value="">Оберіть начинку</option>
-            </select>
+            <span class="label" id="l-filling">Начинка</span>
+            <div class="select">
+              <button class="select__btn" id="f-filling" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="fillingList" aria-labelledby="l-filling" aria-describedby="e-filling">Оберіть начинку</button>
+              <ul class="select__list" id="fillingList" role="listbox" aria-labelledby="l-filling" hidden></ul>
+            </div>
             <p class="err" id="e-filling"></p>
           </div>
 
@@ -211,6 +212,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
