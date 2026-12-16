@@ -22,7 +22,7 @@ const FILLINGS = [
 const ORDER_URL = 'https://olia-mirun-orders.aleksstarichenko.workers.dev/';
 
 const RUSH_RATE = 0.2; // з правил замовлень: «торт на завтра» +20%
-const MIN_KG = 2, MAX_KG = 30, STEP_KG = 0.5;
+const MIN_KG = 1, MAX_KG = 30, STEP_KG = 0.5;
 const MAX_PHOTO = 25 * 1024 * 1024; // до стиснення
 const PHOTO_SIDE = 1600; // довша сторона фото, яке йде в Telegram
 
