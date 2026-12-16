@@ -7,3 +7,4 @@
 - [LaVanda flower workshop](https://blessedrbls.github.io/demos/lavanda/)
 - [Uspih kids club](https://blessedrbls.github.io/demos/uspih/)
 - [Helium Balloons Lviv](https://blessedrbls.github.io/demos/gelevi-kulki-lviv/)
+- [Olia Myrun pastry chef](https://blessedrbls.github.io/demos/olia-mirun/)

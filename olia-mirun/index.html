@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оля Мирун, кондитер: торти на замовлення, Львів, Рясне</title>
+  <meta name="description" content="Торти, 3D-торти й бенто на замовлення у Львові, Рясне. 14 начинок, торт від 1 кг, термінові замовлення за 24 години. Телефон 097 567 60 01.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7d5d6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Оля Мирун, кондитер у Львові">
+  <meta property="og:description" content="Торти, 3D-торти й бенто. 14 начинок, від 1 кг.">
+  <meta property="og:url" content="https://blessedrbls.github.io/demos/olia-mirun/">
+  <meta property="og:image" content="https://blessedrbls.github.io/demos/olia-mirun/images/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 8h14v8H9z' fill='%23f2b3ba'/%3E%3Cpath d='M4 16h24v10H4z' fill='%23b32b5b'/%3E%3Cpath d='M2 26h28v3H2z' fill='%23b4852f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Lora:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="#top">Оля Мирун <span>Солодка історія</span></a>
+    <nav class="topbar__nav" aria-label="Розділи">
+      <a href="#catalog">Начинки</a>
+      <a href="#order">Замовлення</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="topbar__tel" href="tel:+380975676001">097 567 60 01</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__body">
+        <p class="hero__place">Львів, Рясне</p>
+        <h1>Оля — твій кондитер</h1>
+        <p class="hero__sub">Торти, 3D-торти й бенто на замовлення. Торт від 1&nbsp;кг, термінові замовлення за 24&nbsp;години.</p>
+        <a class="btn" href="#order">Замовити торт</a>
+        <a class="hero__more" href="#catalog">Подивитися начинки</a>
+      </div>
+      <div class="hero__art">
+        <img class="slice slice--big" src="images/abrykos-vyshnia.webp" width="530" height="914" alt="Торт «Абрикос-вишня» у розрізі на тарілці із золотим краєм">
+        <img class="slice slice--small" src="images/fistashka-malyna.webp" width="366" height="631" alt="Торт «Фісташка-малина» у розрізі">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <h2>Начинки</h2>
+      <p class="lead">Ціна вказана за кілограм торта. Декор рахується окремо.</p>
+      <ul class="fillings" id="fillings"></ul>
+      <noscript><p>Щоб побачити начинки, увімкніть JavaScript або зателефонуйте: 097 567 60 01.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section section--order" id="order">
+    <div class="wrap order">
+
+      <div class="order__main">
+        <form id="orderForm" novalidate>
+          <h2>Замовити торт</h2>
+
+          <div class="field">
+            <label for="f-filling">Начинка</label>
+            <select id="f-filling" name="filling" aria-describedby="e-filling">
+              <option value="">Оберіть начинку</option>
+            </select>
+            <p class="err" id="e-filling"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-weight">Вага, кг</label>
+            <div class="stepper">
+              <button type="button" id="minus" aria-label="Менше на 0,5 кг">-</button>
+              <input id="f-weight" name="weight" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="1" aria-describedby="h-weight">
+              <button type="button" id="plus" aria-label="Більше на 0,5 кг">+</button>
+            </div>
+            <p class="hint" id="h-weight">Орієнтир: 150-200 г на дорослого, 100-150 г на дитину.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-date">Дата</label>
+            <input id="f-date" name="date" type="date" aria-describedby="e-date">
+            <p class="err" id="e-date"></p>
+          </div>
+
+          <div class="field field--check">
+            <label class="check"><input id="f-rush" name="rush" type="checkbox" aria-describedby="h-rush"><span>Термінове замовлення (24 год)</span></label>
+            <p class="hint" id="h-rush">Торт на завтра, якщо є вільне місце. +20% до вартості.</p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="f-decor">Побажання до декору</label>
+            <textarea id="f-decor" name="decor" rows="3" maxlength="600" placeholder="Кольори, напис, тема свята"></textarea>
+          </div>
+
+          <div class="field field--wide">
+            <span class="label">Фото-референс <small>(за бажанням)</small></span>
+            <input class="file" id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="h-photo e-photo">
+            <label class="filebtn" for="f-photo">Додати фото</label>
+            <p class="hint" id="h-photo">Фото буде прикладом оформлення. Точних копій Оля не робить, кожен торт індивідуальний.</p>
+            <p class="err" id="e-photo"></p>
+            <div class="preview" id="preview" hidden>
+              <img id="previewImg" alt="Ваш фото-референс">
+              <span id="previewName"></span>
+              <button type="button" class="textbtn" id="photoRemove">Прибрати фото</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Ім'я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="e-name">
+            <p class="err" id="e-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0XX XXX XX XX" maxlength="24" aria-describedby="e-phone">
+            <p class="err" id="e-phone"></p>
+          </div>
+
+          <div class="total field--wide" id="total" aria-live="polite"></div>
+
+          <button class="btn btn--wide field--wide" type="submit">Надіслати замовлення</button>
+        </form>
+
+        <div class="done" id="done" tabindex="-1" hidden>
+          <h2>Дякуємо! Оля зв'яжеться з вами</h2>
+          <button class="btn" type="button" id="again">Нове замовлення</button>
+          <div class="owner">
+            <h3>Як це працюватиме</h3>
+            <p>Це демо, тому заявку нікуди не надіслано. У робочій версії вона одразу приходить Олі в Telegram, ось таким повідомленням:</p>
+            <pre id="tgText"></pre>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rules">
+        <h3>Перед замовленням</h3>
+        <dl>
+          <dt>Підтвердження</dt>
+          <dd>Дата закріплюється за вами після авансу.</dd>
+          <dt>Декор</dt>
+          <dd>Оплачується окремо. Для ярусних тортів додаються конструкція та індивідуальна підкладка.</dd>
+          <dt>Ярусні торти</dt>
+          <dd>Два яруси від 4,5 кг, три від 8 кг, чотири від 12 кг.</dd>
+          <dt>Отримання</dt>
+          <dd>Самовивіз або таксі за тарифом на момент відправлення.</dd>
+        </dl>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap reviews">
+      <div>
+        <h2>Відгуки</h2>
+        <p class="lead">Поки що це приклади тексту. Тут будуть справжні відгуки Олиних клієнтів.</p>
+      </div>
+      <div class="reviews__list">
+        <figure>
+          <blockquote>Замовляли «Фісташку-малину» на день народження доньки. Торт приїхав рівно такий, як домовлялися, а добавки просили всі гості.</blockquote>
+          <figcaption>Приклад відгуку, торт на день народження</figcaption>
+        </figure>
+        <figure>
+          <blockquote>Згадала про торт за день до свята. Оля знайшла час, і ввечері ми вже різали «Спартак».</blockquote>
+          <figcaption>Приклад відгуку, термінове замовлення</figcaption>
+        </figure>
+        <figure>
+          <blockquote>Син просив торт у формі машинки. Показали фото, обговорили кольори, і він не хотів його їсти, щоб не зламати.</blockquote>
+          <figcaption>Приклад відгуку, 3D-торт</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--contacts" id="contacts">
+    <div class="wrap contacts">
+      <div>
+        <h2>Контакти</h2>
+        <a class="contacts__tel" href="tel:+380975676001">097 567 60 01</a>
+        <p>Львів, Рясне. Напишіть, на яку дату потрібен торт, і Оля скаже, чи вона вільна.</p>
+        <div class="contacts__btns">
+          <a class="btn" href="viber://chat?number=%2B380975676001">Viber</a>
+          <a class="btn" href="https://t.me/+380975676001" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <p><a href="https://www.instagram.com/oliamirun/" target="_blank" rel="noopener">Instagram @oliamirun</a></p>
+      </div>
+      <img class="contacts__cake" src="images/cake.webp" width="470" height="625" loading="lazy" alt="Акварельний ярусний торт із трояндами, малюнок з наліпки «Солодка історія»">
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Оля Мирун, «Солодка історія». Демо-версія сайту.</p>
+    <details>
+      <summary>Конфіденційність та оферта</summary>
+      <p>У демо дані з форми й фото нікуди не надсилаються і не зберігаються. Політику конфіденційності та публічну оферту буде додано в робочій версії.</p>
+    </details>
+  </div>
+</footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
