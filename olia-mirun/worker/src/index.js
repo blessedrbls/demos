@@ -1,5 +1,7 @@
 const ALLOWED_ORIGIN = 'https://blessedrbls.github.io';
-const MAX_BODY = 8000; // characters
+const MAX_BODY = 8000; // characters of order JSON
+const MAX_PHOTO = 5 * 1024 * 1024; // the site shrinks photos well below this
+const MAX_CAPTION = 1024; // Telegram limit for text under a photo
 
 const CORS = {
   'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
@@ -38,7 +40,7 @@ export function parseOrder(d) {
   return ok ? o : null;
 }
 
-export function formatOrder(o) {
+export function formatOrder(o, photoAttached = false) {
   const n = v => v.toLocaleString('uk-UA');
   const lines = [
     '🎂 Нове замовлення',
@@ -49,9 +51,68 @@ export function formatOrder(o) {
     `⏰ Торт на завтра: ${o.rush ? 'так' : 'ні'}`,
     `🎨 Декор: ${o.decor || 'без побажань'}`
   ];
-  if (o.hasPhoto) lines.push('📷 Фото: клієнт додав фото, попросіть надіслати в месенджер');
+  if (o.hasPhoto && !photoAttached) lines.push('📷 Фото: клієнт додав фото, попросіть надіслати в месенджер');
   lines.push(`👤 Ім'я: ${o.name}`, `📞 Телефон: ${o.phone}`);
   return lines.join('\n');
+}
+
+// The site sends a form with "order" (JSON) and, optionally, "photo" (JPEG).
+async function readRequest(request) {
+  if (!(request.headers.get('Content-Type') || '').startsWith('multipart/form-data')) {
+    return { raw: await request.text(), photo: null };
+  }
+  const form = await request.formData();
+  const raw = form.get('order');
+  const file = form.get('photo');
+  return { raw: typeof raw === 'string' ? raw : '', photo: await checkPhoto(file) };
+}
+
+async function checkPhoto(file) {
+  if (!file || typeof file === 'string' || file.size > MAX_PHOTO) return null;
+  const head = new Uint8Array(await file.slice(0, 3).arrayBuffer());
+  const isJpeg = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+  return isJpeg ? file : null;
+}
+
+async function telegram(env, method, init, timeout) {
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN}/${method}`, {
+      method: 'POST', ...init, signal: AbortSignal.timeout(timeout)
+    });
+    if (!res.ok) console.error('Telegram answered', method, res.status);
+    return res.ok;
+  } catch {
+    console.error('Telegram request failed', method);
+    return false;
+  }
+}
+
+function sendText(env, text) {
+  return telegram(env, 'sendMessage', {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, link_preview_options: { is_disabled: true } })
+  }, 10000);
+}
+
+function sendPhoto(env, photo, caption) {
+  const body = new FormData();
+  body.set('chat_id', env.TELEGRAM_CHAT_ID);
+  body.set('photo', photo, 'reference.jpg');
+  if (caption) body.set('caption', caption);
+  return telegram(env, 'sendPhoto', { body }, 20000);
+}
+
+async function sendOrder(env, order, photo) {
+  if (photo) {
+    const text = formatOrder(order, true);
+    if (text.length <= MAX_CAPTION) {
+      if (await sendPhoto(env, photo, text)) return true;
+    } else if (await sendPhoto(env, photo, '')) {
+      return sendText(env, text);
+    }
+  }
+  // No photo, or it did not go through: the order itself must still arrive.
+  return sendText(env, formatOrder(order));
 }
 
 export default {
@@ -59,13 +120,15 @@ export default {
     if (request.headers.get('Origin') !== ALLOWED_ORIGIN) return new Response('Forbidden', { status: 403 });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (request.method !== 'POST') return reply(405, { ok: false });
+    if (Number(request.headers.get('Content-Length')) > MAX_PHOTO + MAX_BODY * 4) return reply(413, { ok: false });
 
-    if (Number(request.headers.get('Content-Length')) > MAX_BODY * 4) return reply(413, { ok: false });
-    const raw = await request.text();
-    if (raw.length > MAX_BODY) return reply(413, { ok: false });
-
-    let data;
-    try { data = JSON.parse(raw); } catch { return reply(400, { ok: false }); }
+    let data, photo;
+    try {
+      const body = await readRequest(request);
+      if (body.raw.length > MAX_BODY) return reply(413, { ok: false });
+      data = JSON.parse(body.raw);
+      photo = body.photo;
+    } catch { return reply(400, { ok: false }); }
 
     // Honeypot: people never see this field. Bots get a normal-looking answer.
     if (data?.website) return reply(200, { ok: true });
@@ -73,25 +136,7 @@ export default {
     const order = parseOrder(data);
     if (!order) return reply(400, { ok: false });
 
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: env.TELEGRAM_CHAT_ID,
-          text: formatOrder(order),
-          link_preview_options: { is_disabled: true }
-        }),
-        signal: AbortSignal.timeout(10000)
-      });
-      if (!res.ok) {
-        console.error('Telegram answered', res.status);
-        return reply(502, { ok: false });
-      }
-    } catch {
-      console.error('Telegram request failed');
-      return reply(502, { ok: false });
-    }
-    return reply(200, { ok: true });
+    const ok = await sendOrder(env, order, photo);
+    return reply(ok ? 200 : 502, { ok });
   }
 };

@@ -7,7 +7,7 @@ Static demo (HTML, CSS, JS, no build step) for a solo pastry chef in Riasne, Lvi
 - Catalogue of 14 fillings with a cross-section photo, ingredients and price per kg, taken from the chef's own price cards.
 - Order form: filling, weight from 1 kg in 0.5 kg steps, date, "cake for tomorrow" rush option (+20%), decor wishes, reference photo, name, phone.
 - Live price estimate: price per kg × weight, plus the chef's 20% surcharge for rush orders.
-- Orders go to Telegram through a small Cloudflare Worker (`worker/`). The reference photo is not uploaded; the message only says that the customer added one.
+- Orders go to Telegram through a small Cloudflare Worker (`worker/`). The reference photo is shrunk in the browser and arrives in the same message. If it cannot be sent, the order still arrives with a note to ask for the photo.
 - Order rules, placeholder reviews (marked as examples), phone, Viber and Telegram buttons.
 
 Fillings live in the `FILLINGS` array in `script.js`. Set `price` to `null` to show "price on request".

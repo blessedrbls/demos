@@ -23,7 +23,8 @@ const ORDER_URL = 'https://olia-mirun-orders.aleksstarichenko.workers.dev/';
 
 const RUSH_RATE = 0.2; // з правил замовлень: «торт на завтра» +20%
 const MIN_KG = 1, MAX_KG = 30, STEP_KG = 0.5;
-const MAX_PHOTO = 10 * 1024 * 1024;
+const MAX_PHOTO = 25 * 1024 * 1024; // до стиснення
+const PHOTO_SIDE = 1600; // довша сторона фото, яке йде в Telegram
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -157,7 +158,7 @@ photo.addEventListener('change', () => {
   setError('photo', '');
   if (!file) return clearPhoto();
   if (!file.type.startsWith('image/')) { clearPhoto(); return setError('photo', 'Потрібен файл із зображенням.'); }
-  if (file.size > MAX_PHOTO) { clearPhoto(); return setError('photo', 'Фото завелике, максимум 10 МБ.'); }
+  if (file.size > MAX_PHOTO) { clearPhoto(); return setError('photo', 'Фото завелике, максимум 25 МБ.'); }
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = URL.createObjectURL(file);
   const img = $('previewImg');
@@ -214,7 +215,7 @@ form.addEventListener('submit', async e => {
     name,
     phone,
     website: $('f-website').value
-  });
+  }, photo.files[0]);
   setSending(false);
 
   if (!ok) {
@@ -229,13 +230,40 @@ form.addEventListener('submit', async e => {
   $('order').scrollIntoView({ behavior: 'instant' });
 });
 
-async function sendOrder(order) {
+// Зменшує фото і прибирає з нього метадані (зокрема місце зйомки).
+// Якщо браузер не вміє відкрити файл, повертає null, і заявка піде без фото.
+async function shrinkPhoto(file) {
+  const url = URL.createObjectURL(file);
   try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, PHOTO_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function sendOrder(order, file) {
+  try {
+    const body = new FormData();
+    body.set('order', JSON.stringify(order));
+    const small = file ? await shrinkPhoto(file) : null;
+    if (small) body.set('photo', small, 'reference.jpg');
     const res = await fetch(ORDER_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(order),
-      signal: AbortSignal.timeout(15000)
+      body,
+      signal: AbortSignal.timeout(small ? 60000 : 15000)
     });
     return res.ok && (await res.json()).ok === true;
   } catch {
