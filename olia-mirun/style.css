@@ -65,7 +65,7 @@ h1 { margin-top: 16px; font-size: clamp(42px, 6.4vw, 76px); line-height: 1.04; l
 .filling .textbtn { margin-top: 4px; }
 
 .section--order { background: var(--blush); }
-.order { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 56px; align-items: start; }
+.order__main { max-width: 800px; margin-inline: auto; }
 .order__main { background: var(--paper); border: 1px solid var(--gold); padding: 44px; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; align-items: start; }
 form h2, .field--wide { grid-column: 1 / -1; }
@@ -97,10 +97,6 @@ select { -webkit-appearance: none; appearance: none; padding-right: 42px; text-o
 .total__sum { font: 600 26px/1.4 var(--serif); }
 .btn--wide { width: 100%; }
 
-.rules h3 { padding-top: 6px; }
-.rules dl { margin: 20px 0 0; }
-.rules dt { padding-top: 16px; border-top: 1px solid var(--gold); font-weight: 600; }
-.rules dd { margin: 3px 0 16px; font-size: 16px; }
 
 .done:focus { outline: none; }
 .done .btn { margin-top: 26px; }
@@ -129,7 +125,6 @@ figcaption { margin-top: 12px; color: var(--soft); font-size: 15px; }
   .topbar__nav { display: none; }
   .fillings { column-gap: 36px; }
   .filling { grid-template-columns: 130px 1fr; gap: 24px; }
-  .order { grid-template-columns: 1fr; gap: 44px; }
 }
 
 @media (max-width: 720px) {

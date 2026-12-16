@@ -18,7 +18,6 @@ const FILLINGS = [
   { id: 'karamelnyi-arakhis', name: 'Карамельний арахіс', price: 950, parts: ['шоколадний бісквіт', 'карамель', 'арахіс'] }
 ];
 
-const RUSH_RATE = 0.2; // з правил замовлень: «торт на завтра» +20%
 const MIN_KG = 1, MAX_KG = 30, STEP_KG = 0.5;
 const MAX_PHOTO = 10 * 1024 * 1024;
 
@@ -111,13 +110,11 @@ function estimate() {
   const f = FILLINGS.find(x => x.id === filling.value);
   const kg = readWeight();
   if (!f || !f.price) return { f, kg, sum: null };
-  const base = f.price * kg;
-  const extra = rush.checked ? Math.round(base * RUSH_RATE) : 0;
-  return { f, kg, base, extra, sum: base + extra };
+  return { f, kg, sum: f.price * kg };
 }
 
 function renderTotal() {
-  const { f, kg, base, extra, sum } = estimate();
+  const { f, kg, sum } = estimate();
   const box = $('total');
   box.replaceChildren();
   if (!f) {
@@ -133,11 +130,10 @@ function renderTotal() {
     p.append(el('span', '', a), el('span', '', b));
     return p;
   };
-  box.append(row(`${uah(f.price)} × ${num(kg)} кг`, uah(base)));
-  if (extra) box.append(row('Термінове, +20%', uah(extra)));
+  box.append(row(`${uah(f.price)} × ${num(kg)} кг`, uah(sum)));
   const s = el('p', 'total__row total__sum');
   s.append(el('span', '', 'Орієнтовно'), el('span', '', uah(sum)));
-  box.append(s, el('p', 'hint', 'Без декору. Точну суму назве Оля.'));
+  box.append(s, el('p', 'hint', rush.checked ? 'Доплату за термінове замовлення уточнюйте.' : 'Остаточну суму уточнюйте в Олі.'));
 }
 
 /* Фото-референс */
@@ -205,7 +201,7 @@ form.addEventListener('submit', e => {
     `Начинка: ${f.name}`,
     `Вага: ${num(kg)} кг`,
     `Орієнтовна ціна: ${sum == null ? 'за запитом' : uah(sum)}`,
-    `Дата: ${date.value.split('-').reverse().join('.')}${rush.checked ? ' (термінове)' : ''}`,
+    `Дата: ${date.value.split('-').reverse().join('.')}${rush.checked ? ' (термінове, уточнити доплату)' : ''}`,
     `Декор: ${decor || 'без побажань'}`,
     `Фото: ${photo.files[0] ? photo.files[0].name : 'немає'}`,
     '',
