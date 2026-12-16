@@ -31,7 +31,7 @@ export function parseOrder(d) {
   };
   const ok =
     o.filling.length >= 1 && o.filling.length <= 80 &&
-    typeof o.weight === 'number' && o.weight >= 1 && o.weight <= 30 && Number.isInteger(o.weight * 2) &&
+    typeof o.weight === 'number' && o.weight >= 2 && o.weight <= 30 && Number.isInteger(o.weight * 2) &&
     (o.price === null || (typeof o.price === 'number' && o.price > 0 && o.price <= 200000)) &&
     /^\d{4}-\d{2}-\d{2}$/.test(o.date) &&
     o.decor.length <= 600 &&

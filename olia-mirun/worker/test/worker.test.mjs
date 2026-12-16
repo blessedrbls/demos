@@ -5,7 +5,7 @@ import worker from '../src/index.js';
 
 const ORIGIN = 'https://blessedrbls.github.io';
 const env = { TELEGRAM_TOKEN: 'fake', TELEGRAM_CHAT_ID: '1' };
-const order = { filling: 'Спартак', weight: 1.5, price: 1620, date: '2026-12-17', rush: true, decor: 'Рожевий', hasPhoto: true, name: 'Тест', phone: '+380971234567', website: '' };
+const order = { filling: 'Спартак', weight: 2.5, price: 2700, date: '2026-12-17', rush: true, decor: 'Рожевий', hasPhoto: true, name: 'Тест', phone: '+380971234567', website: '' };
 
 async function send(body, { origin = ORIGIN, method = 'POST', tg = () => new Response('{}') } = {}) {
   const sent = [];
@@ -22,7 +22,7 @@ test('valid order reaches Telegram', async () => {
   const { res, sent } = await send(order);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
-  assert.match(sent[0].text, /^🎂 Нове замовлення\n🍰 Начинка: Спартак\n⚖️ Вага: 1,5 кг\n💰 Орієнтовна ціна: 1\s620 грн\n📅 Дата: 17\.12\.2026\n⏰ Торт на завтра: так\n🎨 Декор: Рожевий\n📷 Фото: клієнт додав фото, попросіть надіслати в месенджер\n👤 Ім'я: Тест\n📞 Телефон: \+380971234567$/);
+  assert.match(sent[0].text, /^🎂 Нове замовлення\n🍰 Начинка: Спартак\n⚖️ Вага: 2,5 кг\n💰 Орієнтовна ціна: 2\s700 грн\n📅 Дата: 17\.12\.2026\n⏰ Торт на завтра: так\n🎨 Декор: Рожевий\n📷 Фото: клієнт додав фото, попросіть надіслати в месенджер\n👤 Ім'я: Тест\n📞 Телефон: \+380971234567$/);
 });
 test('other origins are refused', async () => {
   for (const origin of ['https://evil.example', null]) {
@@ -36,7 +36,7 @@ test('honeypot looks fine but sends nothing', async () => {
   assert.equal(res.status, 200); assert.equal(sent.length, 0);
 });
 test('bad or oversized input is refused', async () => {
-  for (const patch of [{ name: 'а'.repeat(81) }, { decor: 'а'.repeat(601) }, { filling: '' }, { weight: 0.5 }, { weight: 1.3 }, { phone: '123' }, { date: 'x' }, { price: 'free' }]) {
+  for (const patch of [{ name: 'а'.repeat(81) }, { decor: 'а'.repeat(601) }, { filling: '' }, { weight: 1.5 }, { weight: 2.3 }, { phone: '123' }, { date: 'x' }, { price: 'free' }]) {
     const { res, sent } = await send({ ...order, ...patch });
     assert.equal(res.status, 400, JSON.stringify(patch).slice(0, 40)); assert.equal(sent.length, 0);
   }
