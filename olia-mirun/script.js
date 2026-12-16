@@ -105,6 +105,7 @@ function setActive(i, scroll) {
 }
 
 function openList() {
+  filling.focus({ preventScroll: true }); // Safari не дає кнопці фокус після кліку
   list.hidden = false;
   filling.setAttribute('aria-expanded', 'true');
   setActive(Math.max(0, FILLINGS.findIndex(f => f.id === filling.value)), true);
@@ -141,23 +142,116 @@ filling.addEventListener('keydown', e => {
 });
 
 /* Дата і терміновість: термінове замовлення означає торт на завтра */
+function iso(d) {
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
 function isoDay(offset) {
   const d = new Date();
   d.setDate(d.getDate() + offset);
-  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  return iso(d);
 }
-date.min = isoDay(1);
+function fromIso(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+const longDate = d => d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*р\.$/, '');
 
-date.addEventListener('change', () => {
-  rush.checked = date.value === isoDay(1);
+function setDate(value) {
+  date.value = value;
+  date.textContent = value ? longDate(fromIso(value)) : 'Оберіть дату';
+  rush.checked = value === isoDay(1);
   setError('date', '');
   renderTotal();
+}
+rush.addEventListener('change', () => setDate(rush.checked ? isoDay(1) : ''));
+
+/* Календар */
+const CAL_DAYS_AHEAD = 365;
+const cal = $('cal');
+let calDay = null; // день, на якому стоїть фокус
+
+const clampDay = s => s < isoDay(1) ? isoDay(1) : s > isoDay(CAL_DAYS_AHEAD) ? isoDay(CAL_DAYS_AHEAD) : s;
+
+function drawCal() {
+  const cur = fromIso(calDay), y = cur.getFullYear(), m = cur.getMonth();
+  const title = new Date(y, m, 1).toLocaleDateString('uk-UA', { month: 'long' });
+  $('calTitle').textContent = `${title[0].toUpperCase()}${title.slice(1)} ${y}`;
+  $('calPrev').disabled = iso(new Date(y, m, 0)) < isoDay(1);
+  $('calNext').disabled = iso(new Date(y, m + 1, 1)) > isoDay(CAL_DAYS_AHEAD);
+
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7; // тиждень починається з понеділка
+  const count = new Date(y, m + 1, 0).getDate();
+  const rows = [];
+  for (let n = 1 - lead; n <= count; n += 7) {
+    const tr = el('tr');
+    for (let k = n; k < n + 7; k++) {
+      const td = el('td');
+      if (k >= 1 && k <= count) {
+        const d = new Date(y, m, k), v = iso(d);
+        const b = el('button', 'cal__day', String(k));
+        b.type = 'button';
+        b.dataset.day = v;
+        b.tabIndex = v === calDay ? 0 : -1;
+        b.disabled = v !== clampDay(v);
+        b.setAttribute('aria-label', longDate(d));
+        td.setAttribute('aria-selected', String(v === date.value));
+        td.append(b);
+      }
+      tr.append(td);
+    }
+    rows.push(tr);
+  }
+  $('calDays').replaceChildren(...rows);
+}
+function focusDay() {
+  cal.querySelector(`[data-day="${calDay}"]`).focus({ preventScroll: true });
+}
+function moveMonth(step) {
+  const d = fromIso(calDay);
+  const last = new Date(d.getFullYear(), d.getMonth() + step + 1, 0).getDate();
+  calDay = clampDay(iso(new Date(d.getFullYear(), d.getMonth() + step, Math.min(d.getDate(), last))));
+  drawCal();
+}
+function openCal() {
+  calDay = clampDay(date.value || isoDay(1));
+  drawCal();
+  cal.hidden = false;
+  date.setAttribute('aria-expanded', 'true');
+  focusDay();
+  cal.scrollIntoView({ block: 'nearest', behavior: smooth() });
+}
+function closeCal(refocus) {
+  if (cal.hidden) return;
+  cal.hidden = true;
+  date.setAttribute('aria-expanded', 'false');
+  if (refocus) date.focus({ preventScroll: true });
+}
+
+date.addEventListener('click', () => cal.hidden ? openCal() : closeCal());
+$('calPrev').addEventListener('click', () => moveMonth(-1));
+$('calNext').addEventListener('click', () => moveMonth(1));
+$('calDays').addEventListener('click', e => {
+  const b = e.target.closest('.cal__day');
+  if (b) { setDate(b.dataset.day); closeCal(true); }
 });
-rush.addEventListener('change', () => {
-  date.value = rush.checked ? isoDay(1) : '';
-  setError('date', '');
-  renderTotal();
+$('calDays').addEventListener('keydown', e => {
+  if (e.key === 'PageUp' || e.key === 'PageDown') {
+    e.preventDefault();
+    moveMonth(e.key === 'PageUp' ? -1 : 1);
+    return focusDay();
+  }
+  const d = fromIso(calDay), wd = (d.getDay() + 6) % 7;
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -wd, End: 6 - wd }[e.key];
+  if (step === undefined) return;
+  e.preventDefault();
+  d.setDate(d.getDate() + step);
+  calDay = clampDay(iso(d));
+  drawCal();
+  focusDay();
 });
+cal.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeCal(true); } });
+document.addEventListener('pointerdown', e => { if (!$('dateBox').contains(e.target)) closeCal(); });
+$('dateBox').addEventListener('focusout', e => { if (e.relatedTarget && !$('dateBox').contains(e.relatedTarget)) closeCal(); });
 
 /* Вага */
 function readWeight() {
@@ -345,6 +439,7 @@ function setSending(on) {
 function reset() {
   form.reset();
   setFilling('');
+  setDate('');
   clearPhoto();
   ['filling', 'date', 'photo', 'name', 'phone'].forEach(k => setError(k, ''));
   $('e-send').textContent = '';

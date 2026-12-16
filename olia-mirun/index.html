@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Lora:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -87,8 +87,21 @@
           </div>
 
           <div class="field">
-            <label for="f-date">Дата</label>
-            <input id="f-date" name="date" type="date" aria-describedby="e-date">
+            <span class="label" id="l-date">Дата</span>
+            <div class="select" id="dateBox">
+              <button class="select__btn select__btn--date" id="f-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal" aria-labelledby="l-date f-date" aria-describedby="e-date">Оберіть дату</button>
+              <div class="cal" id="cal" role="dialog" aria-label="Вибір дати" hidden>
+                <div class="cal__head">
+                  <button type="button" id="calPrev" aria-label="Попередній місяць"></button>
+                  <p id="calTitle" aria-live="polite"></p>
+                  <button type="button" id="calNext" aria-label="Наступний місяць"></button>
+                </div>
+                <table role="grid" aria-labelledby="calTitle">
+                  <thead><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Нд</th></tr></thead>
+                  <tbody id="calDays"></tbody>
+                </table>
+              </div>
+            </div>
             <p class="err" id="e-date"></p>
           </div>
 
@@ -212,6 +225,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
