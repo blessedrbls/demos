@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КрасаPETа: грумінг собак і котів у центрі Одеси</title>
+  <meta name="description" content="Грумінг-салон КрасаPETа, Одеса, вул. Коблевська 32. Щодня з 10:00 до 18:00. Ціни за породами, фото робіт, онлайн-запис. Телефон 093 534 31 95.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7d8998">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="КрасаPETа, грумінг-салон в Одесі">
+  <meta property="og:description" content="Грумінг собак і котів у центрі Одеси. Ціни за породами та запис.">
+  <meta property="og:url" content="https://blessedrbls.github.io/demos/krasapeta/">
+  <meta property="og:image" content="https://blessedrbls.github.io/demos/krasapeta/img/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237d8998' d='M0 0h32v32H0z'/%3E%3Cg fill='%23fc7420'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Ccircle cx='7' cy='14' r='3'/%3E%3Ccircle cx='13' cy='8' r='3'/%3E%3Ccircle cx='20' cy='8' r='3'/%3E%3Ccircle cx='25' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@800&family=Noto+Sans:wght@400;700&family=Roboto+Serif:wdth,wght@112,400;112,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <p class="logo brush"><small>Grooming salon</small>КрасаPETа</p>
+  <div class="hero__grid">
+    <div class="hero__text">
+      <h1>Грумінг собак і котів у центрі Одеси</h1>
+      <p>Професійні майстри та дбайливе ставлення до тварин. Вул. Коблевська 32, щодня з 10:00 до 18:00.</p>
+      <a class="btn brush" href="#booking">Записатися</a>
+    </div>
+    <img class="hero__photo" src="img/big-1.webp" width="800" height="1000" alt="Пухнастий чау-чау після грумінгу на дивані салону" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+  <section id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">Роботи та ціни</h2>
+    <p class="sub">Оберіть породу</p>
+    <div class="breeds" id="breeds" role="group" aria-label="Порода"></div>
+
+    <div class="result" id="result">
+      <div class="photos" id="photos" tabindex="0" role="region" aria-label="Фото робіт"></div>
+      <div class="card">
+        <table id="price-table" aria-live="polite"></table>
+        <div id="more"></div>
+        <p class="attention"><span class="bang" aria-hidden="true"></span><span>Вартість залежить від розміру та стану шерсті</span></p>
+        <button class="btn brush" type="button" id="book-breed">Записатися</button>
+      </div>
+    </div>
+    <noscript><p class="card pad">Щоб побачити ціни, увімкніть JavaScript або зателефонуйте: 093 534 31 95.</p></noscript>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Послуги</h2>
+    <p class="sub">Що входить</p>
+    <div class="card">
+      <dl class="services">
+        <div><dt>Комплекс</dt><dd>Купання, вичісування, стрижка, підстригання кігтів та чищення вушок.</dd></div>
+        <div><dt>Гігієна</dt><dd>Купання, вичісування, підстригання кігтів та чищення вушок. Без стрижки.</dd></div>
+        <div><dt>Купання</dt><dd>Миття шампунем під тип шерсті та сушіння феном.</dd></div>
+        <div><dt>Експрес-линька</dt><dd>Купання, видування та вичісування підшерстка, щоб удома було менше шерсті.</dd></div>
+      </dl>
+
+      <div class="extras">
+        <div>
+          <h3 class="band">Додаткові послуги</h3>
+          <ul class="list">
+            <li><b>Підстригання кігтів</b><span>100 грн</span></li>
+            <li><b>Підстригання кігтів і підпил</b><span>150 грн</span></li>
+            <li><b>Чищення вух</b><span>100 грн</span></li>
+            <li><b>Чищення параанальних залоз</b><span>100 грн</span></li>
+            <li><b>Чищення зубів пастою</b><span>100 грн</span></li>
+            <li><b>Шампунь від паразитів</b><span>50 грн</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="band">Креативні послуги</h3>
+          <ul class="list">
+            <li><b>Фарбування</b><span>від 200 грн</span></li>
+            <li><b>Малюнок по шерсті</b><span>від 100 грн</span></li>
+            <li><b>Стрази на вушка</b><span>100 грн</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rules">
+        <h3><span class="bang" aria-hidden="true"></span>До уваги клієнтів<span class="bang" aria-hidden="true"></span></h3>
+        <p>Агресія з боку улюбленця: +50% від прайсу</p>
+        <p>Вичіс ковтунів від 100 грн</p>
+        <p>За наявності бліх не приймаємо</p>
+        <p>Беремось за тваринок будь&#8209;якого розміру та породи. Не знайшли свого улюбленця в переліку? Уточніть вартість за телефоном <a href="tel:+380935343195">093 534 31 95</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" aria-labelledby="booking-title">
+    <h2 id="booking-title">Запис</h2>
+    <p class="sub">Щодня з 10:00 до 18:00</p>
+    <form class="card form" id="form" novalidate>
+      <label>Порода
+        <select name="breed" required></select>
+      </label>
+      <label>Послуга
+        <select name="service" required>
+          <option value="">Оберіть послугу</option>
+          <option>Комплекс</option>
+          <option>Гігієна</option>
+          <option>Купання</option>
+          <option>Експрес-линька</option>
+          <option>Інше, напишу в коментарі</option>
+        </select>
+      </label>
+      <label>Ім'я власника
+        <input name="owner" autocomplete="name" required maxlength="60">
+      </label>
+      <label>Телефон
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="093 000 00 00" required maxlength="20">
+      </label>
+      <label>Ім'я улюбленця
+        <input name="pet" autocomplete="off" required maxlength="40">
+      </label>
+      <div class="when">
+        <label>Бажана дата
+          <input name="date" type="date" required>
+        </label>
+        <label>Час
+          <select name="time" required></select>
+        </label>
+      </div>
+      <label class="wide">Коментар <span class="opt">(необов'язково)</span>
+        <textarea name="comment" rows="3" maxlength="500" placeholder="Вік, вага, ковтуни, особливості характеру"></textarea>
+      </label>
+      <p class="error wide" id="error" role="alert" hidden></p>
+      <button class="btn brush wide" type="submit">Записатися</button>
+    </form>
+    <div class="card thanks" id="thanks" tabindex="-1" hidden>
+      <p>Дякуємо! Ми зв'яжемося з вами, щоб підтвердити час</p>
+      <button class="link" type="button" id="again">Записати ще одного улюбленця</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="logo brush"><small>Grooming salon</small>КрасаPETа</p>
+  <div class="footer__grid">
+    <p><b>Адреса</b><a href="https://www.google.com/maps/search/?api=1&query=Одеса,+вулиця+Коблевська+32" target="_blank" rel="noopener">Одеса, вул. Коблевська 32, центр міста</a></p>
+    <p><b>Графік</b>Щодня з 10:00 до 18:00</p>
+    <p><b>Телефон</b><a href="tel:+380935343195">093 534 31 95</a></p>
+    <p><b>Instagram</b><a href="https://www.instagram.com/grooming_salon_krasapeta/" target="_blank" rel="noopener">@grooming_salon_krasapeta</a></p>
+  </div>
+</footer>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
