@@ -8,4 +8,4 @@ One-page static demo (HTML, CSS, JS, no build step) for the balloon shop [@gelev
 - Order window: chosen composition, name, phone, date, time, delivery address, comment.
 - How to order in three steps, address, click-to-call phones, Instagram link.
 
-The demo sends nothing: `sendToTelegram()` in `script.js` is a stub with a note on where the bot token goes. Photos come from the shop's Instagram; some prices are examples. Compositions live in the `CATALOG` array in `script.js`.
+The demo sends nothing: `sendToTelegram()` in `script.js` is a stub with a note on where the bot token goes. Photos come from the shop's Instagram; example prices are labelled "демо-ціна" (demo price) on the page. Compositions live in the `CATALOG` array in `script.js`.
