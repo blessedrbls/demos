@@ -285,24 +285,24 @@ $("filters").addEventListener("click", (e) => {
 /* ---------- Cart ---------- */
 
 const KEY = "solodka-mimi-cart";
-let cart = []; // { row, qty, wish }
+let cart = []; // { row, qty }
 
 function saveCart() {
-  try { localStorage.setItem(KEY, JSON.stringify(cart.map(({ row, qty, wish }) => [row.name, row.size, qty, wish]))); } catch { /* private mode */ }
+  try { localStorage.setItem(KEY, JSON.stringify(cart.map(({ row, qty }) => [row.name, row.size, qty]))); } catch { /* private mode */ }
 }
 // Prices are always taken from the catalogue, never from the saved cart
 function restoreCart() {
   try {
-    cart = (JSON.parse(localStorage.getItem(KEY)) || []).map(([name, size, qty, wish]) => {
+    cart = (JSON.parse(localStorage.getItem(KEY)) || []).map(([name, size, qty]) => {
       const row = rows.find((r) => r.name === name && r.size === size);
-      return row && { row, qty: clampQty(qty, row.min), wish: wish || "" };
+      return row && { row, qty: clampQty(qty, row.min) };
     }).filter(Boolean);
   } catch { cart = []; }
 }
-function addToCart(row, qty, wish = "") {
-  const line = cart.find((l) => l.row === row && l.wish === wish);
+function addToCart(row, qty) {
+  const line = cart.find((l) => l.row === row);
   if (line) line.qty = clampQty(line.qty + qty, row.min);
-  else cart.push({ row, qty, wish });
+  else cart.push({ row, qty });
   $("thanks").hidden = true;
   drawCart();
 }
@@ -332,7 +332,7 @@ function drawCart() {
     const { row } = line;
     const li = document.createElement("li");
     li.innerHTML = `<img src="${esc(src(photoOf(row)))}" width="72" height="72" alt="">
-      <div class="line__name"><b>${esc(row.name)}</b><span>${esc(row.size)}</span>${line.wish ? `<span>Побажання: ${esc(line.wish)}</span>` : ""}</div>
+      <div class="line__name"><b>${esc(row.name)}</b><span>${esc(row.size)}</span></div>
       <div class="line__qty">${stepper(row, line.qty)}${row.min > 1 ? `<span>від ${row.min} шт.</span>` : ""}</div>
       <b class="line__sum">${lineSum(line)}</b>
       <button class="line__del" type="button" aria-label="Прибрати: ${esc(row.name)}">Прибрати</button>`;
@@ -425,7 +425,7 @@ form.addEventListener("submit", async (e) => {
   const where = { "Доставка по Рівному": f.address.value.trim(), "Нова пошта": `${f.city.value.trim()}, відділення ${f.branch.value.trim()}` }[way];
   await sendToTelegram([
     "Нове замовлення",
-    ...cart.map((l) => `${[l.row.name, l.row.size].filter(Boolean).join(", ")}: ${l.qty} шт., ${lineSum(l)}${l.wish ? ` (побажання: ${l.wish})` : ""}`),
+    ...cart.map((l) => `${[l.row.name, l.row.size].filter(Boolean).join(", ")}: ${l.qty} шт., ${lineSum(l)}`),
     `Разом: ${totals().text}`,
     `Ім’я: ${f.name.value.trim()}`,
     `Телефон: ${f.phone.value.trim()}`,
@@ -469,46 +469,40 @@ askForm.addEventListener("submit", async (e) => {
   $("ask-thanks").focus();
 });
 
-/* ---------- Box builder ---------- */
+/* ---------- First screen: a gift and the card to it ---------- */
 
-function startBuilder() {
-  const b = $("builder"), el = b.elements, submit = b.querySelector("[type=submit]");
-  const sizesOf = (name) => rows.filter((r) => r.name === name).map((row) => {
-    const [, cm, macarons] = row.size.match(/Діаметр (\d+) см(?:, (\d+) макарон)?/) || [];
-    return cm && { row, cm: Number(cm), macarons: Number(macarons) || 0 };
-  }).filter(Boolean);
-  const box = makeBox(document.querySelector(".box__stage"));
-  let current = null, cm = 30;
+// Photos of the catalogue rows offered on the first screen
+const GIFTS = ["mix-macaron-21.webp", "tulip-bouquet-s.webp", "tulip-macaron-21.webp", "mix-box-25.webp", "mix-bouquet-m4.webp"];
 
-  const update = () => {
-    const pair = BOX_PRODUCTS[el.kind.value];
-    const sizes = sizesOf(el.macaron.checked ? pair.macaron : pair.plain);
-    current = sizes.find((s) => s.cm === cm) || sizes[0];
-    if (!current) { $("builder").hidden = $("box").hidden = true; return; } // these products left the catalogue
-    cm = current.cm;
-    $("box-sizes").innerHTML = sizes.map((s) => `<label><input type="radio" name="cm" value="${s.cm}"${s === current ? " checked" : ""}><span>${s.cm}</span></label>`).join("");
-    const withMacaron = sizesOf(pair.macaron).find((s) => s.cm === cm);
-    $("box-macaron").textContent = withMacaron ? `Додати ${withMacaron.macarons} макарон` : "Додати макарон";
-    $("box-price").textContent = current.row.price ? money(current.row.price) : NO_PRICE;
-    submit.disabled = false;
-    box.show({ kind: el.kind.value, cm, macarons: current.macarons });
+function startGift() {
+  const form = $("pick"), submit = form.querySelector("[type=submit]"), card = $("gift-card"), orderCard = $("form").elements.card;
+  const gifts = GIFTS.map((photo) => rows.find((r) => r.photo === photo)).filter(Boolean);
+  if (!gifts.length) { form.hidden = true; return; } // these products left the catalogue
+  $("gifts").innerHTML = gifts.map((g, i) => `<label><input type="radio" name="gift" value="${i}"${i ? "" : " checked"}><img src="${esc(src(g.photo))}" width="90" height="90" alt="${esc(g.name)}"></label>`).join("");
+  const chosen = () => gifts[form.elements.gift.value];
+  const show = () => {
+    const g = chosen();
+    $("gift-photo").src = src(g.photo);
+    $("gift-photo").alt = g.name;
+    $("gift-name").textContent = [g.name, g.size].filter(Boolean).join(", ");
+    $("gift-price").textContent = g.price ? money(g.price) : NO_PRICE;
   };
-  b.addEventListener("change", (e) => {
-    if (e.target.name === "cm") cm = Number(e.target.value);
-    update();
-    if (e.target.name === "cm") b.querySelector("[name=cm]:checked").focus({ preventScroll: true });
-  });
+  form.addEventListener("change", show);
+  // The card here and the card field in the order are the same text
+  card.addEventListener("input", () => { orderCard.value = card.value; });
+  orderCard.addEventListener("input", () => { card.value = orderCard.value; });
+  if (orderCard.value) card.value = orderCard.value; else orderCard.value = card.value;
   let timer;
-  b.addEventListener("submit", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    addToCart(current.row, current.row.min, box.wish());
+    addToCart(chosen(), chosen().min);
     submit.textContent = "Додано";
-    $("live").textContent = `${current.row.name} додано в кошик`;
+    $("live").textContent = `${chosen().name} додано в кошик`;
     clearTimeout(timer);
     timer = setTimeout(() => { submit.textContent = "У кошик"; }, 1600);
   });
-  $("box-shuffle").addEventListener("click", () => box.shuffle());
-  update();
+  submit.disabled = false;
+  show();
 }
 
 /* ---------- Start ---------- */
@@ -518,7 +512,7 @@ loadCatalog().then((list) => {
   drawCatalog();
   restoreCart();
   drawCart();
-  startBuilder();
+  startGift();
 }).catch((err) => {
   console.error(err);
   $("goods").removeAttribute("aria-busy");

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Old+Standard+TT:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -40,29 +40,20 @@
         <a class="btn btn--line" href="#catalog">Обрати букет</a>
       </div>
 
-      <div class="box" id="box">
-        <div class="box__stage">
-          <div class="box__rim"></div>
-          <div class="box__layer"></div>
-        </div>
-        <p class="box__tip">Торкніться квітки, щоб замінити її. <button type="button" id="box-shuffle">Перемішати</button></p>
+      <div class="gift">
+        <img id="gift-photo" width="900" height="900" alt="" src="img/mix-macaron-21.webp">
+        <label class="card"><span class="sr">Текст листівки</span><textarea id="gift-card" rows="4" placeholder="Напишіть тут своє привітання"></textarea></label>
       </div>
 
-      <form class="builder" id="builder">
-        <h2>Зберіть свою коробку</h2>
-        <fieldset><legend class="sr">Начинка</legend>
-          <div class="choice">
-            <label><input type="radio" name="kind" value="mix" checked><span>Мікс квітів</span></label>
-            <label><input type="radio" name="kind" value="tulips"><span>Тюльпани</span></label>
-          </div>
-        </fieldset>
-        <fieldset><legend>Діаметр, см</legend><div class="choice" id="box-sizes"></div></fieldset>
-        <label class="tick"><input type="checkbox" name="macaron" checked><span id="box-macaron">Додати макарон</span></label>
-        <div class="builder__buy">
-          <p aria-live="polite"><b id="box-price">…</b></p>
+      <form class="pick" id="pick">
+        <h2>Привітаю від вашого імені</h2>
+        <p>Оберіть подарунок і напишіть побажання просто на листівці. Я підпишу її за вас.</p>
+        <fieldset><legend class="sr">Подарунок</legend><div class="pick__gifts" id="gifts"></div></fieldset>
+        <p class="pick__name" id="gift-name" aria-live="polite"></p>
+        <div class="pick__buy">
+          <b id="gift-price">…</b>
           <button class="btn" type="submit" disabled>У кошик</button>
         </div>
-        <small>Це ескіз: справжню композицію Марія складає вручну.</small>
       </form>
     </div>
   </section>
@@ -226,8 +217,7 @@
   </div>
 </dialog>
 
-<script src="source.js?v=3"></script>
-<script src="box.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<script src="source.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
