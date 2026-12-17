@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@800&family=Noto+Sans:wght@400;700&family=Roboto+Serif:wdth,wght@112,400;112,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -28,7 +28,14 @@
       <p>Професійні майстри та дбайливе ставлення до тварин. Вул. Коблевська 32, щодня з 10:00 до 18:00.</p>
       <a class="btn brush" href="#booking">Записатися</a>
     </div>
-    <img class="hero__photo" src="img/big-1.webp" width="800" height="1000" alt="Пухнастий чау-чау після грумінгу на дивані салону" fetchpriority="high">
+    <figure class="comb" id="comb">
+      <div class="comb__stage" id="comb-stage">
+        <img src="img/molly-after.webp" width="800" height="800" alt="Мальтіпу Моллі після грумінгу" fetchpriority="high">
+        <canvas width="800" height="800" aria-hidden="true"></canvas>
+        <svg class="comb__tool" viewBox="0 0 120 64" aria-hidden="true"><path class="comb__teeth" d="M8 16v44M16 16v44M24 16v44M32 16v44M40 16v44M48 16v44M56 16v44M64 16v44M72 16v44M80 16v44M88 16v44M96 16v44M104 16v44M112 16v44"/><path class="comb__spine" d="M2 4l116-2 1 16-117 2z"/></svg>
+      </div>
+      <figcaption class="band"><span id="comb-text" aria-live="polite">Розчешіть Моллі</span><button type="button" id="comb-btn">Показати після</button></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -49,6 +56,8 @@
     </div>
     <noscript><p class="card pad">Щоб побачити ціни, увімкніть JavaScript або зателефонуйте: 093 534 31 95.</p></noscript>
   </section>
+
+  <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <section id="services" aria-labelledby="services-title">
     <h2 id="services-title">Послуги</h2>
@@ -93,23 +102,26 @@
     </div>
   </section>
 
+  <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
   <section id="booking" aria-labelledby="booking-title">
     <h2 id="booking-title">Запис</h2>
     <p class="sub">Щодня з 10:00 до 18:00</p>
     <form class="card form" id="form" novalidate>
-      <label>Порода
-        <select name="breed" required></select>
-      </label>
-      <label>Послуга
-        <select name="service" required>
-          <option value="">Оберіть послугу</option>
-          <option>Комплекс</option>
-          <option>Гігієна</option>
-          <option>Купання</option>
-          <option>Експрес-линька</option>
-          <option>Інше, напишу в коментарі</option>
-        </select>
-      </label>
+      <div class="field">
+        <span class="field__label" id="l-breed">Порода</span>
+        <div class="picker" data-picker="breed">
+          <input type="hidden" name="breed" required>
+          <button class="picker__btn" type="button" id="b-breed" aria-labelledby="l-breed b-breed">Оберіть породу</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field__label" id="l-service">Послуга</span>
+        <div class="picker" data-picker="service">
+          <input type="hidden" name="service" required>
+          <button class="picker__btn" type="button" id="b-service" aria-labelledby="l-service b-service">Оберіть послугу</button>
+        </div>
+      </div>
       <label>Ім'я власника
         <input name="owner" autocomplete="name" required maxlength="60">
       </label>
@@ -120,12 +132,20 @@
         <input name="pet" autocomplete="off" required maxlength="40">
       </label>
       <div class="when">
-        <label>Бажана дата
-          <input name="date" type="date" required>
-        </label>
-        <label>Час
-          <select name="time" required></select>
-        </label>
+        <div class="field">
+        <span class="field__label" id="l-date">Бажана дата</span>
+        <div class="picker" data-picker="date">
+          <input type="hidden" name="date" required>
+          <button class="picker__btn picker__btn--date" type="button" id="b-date" aria-labelledby="l-date b-date">Дата</button>
+        </div>
+      </div>
+        <div class="field">
+        <span class="field__label" id="l-time">Час</span>
+        <div class="picker" data-picker="time">
+          <input type="hidden" name="time" required>
+          <button class="picker__btn" type="button" id="b-time" aria-labelledby="l-time b-time">Час</button>
+        </div>
+      </div>
       </div>
       <label class="wide">Коментар <span class="opt">(необов'язково)</span>
         <textarea name="comment" rows="3" maxlength="500" placeholder="Вік, вага, ковтуни, особливості характеру"></textarea>
@@ -135,6 +155,8 @@
     </form>
     <div class="card thanks" id="thanks" tabindex="-1" hidden>
       <p>Дякуємо! Ми зв'яжемося з вами, щоб підтвердити час</p>
+      <p class="thanks__sum" id="thanks-sum"></p>
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <button class="link" type="button" id="again">Записати ще одного улюбленця</button>
     </div>
   </section>
@@ -150,6 +172,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
