@@ -9,3 +9,4 @@
 - [Helium Balloons Lviv](https://blessedrbls.github.io/demos/gelevi-kulki-lviv/)
 - [Olia Myrun pastry chef](https://blessedrbls.github.io/demos/olia-mirun/)
 - [KrasaPETa grooming](https://blessedrbls.github.io/demos/krasapeta/)
+- [Solodka Mimi marshmallow bouquets](https://blessedrbls.github.io/demos/solodka-mimi/)

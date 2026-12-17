@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Солодка Мімі: зефірні букети з доставкою по Україні</title>
+  <meta name="description" content="Зефірні букети, квіти в коробках і макарон від Марії. Самовивіз і доставка по Рівному, відправка по Україні Новою поштою. Телефон 098 617 59 84.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6ccd4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Солодка Мімі, зефірні букети">
+  <meta property="og:description" content="Зефірні букети з доставкою по Україні.">
+  <meta property="og:url" content="https://blessedrbls.github.io/demos/solodka-mimi/">
+  <meta property="og:image" content="https://blessedrbls.github.io/demos/solodka-mimi/img/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6ccd4' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23a02848' d='M16 25C9 25 7 19 8 9l4 4 4-6 4 6 4-4c1 10-1 16-8 16z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Old+Standard+TT:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <a class="top__name" href="#start">Солодка Мімі</a>
+  <nav aria-label="Розділи">
+    <a href="#catalog">Каталог</a>
+    <a href="#terms">Умови</a>
+    <a href="#workshop">Майстер-класи</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+  <a class="top__cart" href="#order">Кошик <b id="top-count">0</b></a>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <div class="hero__text">
+      <h1>Солодка Мімі</h1>
+      <p>Зефірні букети з доставкою по Україні. Їх не треба поливати, але дуже хочеться з’їсти.</p>
+      <a class="btn" href="#catalog">Обрати букет</a>
+    </div>
+    <img src="img/hero.webp" width="1100" height="1444" alt="Зефірний букет із рожевих і бузкових квітів" fetchpriority="high">
+  </section>
+
+  <section class="wrap" id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Каталог</h2>
+    <div class="filters" id="filters" role="group" aria-label="Категорія"></div>
+    <div class="goods" id="goods" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <noscript><p>Щоб побачити каталог, увімкніть JavaScript або зателефонуйте: 098 617 59 84.</p></noscript>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <h2 id="order-title">Кошик</h2>
+      <p id="cart-empty">Тут поки порожньо. Додайте букет або коробку з <a href="#catalog">каталогу</a>.</p>
+
+      <div class="order__grid" id="order-body" hidden>
+        <div class="cart">
+          <ul id="cart-list"></ul>
+          <p class="cart__total"><span>Разом</span><b id="cart-total"></b></p>
+          <p class="cart__note" id="cart-note" hidden></p>
+          <p class="cart__note">Доставка в суму не входить.</p>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <h3>Оформлення</h3>
+          <div class="pair">
+            <label>Ім’я<input name="name" autocomplete="name" required></label>
+            <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="098 000 00 00" required></label>
+          </div>
+
+          <div class="field">
+            <span id="l-date">Дата відправки або видачі</span>
+            <div class="picker" id="date-picker"></div>
+            <small id="date-hint">Марія приймає замовлення мінімум за 3-7 днів, до свят краще за 2-3 тижні.</small>
+          </div>
+
+          <fieldset>
+            <legend>Як отримати</legend>
+            <div class="choice">
+              <label><input type="radio" name="way" value="Самовивіз у Рівному" checked><span>Самовивіз у Рівному</span></label>
+              <label><input type="radio" name="way" value="Доставка по Рівному"><span>Доставка по Рівному</span></label>
+              <label><input type="radio" name="way" value="Нова пошта"><span>Нова пошта</span></label>
+            </div>
+            <p class="hint" id="way-hint" aria-live="polite"></p>
+            <label data-way="Доставка по Рівному" hidden>Адреса в Рівному<input name="address" autocomplete="street-address"></label>
+            <div class="pair" data-way="Нова пошта" hidden>
+              <label>Місто<input name="city" autocomplete="address-level2"></label>
+              <label>Номер відділення<input name="branch" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+
+          <label><span>Привітаю від вашого імені: текст листівки <i>(необов’язково)</i></span><textarea name="card" rows="3"></textarea></label>
+          <label><span>Коментар <i>(необов’язково)</i></span><textarea name="comment" rows="2"></textarea></label>
+
+          <p class="error" id="error" role="alert" hidden></p>
+          <p class="notice" id="pay-notice" role="status" hidden>Онлайн-оплата карткою буде підключена в робочій версії</p>
+          <div class="buttons">
+            <button class="btn" type="button" id="pay">Оплатити онлайн (LiqPay)</button>
+            <button class="btn btn--line" type="submit">Замовити без оплати</button>
+          </div>
+          <p class="hint">Марія готує замовлення після передоплати: повної або 50%, якщо ви забираєте самі. <a href="#terms">Усі умови</a></p>
+        </form>
+      </div>
+
+      <div class="thanks" id="thanks" tabindex="-1" hidden>
+        <p class="thanks__title">Дякуємо! Марія зв’яжеться з вами</p>
+        <p id="thanks-sum"></p>
+        <button class="btn btn--line" type="button" id="again">Повернутися до каталогу</button>
+        <p class="thanks__demo">Це демо, замовлення нікуди не надіслано. У робочій версії воно приходить Марії в Telegram.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="maria wrap" aria-labelledby="maria-title">
+    <img src="img/maria.webp" width="900" height="1124" loading="lazy" alt="Марія з великим зефірним букетом">
+    <div>
+      <h2 id="maria-title">Я Маша</h2>
+      <p class="lead">Кондитер, флорист і трохи чарівниця. Принаймні так кажуть мої замовники.</p>
+      <p>Понад 7 років працюю в кондитерській справі, зефірні букети роблю понад 3 роки. Так, вони їстівні, смачні та фотогенічні.</p>
+      <h3>Привітаю від вашого імені</h3>
+      <p>Працюю в Рівному, а подарунок може поїхати в будь-яке місто України. Напишіть під час оформлення текст листівки, і я підпишу її за вас.</p>
+    </div>
+  </section>
+
+  <section class="terms wrap" id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title">Умови</h2>
+    <dl>
+      <div><dt>Коли замовляти</dt><dd>Мінімум за 3-7 днів до дати видачі, і врахуйте час на доставку. До свят, як-от 8 березня, найкраще за 2-3 тижні.</dd></div>
+      <div><dt>Передоплата</dt><dd>Замовлення прийняте після повної передоплати на рахунок ФОП або після 50%, якщо решту сплачуєте при самовивозі. Без передоплати замовлення не готую.</dd></div>
+      <div><dt>Самовивіз</dt><dd>Рівне, вул. Біла, в обумовлений час.</dd></div>
+      <div><dt>По Рівному</dt><dd>Доставка за тарифами таксі. Маршруткою не передаю.</dd></div>
+      <div><dt>Нова пошта</dt><dd>Відправляю коробочки, букети та кошики. Доставка й пакування оплачуються окремо. Післяплатою не відправляю.</dd></div>
+      <div><dt>Як зберігати</dt><dd>Найсмачніший зефір у перші 5-7 днів, а зберігається до 14. Тримайте його в сухому місці без сонця, залишки перекладіть у герметичний контейнер. У холодильнику може з’явитися конденсат.</dd></div>
+    </dl>
+  </section>
+
+  <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+    <img src="img/workshop.webp" width="1100" height="1210" loading="lazy" alt="Зефірні півонії, жоржини та гортензії, розкладені на столі">
+    <div>
+      <h2 id="workshop-title">Майстер-класи й техкарти</h2>
+      <p class="lead">Навчіться робити зефірні квіти самі.</p>
+      <p>Залиште заявку, і Марія розповість, які майстер-класи й техкарти зараз є. Ціна уточнюється.</p>
+      <button class="btn" type="button" id="ask">Залишити заявку</button>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <h2>Контакти</h2>
+    <ul class="contacts">
+      <li><span>Телефон</span><a href="tel:+380986175984">098 617 59 84</a></li>
+      <li><span>Viber</span><a href="viber://chat?number=%2B380986175984">098 617 59 84</a></li>
+      <li><span>Telegram</span><a href="https://t.me/+380986175984" target="_blank" rel="noopener">098 617 59 84</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/solodka_mimi/" target="_blank" rel="noopener">@solodka_mimi</a></li>
+    </ul>
+    <p class="demo">Демонстраційний сайт. Дані з форм нікуди не надсилаються, кошик зберігається лише у вашому браузері.</p>
+  </div>
+</footer>
+
+<a class="bar" id="bar" href="#order" hidden><span id="bar-count"></span><b id="bar-total"></b></a>
+<p class="sr" id="live" role="status"></p>
+
+<dialog id="ask-dialog" aria-labelledby="ask-title">
+  <form class="form" id="ask-form" novalidate>
+    <button class="close" type="button" aria-label="Закрити"></button>
+    <h3 id="ask-title">Заявка</h3>
+    <div class="choice">
+      <label><input type="radio" name="topic" value="Майстер-клас" checked><span>Майстер-клас</span></label>
+      <label><input type="radio" name="topic" value="Техкарта"><span>Техкарта</span></label>
+    </div>
+    <label>Ім’я<input name="name" autocomplete="name" required></label>
+    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="098 000 00 00" required></label>
+    <label><span>Що саме цікавить <i>(необов’язково)</i></span><textarea name="comment" rows="2"></textarea></label>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn" type="submit">Надіслати заявку</button>
+  </form>
+  <div class="thanks" id="ask-thanks" tabindex="-1" hidden>
+    <p class="thanks__title">Дякуємо! Марія зв’яжеться з вами</p>
+    <button class="btn btn--line" type="button">Закрити</button>
+    <p class="thanks__demo">Це демо, заявку нікуди не надіслано. У робочій версії вона приходить Марії в Telegram.</p>
+  </div>
+</dialog>
+
+<script src="source.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
