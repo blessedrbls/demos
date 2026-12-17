@@ -4,7 +4,8 @@ Live site: https://blessedrbls.github.io/demos/solodka-mimi/
 
 Static one-page demo shop (HTML, CSS, JS) for the Rivne confectioner [@solodka_mimi](https://www.instagram.com/solodka_mimi/). The site is in Ukrainian.
 
-- Catalogue with category filters, size picker and minimum order quantities.
+- Box builder on the first screen (`box.js`): pick flowers or tulips, a size and macarons, and the box fills with flowers cut out of the owner's photos (`img/box/`). Tap a flower to swap it. Prices and macaron counts come from the catalogue, and the chosen flowers go into the order as a wish.
+- Catalogue with category filters, size picker, minimum order quantities and large photos on click.
 - Cart with an automatic total, kept in the browser.
 - Checkout: date from tomorrow on, pickup, Rivne delivery or Nova Poshta, greeting card text. Custom calendar and lists with keyboard support.
 - Workshop request form.

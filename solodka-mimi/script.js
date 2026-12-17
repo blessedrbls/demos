@@ -168,11 +168,7 @@ function makeCalendar(root, labelledby, onpick) {
 
 /* ---------- Catalogue ---------- */
 
-const CATEGORIES = [
-  ["Усе", "mix-macaron-21.webp"], ["Букети", "mix-bouquet-l4.webp"], ["Коробки", "mix-box-40.webp"],
-  ["Тюльпани", "tulip-bouquet-s.webp"], ["Мікси", "mix-box-25.webp"], ["Компліменти", "gift-10x20.webp"],
-  ["Макарон", "macaron-box.webp"], ["Кошики", "basket-20.webp"], ["Новорічні", "newyear-box.webp"],
-];
+const CATEGORIES = ["Усе", "Букети", "Коробки", "Тюльпани", "Мікси", "Компліменти", "Макарон", "Кошики", "Новорічні"];
 const src = (photo) => (/^https?:/.test(photo) ? photo : `img/${photo}`);
 
 let rows = []; // one row per size, exactly as in the table
@@ -204,7 +200,7 @@ function makeCard(name, sizes, id) {
   el.className = "good";
   el.dataset.categories = [...new Set(sizes.flatMap((s) => s.categories))].join("|");
   el.innerHTML = `
-    <div class="good__photo"><img width="640" height="640" loading="lazy" alt=""><small hidden>На фото інший розмір</small></div>
+    <button class="good__photo" type="button" aria-label="Збільшити фото: ${esc(name)}"><img width="900" height="900" loading="lazy" alt=""><small hidden>На фото інший розмір</small></button>
     <h3 id="g${id}">${esc(name)}</h3>
     <p class="good__price" aria-live="polite"></p>
     ${sizes.length > 1 ? `<span class="sr" id="g${id}-size">Розмір, ${esc(name)}</span><div class="picker" id="g${id}-picker"></div>` : `<p class="good__size">${esc(row.size)}</p>`}
@@ -226,6 +222,7 @@ function makeCard(name, sizes, id) {
     makeList(el.querySelector(".picker"), `g${id}-size`, sizes.map((s) => ({ text: s.size, side: s.price ? money(s.price) : NO_PRICE })),
       (i) => { row = sizes[i]; show(); });
   }
+  el.querySelector(".good__photo").addEventListener("click", () => zoom(sizes, row));
   const add = el.querySelector(".btn");
   let timer;
   add.addEventListener("click", () => {
@@ -237,6 +234,30 @@ function makeCard(name, sizes, id) {
   });
   show();
   return el;
+}
+
+// Large photo; other photos of the same product are below it
+function zoom(sizes, row) {
+  const shots = sizes.filter((s, i) => s.photo && sizes.findIndex((x) => x.photo === s.photo) === i);
+  const show = (r) => {
+    $("zoom-img").src = src(photoOf(r));
+    $("zoom-name").textContent = [r.name, shots.length > 1 && r.size].filter(Boolean).join(", ");
+    [...$("zoom-more").children].forEach((b, i) => b.setAttribute("aria-pressed", shots[i].photo === photoOf(r)));
+  };
+  $("zoom-more").hidden = shots.length < 2;
+  $("zoom-more").replaceChildren(...shots.map((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<img src="${esc(src(s.photo))}" width="72" height="72" alt="${esc(s.size)}">`;
+    b.addEventListener("click", () => show(s));
+    return b;
+  }));
+  show(shots.find((s) => s.photo === photoOf(row)) || row);
+  $("zoom").showModal();
+}
+for (const d of document.querySelectorAll("dialog")) {
+  d.querySelector(".close").addEventListener("click", () => d.close());
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
 }
 
 function showCategory(cat) {
@@ -252,10 +273,8 @@ function drawCatalog() {
 
   // Known categories keep their order; a new one added to the table appears at the end
   const used = new Set(rows.flatMap((r) => r.categories));
-  const known = CATEGORIES.filter(([c]) => c === "Усе" || used.delete(c));
-  const extra = [...used].map((c) => [c, photoOf(rows.find((r) => r.categories.includes(c)))]);
-  $("filters").innerHTML = [...known, ...extra].map(([c, photo]) =>
-    `<button type="button" data-cat="${esc(c)}"><img src="${esc(src(photo))}" width="84" height="84" alt="">${esc(c)}</button>`).join("");
+  const known = CATEGORIES.filter((c) => c === "Усе" || used.delete(c));
+  $("filters").innerHTML = [...known, ...used].map((c) => `<button type="button" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
   showCategory("Усе");
 }
 $("filters").addEventListener("click", (e) => {
@@ -266,24 +285,24 @@ $("filters").addEventListener("click", (e) => {
 /* ---------- Cart ---------- */
 
 const KEY = "solodka-mimi-cart";
-let cart = []; // { row, qty }
+let cart = []; // { row, qty, wish }
 
 function saveCart() {
-  try { localStorage.setItem(KEY, JSON.stringify(cart.map(({ row, qty }) => [row.name, row.size, qty]))); } catch { /* private mode */ }
+  try { localStorage.setItem(KEY, JSON.stringify(cart.map(({ row, qty, wish }) => [row.name, row.size, qty, wish]))); } catch { /* private mode */ }
 }
 // Prices are always taken from the catalogue, never from the saved cart
 function restoreCart() {
   try {
-    cart = (JSON.parse(localStorage.getItem(KEY)) || []).map(([name, size, qty]) => {
+    cart = (JSON.parse(localStorage.getItem(KEY)) || []).map(([name, size, qty, wish]) => {
       const row = rows.find((r) => r.name === name && r.size === size);
-      return row && { row, qty: clampQty(qty, row.min) };
+      return row && { row, qty: clampQty(qty, row.min), wish: wish || "" };
     }).filter(Boolean);
   } catch { cart = []; }
 }
-function addToCart(row, qty) {
-  const line = cart.find((l) => l.row === row);
+function addToCart(row, qty, wish = "") {
+  const line = cart.find((l) => l.row === row && l.wish === wish);
   if (line) line.qty = clampQty(line.qty + qty, row.min);
-  else cart.push({ row, qty });
+  else cart.push({ row, qty, wish });
   $("thanks").hidden = true;
   drawCart();
 }
@@ -313,7 +332,7 @@ function drawCart() {
     const { row } = line;
     const li = document.createElement("li");
     li.innerHTML = `<img src="${esc(src(photoOf(row)))}" width="72" height="72" alt="">
-      <div class="line__name"><b>${esc(row.name)}</b><span>${esc(row.size)}</span></div>
+      <div class="line__name"><b>${esc(row.name)}</b><span>${esc(row.size)}</span>${line.wish ? `<span>Побажання: ${esc(line.wish)}</span>` : ""}</div>
       <div class="line__qty">${stepper(row, line.qty)}${row.min > 1 ? `<span>від ${row.min} шт.</span>` : ""}</div>
       <b class="line__sum">${lineSum(line)}</b>
       <button class="line__del" type="button" aria-label="Прибрати: ${esc(row.name)}">Прибрати</button>`;
@@ -406,7 +425,7 @@ form.addEventListener("submit", async (e) => {
   const where = { "Доставка по Рівному": f.address.value.trim(), "Нова пошта": `${f.city.value.trim()}, відділення ${f.branch.value.trim()}` }[way];
   await sendToTelegram([
     "Нове замовлення",
-    ...cart.map((l) => `${[l.row.name, l.row.size].filter(Boolean).join(", ")}: ${l.qty} шт., ${lineSum(l)}`),
+    ...cart.map((l) => `${[l.row.name, l.row.size].filter(Boolean).join(", ")}: ${l.qty} шт., ${lineSum(l)}${l.wish ? ` (побажання: ${l.wish})` : ""}`),
     `Разом: ${totals().text}`,
     `Ім’я: ${f.name.value.trim()}`,
     `Телефон: ${f.phone.value.trim()}`,
@@ -438,9 +457,7 @@ $("ask").addEventListener("click", () => {
   $("ask-thanks").hidden = true;
   dialog.showModal();
 });
-dialog.querySelector(".close").addEventListener("click", () => dialog.close());
 $("ask-thanks").querySelector("button").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 askForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!validate(askForm)) return;
@@ -452,6 +469,48 @@ askForm.addEventListener("submit", async (e) => {
   $("ask-thanks").focus();
 });
 
+/* ---------- Box builder ---------- */
+
+function startBuilder() {
+  const b = $("builder"), el = b.elements, submit = b.querySelector("[type=submit]");
+  const sizesOf = (name) => rows.filter((r) => r.name === name).map((row) => {
+    const [, cm, macarons] = row.size.match(/Діаметр (\d+) см(?:, (\d+) макарон)?/) || [];
+    return cm && { row, cm: Number(cm), macarons: Number(macarons) || 0 };
+  }).filter(Boolean);
+  const box = makeBox(document.querySelector(".box__stage"));
+  let current = null, cm = 30;
+
+  const update = () => {
+    const pair = BOX_PRODUCTS[el.kind.value];
+    const sizes = sizesOf(el.macaron.checked ? pair.macaron : pair.plain);
+    current = sizes.find((s) => s.cm === cm) || sizes[0];
+    if (!current) { $("builder").hidden = $("box").hidden = true; return; } // these products left the catalogue
+    cm = current.cm;
+    $("box-sizes").innerHTML = sizes.map((s) => `<label><input type="radio" name="cm" value="${s.cm}"${s === current ? " checked" : ""}><span>${s.cm}</span></label>`).join("");
+    const withMacaron = sizesOf(pair.macaron).find((s) => s.cm === cm);
+    $("box-macaron").textContent = withMacaron ? `Додати ${withMacaron.macarons} макарон` : "Додати макарон";
+    $("box-price").textContent = current.row.price ? money(current.row.price) : NO_PRICE;
+    submit.disabled = false;
+    box.show({ kind: el.kind.value, cm, macarons: current.macarons });
+  };
+  b.addEventListener("change", (e) => {
+    if (e.target.name === "cm") cm = Number(e.target.value);
+    update();
+    if (e.target.name === "cm") b.querySelector("[name=cm]:checked").focus({ preventScroll: true });
+  });
+  let timer;
+  b.addEventListener("submit", (e) => {
+    e.preventDefault();
+    addToCart(current.row, current.row.min, box.wish());
+    submit.textContent = "Додано";
+    $("live").textContent = `${current.row.name} додано в кошик`;
+    clearTimeout(timer);
+    timer = setTimeout(() => { submit.textContent = "У кошик"; }, 1600);
+  });
+  $("box-shuffle").addEventListener("click", () => box.shuffle());
+  update();
+}
+
 /* ---------- Start ---------- */
 
 loadCatalog().then((list) => {
@@ -459,6 +518,7 @@ loadCatalog().then((list) => {
   drawCatalog();
   restoreCart();
   drawCart();
+  startBuilder();
 }).catch((err) => {
   console.error(err);
   $("goods").removeAttribute("aria-busy");

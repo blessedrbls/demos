@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Old+Standard+TT:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -33,13 +33,48 @@
 
 <main>
   <section class="hero" id="start">
-    <div class="hero__text">
-      <h1>Солодка Мімі</h1>
-      <p>Зефірні букети з доставкою по Україні. Їх не треба поливати, але дуже хочеться з’їсти.</p>
-      <a class="btn" href="#catalog">Обрати букет</a>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>Солодка Мімі</h1>
+        <p>Зефірні букети й коробки з Рівного, з доставкою по Україні. Їх не треба поливати, але дуже хочеться з’їсти.</p>
+        <a class="btn btn--line" href="#catalog">Обрати букет</a>
+      </div>
+
+      <div class="box" id="box">
+        <div class="box__stage">
+          <div class="box__rim"></div>
+          <div class="box__layer"></div>
+        </div>
+        <p class="box__tip">Торкніться квітки, щоб замінити її. <button type="button" id="box-shuffle">Перемішати</button></p>
+      </div>
+
+      <form class="builder" id="builder">
+        <h2>Зберіть свою коробку</h2>
+        <fieldset><legend class="sr">Начинка</legend>
+          <div class="choice">
+            <label><input type="radio" name="kind" value="mix" checked><span>Мікс квітів</span></label>
+            <label><input type="radio" name="kind" value="tulips"><span>Тюльпани</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Діаметр, см</legend><div class="choice" id="box-sizes"></div></fieldset>
+        <label class="tick"><input type="checkbox" name="macaron" checked><span id="box-macaron">Додати макарон</span></label>
+        <div class="builder__buy">
+          <p aria-live="polite"><b id="box-price">…</b></p>
+          <button class="btn" type="submit" disabled>У кошик</button>
+        </div>
+        <small>Це ескіз: справжню композицію Марія складає вручну.</small>
+      </form>
     </div>
-    <img src="img/hero.webp" width="1100" height="1444" alt="Зефірний букет із рожевих і бузкових квітів" fetchpriority="high">
   </section>
+
+  <div class="facts">
+    <ul class="wrap">
+      <li>Замовляйте за 3-7 днів</li>
+      <li>Самовивіз: Рівне, вул. Біла</li>
+      <li>По Україні Новою поштою</li>
+      <li><a href="tel:+380986175984">098 617 59 84</a></li>
+    </ul>
+  </div>
 
   <section class="wrap" id="catalog" aria-labelledby="catalog-title">
     <h2 id="catalog-title">Каталог</h2>
@@ -163,6 +198,13 @@
 <a class="bar" id="bar" href="#order" hidden><span id="bar-count"></span><b id="bar-total"></b></a>
 <p class="sr" id="live" role="status"></p>
 
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-name">
+  <button class="close" type="button" aria-label="Закрити"></button>
+  <img id="zoom-img" width="900" height="900" alt="">
+  <p id="zoom-name"></p>
+  <div class="zoom__more" id="zoom-more"></div>
+</dialog>
+
 <dialog id="ask-dialog" aria-labelledby="ask-title">
   <form class="form" id="ask-form" novalidate>
     <button class="close" type="button" aria-label="Закрити"></button>
@@ -184,7 +226,8 @@
   </div>
 </dialog>
 
-<script src="source.js?v=1"></script>
-<script src="script.js?v=1"></script>
+<script src="source.js?v=2"></script>
+<script src="box.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
