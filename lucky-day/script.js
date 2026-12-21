@@ -262,8 +262,8 @@ function start(D) {
     box.innerHTML = `<p class="step__no">Крок ${i + 1} з ${l.length}</p><h3 tabindex="-1">${NAMES[S.step]}</h3>${view[S.step]()}${err("_")}`;
     if (key) (box.querySelector(key) || $("h3", box)).focus({ preventScroll: true });
     $("#prog").innerHTML = l.map((s, n) => {
-      const c = n % 4, cls = n === i ? "on now" : n < i ? "on done" : "";
-      return `<li><button type="button" data-go="${s}" aria-label="Крок ${n + 1}: ${NAMES[s]}" ${n === i ? 'aria-current="step"' : ""} ${n !== i && !reachable(s) ? "disabled" : ""}><svg class="${cls.replace("on ", "")}" viewBox="0 0 120 250" style="--c:${COLORS[c]};--cl:${LIGHT[c]}"><use href="#balloon"/></svg></button></li>`;
+      const cls = n === i ? "on now" : n < i ? "on done" : "";
+      return `<li><button type="button" data-go="${s}" aria-label="Крок ${n + 1}: ${NAMES[s]}" ${n === i ? 'aria-current="step"' : ""} ${n !== i && !reachable(s) ? "disabled" : ""}><svg class="${cls.replace("on ", "")}" viewBox="0 0 120 250" style="--c:${COLORS[0]};--cl:${LIGHT[0]}"><use href="#balloon"/></svg></button></li>`;
     }).join("");
     $$("#prog li").forEach((li, n) => n <= i && li.classList.add("on"));
     $("#back").hidden = i === 0;
@@ -307,8 +307,8 @@ function start(D) {
 
   /* ---------- page lists ---------- */
   const art = {
-    "mc-tape": `<svg viewBox="0 0 200 200"><path fill="#e5584c" d="M0 0h200v200H0z"/><path fill="#dcebfa" d="M38 82c4-34 30-42 66-40 38 2 58 16 58 48 2 40-8 70-56 72-46 2-74-22-68-80z"/><path fill="#b9d6f3" d="M42 120c30 14 86 16 119-8-4 32-20 48-55 50-36 1-58-12-64-42zM112 42c14 34 12 78-2 120l13-2c12-40 13-82 2-117z"/><path fill="#fff" d="M56 78c4-14 14-20 32-22l1 9c-13 2-20 7-24 16z"/><path fill="#f6cf3b" d="M136 128a34 34 0 1 0 .1 0zm0 19a15 15 0 1 1-.1 0z"/></svg>`,
-    "mc-slime": `<svg viewBox="0 0 200 200"><path fill="#7c4cbb" d="M0 0h200v200H0z"/><path fill="#8bd13f" d="M0 0h200v46c-8 26-20 10-24 42-3 26-20 26-22 2-2-26-14-28-20-6-8 30-2 58-6 78-4 18-24 18-27 0-4-26 4-56-8-76-9-14-19-4-22 14-4 22-22 20-24-2C44 66 14 84 0 50z"/><path fill="#b4e673" d="M18 18c34-8 70-6 96-2l-1 9c-30-4-62-4-93 3zM108 118c3 12 2 28 0 40l-6-1c2-12 2-26 0-38z"/></svg>`
+    "mc-tape": `<svg viewBox="0 0 200 200"><path fill="#d8c5f2" d="M0 0h200v200H0z"/><path fill="#f6f0fd" d="M38 82c4-34 30-42 66-40 38 2 58 16 58 48 2 40-8 70-56 72-46 2-74-22-68-80z"/><path fill="#b997e3" d="M42 120c30 14 86 16 119-8-4 32-20 48-55 50-36 1-58-12-64-42zM112 42c14 34 12 78-2 120l13-2c12-40 13-82 2-117z"/><path fill="#fff" d="M56 78c4-14 14-20 32-22l1 9c-13 2-20 7-24 16z"/><path fill="#5e2f9b" d="M136 128a34 34 0 1 0 .1 0zm0 19a15 15 0 1 1-.1 0z"/></svg>`,
+    "mc-slime": `<svg viewBox="0 0 200 200"><path fill="#d8c5f2" d="M0 0h200v200H0z"/><path fill="#7443b0" d="M0 0h200v46c-8 26-20 10-24 42-3 26-20 26-22 2-2-26-14-28-20-6-8 30-2 58-6 78-4 18-24 18-27 0-4-26 4-56-8-76-9-14-19-4-22 14-4 22-22 20-24-2C44 66 14 84 0 50z"/><path fill="#a57fd6" d="M18 18c34-8 70-6 96-2l-1 9c-30-4-62-4-93 3zM108 118c3 12 2 28 0 40l-6-1c2-12 2-26 0-38z"/></svg>`
   };
   $("#cast").innerHTML = D.heroes.map(h => `<li data-id="${h.id}" style="--c:${h.color};--w:${h.width}%"><div class="fig"><span><img src="${h.photo}" loading="lazy" alt="Аніматори в образах: ${h.name}"></span></div><div class="cap"><h3>${h.name}</h3><button class="link" type="button" data-want="${h.id}">Хочу цих героїв</button></div></li>`).join("");
   $("#menu-mc").insertAdjacentHTML("beforeend", D.masterclasses.map(m => {

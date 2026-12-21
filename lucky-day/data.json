@@ -23,14 +23,14 @@
     {"id": "grad-3", "place": "grad", "group": "", "name": "3 години", "minutes": 180, "price": 6000, "animators": 2, "heroes": true, "features": ["паперова вечірка", "глітер-тату або аквагрим", "ростовий мішка", "майстер-клас на вибір", "міні-квест або ігрова програма"], "includes": ["paper"], "choice": ["glitter", "aqua"], "masterclass": true, "kidsIncluded": 20, "extraKid": 200, "table": 250}
   ],
   "heroes": [
-    {"id": "hero-1", "name": "Супергерої", "photo": "img/hero-1.webp", "thumb": "img/hero-1-s.webp", "color": "#f6cf3b", "width": 94},
-    {"id": "hero-2", "name": "Подружки-протилежності", "photo": "img/hero-2.webp", "thumb": "img/hero-2-s.webp", "color": "#e5584c", "width": 98},
-    {"id": "hero-3", "name": "Принцеси", "photo": "img/hero-3.webp", "thumb": "img/hero-3-s.webp", "color": "#7c4cbb", "width": 100},
-    {"id": "hero-4", "name": "Цуценята-рятувальники", "photo": "img/hero-4.webp", "thumb": "img/hero-4-s.webp", "color": "#f6cf3b", "width": 98},
-    {"id": "hero-5", "name": "Єдинороги", "photo": "img/hero-5.webp", "thumb": "img/hero-5-s.webp", "color": "#5b9bea", "width": 100},
-    {"id": "hero-6", "name": "Неонові ігрові герої", "photo": "img/hero-6.webp", "thumb": "img/hero-6-s.webp", "color": "#7c4cbb", "width": 84},
-    {"id": "hero-7", "name": "Кіт і Сонечко", "photo": "img/hero-7.webp", "thumb": "img/hero-7-s.webp", "color": "#f6cf3b", "width": 100},
-    {"id": "hero-8", "name": "Шалені посіпаки", "photo": "img/hero-8.webp", "thumb": "img/hero-8-s.webp", "color": "#e5584c", "width": 124}
+    {"id": "hero-1", "name": "Супергерої", "photo": "img/hero-1.webp", "thumb": "img/hero-1-s.webp", "color": "#d8c5f2", "width": 94},
+    {"id": "hero-2", "name": "Подружки-протилежності", "photo": "img/hero-2.webp", "thumb": "img/hero-2-s.webp", "color": "#b997e3", "width": 98},
+    {"id": "hero-3", "name": "Принцеси", "photo": "img/hero-3.webp", "thumb": "img/hero-3-s.webp", "color": "#d8c5f2", "width": 100},
+    {"id": "hero-4", "name": "Цуценята-рятувальники", "photo": "img/hero-4.webp", "thumb": "img/hero-4-s.webp", "color": "#b997e3", "width": 98},
+    {"id": "hero-5", "name": "Єдинороги", "photo": "img/hero-5.webp", "thumb": "img/hero-5-s.webp", "color": "#d8c5f2", "width": 100},
+    {"id": "hero-6", "name": "Неонові ігрові герої", "photo": "img/hero-6.webp", "thumb": "img/hero-6-s.webp", "color": "#b997e3", "width": 84},
+    {"id": "hero-7", "name": "Кіт і Сонечко", "photo": "img/hero-7.webp", "thumb": "img/hero-7-s.webp", "color": "#d8c5f2", "width": 100},
+    {"id": "hero-8", "name": "Шалені посіпаки", "photo": "img/hero-8.webp", "thumb": "img/hero-8-s.webp", "color": "#b997e3", "width": 124}
   ],
   "services": [
     {"id": "bubbles", "kind": "bubbles", "kindName": "Бульбашкова дискотека", "name": "Бульбашкова дискотека", "note": "15 хв", "price": 600, "countable": false, "icon": "bubbles"},
