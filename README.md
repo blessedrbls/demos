@@ -10,3 +10,4 @@
 - [Olia Myrun pastry chef](https://blessedrbls.github.io/demos/olia-mirun/)
 - [KrasaPETa grooming](https://blessedrbls.github.io/demos/krasapeta/)
 - [Solodka Mimi marshmallow bouquets](https://blessedrbls.github.io/demos/solodka-mimi/)
+- [Lucky Day kids cafe and parties](https://blessedrbls.github.io/demos/lucky-day/)

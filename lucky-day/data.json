@@ -1,0 +1,54 @@
+{
+  "contacts": {"city":"Полтава","address":"вул. Соборності, 50","phone":"+380955653126","phoneText":"+380 95 565 31 26","open":"10:00","close":"21:00","instagram":"https://www.instagram.com/lucky_day_pl/"},
+  "playZone": {"price":200,"unit":"за весь час перебування","days":"Щодня, з понеділка по неділю","has":["батути","гірка"]},
+  "places": [
+    {"id": "cafe", "name": "У Lucky Day", "note": "Полтава, вул. Соборності, 50", "invite": "Lucky Day, вул. Соборності, 50", "icon": "cafe"},
+    {"id": "visit", "name": "Аніматори на виїзд", "note": "Герої приїдуть до вас", "invite": "Аніматори на виїзд", "icon": "car"},
+    {"id": "grad", "name": "Випускний із садочка", "note": "До 20 дітей, 2 аніматори", "invite": "Випускний із садочка", "icon": "cap"}
+  ],
+  "programs": [
+    {"id": "cafe-1", "place": "cafe", "group": "Пакети", "name": "1 година", "minutes": 60, "price": 2200, "animators": 2, "heroes": true, "features": ["2 персонажі", "ігри", "флешмоб", "музичний супровід"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "cafe-1-5", "place": "cafe", "group": "Пакети", "name": "1,5 години", "minutes": 90, "price": 2600, "animators": 2, "heroes": true, "features": ["2 персонажі", "ігри", "флешмоб", "музичний супровід", "глітер-тату"], "includes": ["glitter"], "choice": [], "masterclass": false},
+    {"id": "cafe-2", "place": "cafe", "group": "Пакети", "name": "2 години", "minutes": 120, "price": 4000, "animators": 2, "heroes": true, "features": ["2 персонажі", "ігри", "флешмоб", "музичний супровід", "глітер-тату або аквагрим", "майстер-клас"], "includes": [], "choice": ["glitter", "aqua"], "masterclass": true},
+    {"id": "cafe-3", "place": "cafe", "group": "Пакети", "name": "3 години", "minutes": 180, "price": 5500, "animators": 2, "heroes": true, "features": ["2 персонажі", "ігри", "флешмоб", "музичний супровід", "глітер-тату або аквагрим", "майстер-клас", "піньята", "паперова дискотека"], "includes": ["pinata", "paper"], "choice": ["glitter", "aqua"], "masterclass": true},
+    {"id": "hi-express", "place": "cafe", "group": "Привітання", "name": "Експрес", "minutes": 20, "price": 600, "animators": 1, "heroes": true, "features": ["20 хвилин", "1 аніматор"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "hi-standard", "place": "cafe", "group": "Привітання", "name": "Стандарт", "minutes": 60, "price": 1200, "animators": 1, "heroes": true, "features": ["1 година", "1 аніматор"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "hi-bear", "place": "cafe", "group": "Привітання", "name": "Ростовий мішка", "minutes": 15, "price": 1000, "animators": 0, "heroes": false, "features": ["15 хвилин"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "hi-show", "place": "cafe", "group": "Привітання", "name": "Шоу «Хто зверху»", "minutes": 90, "price": 3000, "animators": 2, "heroes": false, "features": ["1,5 години", "2 ведучі"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "visit-express", "place": "visit", "group": "", "name": "Експрес", "minutes": null, "price": 1200, "animators": 2, "heroes": true, "features": ["2 аніматори"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "visit-1", "place": "visit", "group": "", "name": "1 година", "minutes": 60, "price": 1800, "animators": 2, "heroes": true, "features": ["2 аніматори"], "includes": [], "choice": [], "masterclass": false},
+    {"id": "visit-2", "place": "visit", "group": "", "name": "2 години", "minutes": 120, "price": 3400, "animators": 2, "heroes": true, "features": ["майстер-клас"], "includes": [], "choice": [], "masterclass": true},
+    {"id": "grad-1-5", "place": "grad", "group": "", "name": "1,5 години", "minutes": 90, "price": 4000, "animators": 2, "heroes": true, "features": ["бульбашкова дискотека", "глітер-тату або аквагрим", "ігри"], "includes": ["bubbles"], "choice": ["glitter", "aqua"], "masterclass": false, "kidsIncluded": 20, "extraKid": 200, "table": 250},
+    {"id": "grad-2", "place": "grad", "group": "", "name": "2 години", "minutes": 120, "price": 5000, "animators": 2, "heroes": true, "features": ["паперова вечірка", "глітер-тату або аквагрим", "ростовий мішка", "міні-дискотека"], "includes": ["paper"], "choice": ["glitter", "aqua"], "masterclass": false, "kidsIncluded": 20, "extraKid": 200, "table": 250},
+    {"id": "grad-3", "place": "grad", "group": "", "name": "3 години", "minutes": 180, "price": 6000, "animators": 2, "heroes": true, "features": ["паперова вечірка", "глітер-тату або аквагрим", "ростовий мішка", "майстер-клас на вибір", "міні-квест або ігрова програма"], "includes": ["paper"], "choice": ["glitter", "aqua"], "masterclass": true, "kidsIncluded": 20, "extraKid": 200, "table": 250}
+  ],
+  "heroes": [
+    {"id": "hero-1", "name": "Супергерої", "photo": "img/hero-1.webp", "thumb": "img/hero-1-s.webp", "color": "#f6cf3b", "width": 94},
+    {"id": "hero-2", "name": "Подружки-протилежності", "photo": "img/hero-2.webp", "thumb": "img/hero-2-s.webp", "color": "#e5584c", "width": 98},
+    {"id": "hero-3", "name": "Принцеси", "photo": "img/hero-3.webp", "thumb": "img/hero-3-s.webp", "color": "#7c4cbb", "width": 100},
+    {"id": "hero-4", "name": "Цуценята-рятувальники", "photo": "img/hero-4.webp", "thumb": "img/hero-4-s.webp", "color": "#f6cf3b", "width": 98},
+    {"id": "hero-5", "name": "Єдинороги", "photo": "img/hero-5.webp", "thumb": "img/hero-5-s.webp", "color": "#5b9bea", "width": 100},
+    {"id": "hero-6", "name": "Неонові ігрові герої", "photo": "img/hero-6.webp", "thumb": "img/hero-6-s.webp", "color": "#7c4cbb", "width": 84},
+    {"id": "hero-7", "name": "Кіт і Сонечко", "photo": "img/hero-7.webp", "thumb": "img/hero-7-s.webp", "color": "#f6cf3b", "width": 100},
+    {"id": "hero-8", "name": "Шалені посіпаки", "photo": "img/hero-8.webp", "thumb": "img/hero-8-s.webp", "color": "#e5584c", "width": 124}
+  ],
+  "services": [
+    {"id": "bubbles", "kind": "bubbles", "kindName": "Бульбашкова дискотека", "name": "Бульбашкова дискотека", "note": "15 хв", "price": 600, "countable": false, "icon": "bubbles"},
+    {"id": "glitter", "kind": "glitter", "kindName": "Глітер-тату", "name": "Глітер-тату", "note": "", "price": 100, "countable": true, "icon": "tattoo"},
+    {"id": "aqua-half", "kind": "aqua", "kindName": "Аквагрим", "name": "Аквагрим на пів обличчя", "note": "", "price": 150, "countable": true, "icon": "face"},
+    {"id": "aqua-full", "kind": "aqua", "kindName": "Аквагрим", "name": "Аквагрим на все обличчя", "note": "", "price": 200, "countable": true, "icon": "face"},
+    {"id": "pinata-confetti", "kind": "pinata", "kindName": "Піньята", "name": "Піньята з конфеті", "note": "", "price": 600, "countable": false, "icon": "pinata"},
+    {"id": "pinata-candy", "kind": "pinata", "kindName": "Піньята", "name": "Піньята з цукерками", "note": "", "price": 800, "countable": false, "icon": "pinata"},
+    {"id": "paper", "kind": "paper", "kindName": "Паперова вечірка", "name": "Паперова вечірка", "note": "30 хв", "price": 1800, "countable": false, "icon": "paper"},
+    {"id": "light", "kind": "light", "kindName": "Картина світлом", "name": "Картина світлом", "note": "15 хв", "price": 3000, "countable": false, "icon": "light"}
+  ],
+  "masterclasses": [
+    {"id": "mc-water", "name": "Водяні іграшки", "price": 100, "icon": "water", "photo": "img/mk-water.webp", "photoAfter": ""},
+    {"id": "mc-fluffy", "name": "Пухнасті іграшки", "price": 100, "icon": "fluffy", "photo": "img/mk-puhnasti.webp", "photoAfter": ""},
+    {"id": "mc-gypsum", "name": "Гіпсові фігурки", "price": 100, "icon": "gypsum", "photo": "img/mk-gips-2.webp", "photoAfter": "img/mk-gips.webp"},
+    {"id": "mc-keychain", "name": "Брелоки", "price": 120, "icon": "keychain", "photo": "img/mk-brelok.webp", "photoAfter": ""},
+    {"id": "mc-shopper", "name": "Розпис шопера", "price": 120, "icon": "shopper", "photo": "img/mk-shopper-2.webp", "photoAfter": "img/mk-shopper.webp"},
+    {"id": "mc-tape", "name": "Іграшка-антистрес зі скотчу", "price": 150, "icon": "tape", "photo": "", "photoAfter": ""},
+    {"id": "mc-slime", "name": "Слайми", "price": 150, "icon": "slime", "photo": "", "photoAfter": ""}
+  ]
+}
