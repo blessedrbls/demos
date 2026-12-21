@@ -196,10 +196,10 @@ function start(D) {
   const kidsBox = label => `<div class="kids"><span>${label}</span><div class="count"><button class="sq" type="button" data-kids="-1" aria-label="Менше дітей" ${S.kids <= 1 ? "disabled" : ""}>${icon("minus")}</button><b>${S.kids}</b><button class="sq" type="button" data-kids="1" aria-label="Більше дітей" ${S.kids >= 99 ? "disabled" : ""}>${icon("plus")}</button></div></div>`;
 
   const view = {
-    place: () => `<div class="opts">${D.places.map(p => `<button type="button" class="opt" data-place="${p.id}" ${on(S.place === p.id)}>${icon(p.icon)}<span><b>${p.name}</b><small>${p.note}</small></span></button>`).join("")}</div>`,
+    place: () => `<div class="opts">${D.places.map(p => `<button type="button" class="opt" data-place="${p.id}" ${on(S.place === p.id)}><b>${p.name}</b><small>${p.note}</small></button>`).join("")}</div>`,
     program: () => {
       const list = D.programs.filter(p => p.place === S.place), groups = [...new Set(list.map(p => p.group))];
-      return groups.map(g => `${g ? `<h4>${g}</h4>` : ""}<div class="opts">${list.filter(p => p.group === g).map(p => `<button type="button" class="opt" data-program="${p.id}" ${on(S.program === p.id)}><span><b>${p.name}</b><small>${p.features.join(", ")}</small></span><em>${uah(p.price)}</em></button>`).join("")}</div>`).join("")
+      return groups.map(g => `${g ? `<h4>${g}</h4>` : ""}<div class="opts">${list.filter(p => p.group === g).map(p => `<button type="button" class="opt" data-program="${p.id}" ${on(S.program === p.id)}><b>${p.name}</b><i></i><em>${uah(p.price)}</em><small>${p.features.join(", ")}</small></button>`).join("")}</div>`).join("")
         + (grad() ? `<p class="tiny">До 20 дітей. Кожна додаткова дитина 200 грн. Оплата стола 250 грн, вона вже додана до суми.</p>` : "");
     },
     hero: () => `${program()?.animators === 1 ? `<p class="step__hint">У цій програмі один аніматор. Оберіть пару, а кого саме з неї чекаєте, напишіть у коментарі.</p>` : ""}
@@ -307,25 +307,25 @@ function start(D) {
 
   /* ---------- page lists ---------- */
   const art = {
-    "mc-tape": `<svg viewBox="0 0 200 200"><path fill="#f3e9fe" d="M0 0h200v200H0z"/><path fill="#cfe2fa" stroke="#3f7fd9" stroke-width="5" stroke-linejoin="round" d="M46 74c0-26 24-32 54-32s54 6 54 32v52c0 26-24 34-54 34s-54-8-54-34z"/><path fill="none" stroke="#fffefb" stroke-width="7" stroke-linecap="round" d="M60 78c2-14 14-20 30-21M60 92v10"/><path fill="none" stroke="#8fb8ee" stroke-width="4" d="M47 128c30 12 76 12 106 0M128 44c12 30 12 80 2 112"/><path fill="#e5483d" d="M100 122c-26-16-15-34 0-21 15-13 26 5 0 21z"/><g fill="#2a1840"><circle cx="82" cy="84" r="6"/><circle cx="118" cy="84" r="6"/></g><g transform="rotate(-14 158 160)"><circle cx="158" cy="160" r="27" fill="#f6cf3b"/><circle cx="158" cy="160" r="12" fill="#f3e9fe"/><path fill="none" stroke="#eea337" stroke-width="4" d="M158 141a19 19 0 0 1 19 19"/></g></svg>`,
-    "mc-slime": `<svg viewBox="0 0 200 200"><path fill="#f6cf3b" d="M0 0h200v200H0z"/><path fill="#7443b0" d="M34 58c0-46 132-46 132 0v64c0 18-16 14-18 34s-22 18-24 0-16-14-18 4 0 32-14 32-10-20-14-36-14-8-18 0-26 2-26-24z"/><path fill="#9468c6" d="M46 62c2-30 58-36 82-26-26 2-56 14-64 42-3 12-18 6-18-16z"/><ellipse cx="66" cy="52" rx="13" ry="8" fill="#fff" opacity=".6" transform="rotate(-28 66 52)"/><g fill="#fffefb"><circle cx="82" cy="92" r="13"/><circle cx="122" cy="92" r="13"/></g><g fill="#2a1840"><circle cx="85" cy="94" r="6"/><circle cx="119" cy="94" r="6"/></g><path fill="none" stroke="#2a1840" stroke-width="5" stroke-linecap="round" d="M90 118c6 7 18 7 24 0"/></svg>`
+    "mc-tape": `<svg viewBox="0 0 200 200"><path fill="#e5584c" d="M0 0h200v200H0z"/><path fill="#dcebfa" d="M38 82c4-34 30-42 66-40 38 2 58 16 58 48 2 40-8 70-56 72-46 2-74-22-68-80z"/><path fill="#b9d6f3" d="M42 120c30 14 86 16 119-8-4 32-20 48-55 50-36 1-58-12-64-42zM112 42c14 34 12 78-2 120l13-2c12-40 13-82 2-117z"/><path fill="#fff" d="M56 78c4-14 14-20 32-22l1 9c-13 2-20 7-24 16z"/><path fill="#f6cf3b" d="M136 128a34 34 0 1 0 .1 0zm0 19a15 15 0 1 1-.1 0z"/></svg>`,
+    "mc-slime": `<svg viewBox="0 0 200 200"><path fill="#7c4cbb" d="M0 0h200v200H0z"/><path fill="#8bd13f" d="M0 0h200v46c-8 26-20 10-24 42-3 26-20 26-22 2-2-26-14-28-20-6-8 30-2 58-6 78-4 18-24 18-27 0-4-26 4-56-8-76-9-14-19-4-22 14-4 22-22 20-24-2C44 66 14 84 0 50z"/><path fill="#b4e673" d="M18 18c34-8 70-6 96-2l-1 9c-30-4-62-4-93 3zM108 118c3 12 2 28 0 40l-6-1c2-12 2-26 0-38z"/></svg>`
   };
-  $("#cast").innerHTML = D.heroes.map(h => `<li data-id="${h.id}" style="--c:${h.color};--w:${h.width}%"><div class="fig"><span><img src="${h.photo}" loading="lazy" alt="Аніматори в образах: ${h.name}"></span></div><div class="cap"><h3>${h.name}</h3><button class="btn" type="button" data-want="${h.id}">Хочу цих героїв</button></div></li>`).join("");
+  $("#cast").innerHTML = D.heroes.map(h => `<li data-id="${h.id}" style="--c:${h.color};--w:${h.width}%"><div class="fig"><span><img src="${h.photo}" loading="lazy" alt="Аніматори в образах: ${h.name}"></span></div><div class="cap"><h3>${h.name}</h3><button class="link" type="button" data-want="${h.id}">Хочу цих героїв</button></div></li>`).join("");
   $("#menu-mc").insertAdjacentHTML("beforeend", D.masterclasses.map(m => {
     const img = (s, c) => `<img ${c} src="${s}" width="320" height="320" loading="lazy" alt="${m.name}">`;
     const pic = m.photoAfter ? `<button type="button" class="mc__pic" data-paint aria-pressed="false" aria-label="Розфарбувати: ${m.name}">${img(m.photo, "")}${img(m.photoAfter, 'class="after"')}<em>Розфарбувати</em></button>`
       : `<div class="mc__pic">${m.photo ? img(m.photo, "") : art[m.id] || ""}</div>`;
     return `<div class="mc__i">${pic}<div class="mc__b"><p>${m.name}<b>${uah(m.price)}</b></p><button class="sq" type="button" data-add-mc="${m.id}"></button></div></div>`;
   }).join(""));
-  $("#menu-sv").innerHTML = D.services.map(s => `<li>${icon(s.icon)}<div>${s.name}${s.note ? `<small>${s.note}</small>` : ""}</div><span class="p">${uah(s.price)}</span><button class="sq" type="button" data-add-sv="${s.id}"></button></li>`).join("");
+  $("#menu-sv").innerHTML = D.services.map(s => `<li>${icon(s.icon)}<div>${s.name}${s.note ? `, ${s.note}` : ""}</div><i></i><span class="p">${uah(s.price)}</span><button class="sq" type="button" data-add-sv="${s.id}"></button></li>`).join("");
   const gl = D.programs.filter(p => p.place === "grad"), g0 = gl[0];
   $("#grad-lead").textContent = `До ${g0.kidsIncluded} дітей, ${g0.animators} аніматори. Кожна дитина понад ${g0.kidsIncluded}: ${g0.extraKid} грн. Оплата стола ${g0.table}\u00a0грн.`;
   $("#grad-list").innerHTML = gl.map(p => `<li><p class="grad__t">${p.name}</p><p>${p.features.join(", ").replace(/^./, c => c.toUpperCase())}</p><p class="grad__p">${uah(p.price)}</p><button class="btn" type="button" data-grad="${p.id}">Обрати</button></li>`).join("");
-  $("#play-price").textContent = D.playZone.price;
+  $("#play-price").textContent = uah(D.playZone.price);
   $("#play-note").textContent = `${D.playZone.unit}. ${D.playZone.days}.`;
 
   function syncLists() {
-    $$("#cast li").forEach(li => { const v = li.dataset.id === S.hero; li.classList.toggle("is-on", v); $("button", li).textContent = v ? "Ці герої у вашому святі" : "Хочу цих героїв"; });
+    $$("#cast li").forEach(li => { const v = li.dataset.id === S.hero; li.classList.toggle("is-on", v); $("button", li).textContent = v ? "Обрано для вашого свята" : "Хочу цих героїв"; });
     const set = (b, v, name) => { b.setAttribute("aria-pressed", v); b.setAttribute("aria-label", (v ? "Прибрати зі свята: " : "Додати до свята: ") + name); b.innerHTML = icon(v ? "check" : "plus"); };
     $$("[data-add-mc]").forEach(b => set(b, S.mc.includes(b.dataset.addMc) || freeMc() === b.dataset.addMc, by("masterclasses", b.dataset.addMc).name));
     $$("[data-add-sv]").forEach(b => { const s = by("services", b.dataset.addSv); set(b, !!S.sv[s.id] || included().includes(s.kind), s.name); });
