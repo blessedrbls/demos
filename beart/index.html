@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeArt, гончарна студія в Харкові</title>
+  <meta name="description" content="Майстер-класи з гончарства та ліплення в Харкові. Обери заняття, порахуй суму й залиш заявку.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3e4044">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="BeArt: за годину зробиш свою чашку">
+  <meta property="og:description" content="Гончарна студія в Харкові, Аерокосмічний проспект, 1.">
+  <meta property="og:image" content="https://blessedrbls.github.io/demos/beart/img/og.jpg">
+  <link rel="icon" href="img/icon.png" type="image/png">
+  <link rel="preload" href="data.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Underdog&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#workshops">До майстер-класів</a>
+
+<header class="top wrap">
+  <a class="top__logo" href="#top" aria-label="BeArt, на початок"><img src="img/logo.webp" width="56" height="56" alt="BeArt"></a>
+  <nav class="top__nav" aria-label="Меню">
+    <a href="#workshops">Майстер-класи</a>
+    <a href="#works">Роботи</a>
+    <a href="#reviews">Відгуки</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+  <a class="top__call" href="tel:+380500350027">050 035 00 27</a>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <h1 class="hero__title slabs" aria-label="За годину зробиш свою чашку"><span>За годину</span><span>зробиш</span><span>свою чашку</span></h1>
+  <img class="hero__photo cut" src="img/hero-hands.webp" srcset="img/hero-hands-m.webp 600w, img/hero-hands.webp 871w" sizes="(max-width:859px) 92vw, 520px" width="871" height="1164" fetchpriority="high" alt="Дві пари рук у глині тримають чашку на гончарному крузі">
+  <div class="hero__act">
+    <p class="hero__sub">Гончарна студія в Харкові</p>
+    <a class="btn" href="#workshops">Обрати майстер-клас</a>
+    <p class="rate" id="rate"></p>
+  </div>
+</section>
+
+<section class="shops" id="workshops">
+  <div class="wrap">
+    <h2 data-stamp>Обери майстер-клас</h2>
+    <div class="shops__grid" id="shops"><p class="wait">Завантажуємо майстер-класи</p></div>
+  </div>
+</section>
+
+<section class="ny" id="new-year" hidden>
+  <div class="ny__wire" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="slabs"><span id="ny-title"></span></h2>
+    <ul class="ny__list" id="ny"></ul>
+  </div>
+</section>
+
+<form id="form" novalidate hidden>
+<section class="calc" id="calc">
+  <div class="wrap calc__grid">
+    <div class="calc__pick">
+      <h2 class="slabs"><span>Порахуй суму</span></h2>
+      <fieldset class="list"><legend>Майстер-клас</legend><div id="pick"></div></fieldset>
+      <fieldset class="chips" id="opts"></fieldset>
+    </div>
+    <div class="scene">
+      <div class="scene__top">
+        <canvas id="wheel" role="img" aria-label="Глина на гончарному крузі набуває форми обраного виробу"></canvas>
+        <img id="scene-img" class="cut" alt="" hidden>
+        <p class="scene__tip" id="tip">Потягни глину вбік, і форма зміниться</p>
+      </div>
+      <div class="shelf">
+        <div class="faces" id="faces" aria-hidden="true"></div>
+        <div class="shelf__edge">
+          <span id="people-l">Скільки людей</span>
+          <div class="step" role="group" aria-labelledby="people-l">
+            <button type="button" id="less" aria-label="Менше людей"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500 17 9.500"/></svg></button>
+            <output id="people" aria-live="polite">1</output>
+            <button type="button" id="more" aria-label="Більше людей"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500 17 9.500M9.500 3l1 14"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="calc__sum">
+      <div id="decor"></div>
+      <div class="sum" aria-live="polite"><p id="sum-line"></p><b id="sum"></b></div>
+      <p class="sum__note" id="sum-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2 data-stamp id="book-h" tabindex="-1">Запишись</h2>
+    <div class="book__grid" id="book-app">
+      <div>
+        <h3 id="date-h">Дата</h3>
+        <div class="cal" id="cal" role="group" aria-labelledby="date-h"></div>
+        <p class="err" id="err-date" role="alert"></p>
+        <h3>Час</h3>
+        <div id="time"></div>
+        <p class="err" id="err-time" role="alert"></p>
+      </div>
+      <div>
+        <label class="f"><span>Ім'я</span><input id="in-name" name="name" autocomplete="name" maxlength="50" aria-describedby="err-name"></label>
+        <p class="err" id="err-name" role="alert"></p>
+        <label class="f"><span>Телефон</span><input id="in-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="050 000 00 00" aria-describedby="err-phone"></label>
+        <p class="err" id="err-phone" role="alert"></p>
+        <label class="f"><span>Коментар</span><textarea id="in-note" name="note" rows="3" maxlength="400"></textarea></label>
+        <p class="book__sum" id="book-sum"></p>
+        <button class="btn btn--ink" type="submit">Надіслати заявку</button>
+        <p class="book__note">Це заявка. Майстриня підтвердить час і вільні місця</p>
+      </div>
+    </div>
+    <div class="done" id="done" hidden></div>
+  </div>
+</section>
+</form>
+
+<section class="works" id="works">
+  <div class="wrap">
+    <h2 class="slabs"><span>Галерея робіт</span></h2>
+    <div class="works__wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="says" id="reviews">
+  <div class="wrap">
+    <h2 data-stamp>Відгуки Google</h2>
+    <div class="says__grid" id="says"></div>
+  </div>
+</section>
+
+<section class="know" id="know">
+  <div class="wrap know__grid">
+    <h2 class="slabs"><span>Важливо</span><span>знати</span></h2>
+    <div id="rules"></div>
+  </div>
+</section>
+
+<section class="where" id="contacts">
+  <div class="wrap where__grid">
+    <img class="cut" src="img/studio-wall.webp" width="653" height="1000" loading="lazy" alt="Стіна студії: руки з глечиком у чорній рамі, гірлянда й полиця з керамікою">
+    <div>
+      <h2 class="slabs"><span>Контакти</span></h2>
+      <div class="where__list" id="where"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap"><p>BeArt, гончарна студія, Харків</p><p>Демо сайту. Заявки нікуди не надсилаються.</p></footer>
+<noscript><p class="wrap">Щоб побачити ціни й записатися, увімкни JavaScript або зателефонуй: 050 035 00 27.</p></noscript>
+<script src="script.js" defer></script>
+</body>
+</html>
