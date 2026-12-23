@@ -4,6 +4,13 @@
   "rating": {"value": "4,8", "count": 76},
   "rules": {"moveHours": 24, "lateMinutes": 20},
   "closedDays": [1, 2, 3],
+  "glazes": [
+    {"id": "blue", "name": "Блакитна", "color": "#7f9be0"},
+    {"id": "caramel", "name": "Карамельна", "color": "#a8693f"},
+    {"id": "pink", "name": "Рожева", "color": "#dd7580"},
+    {"id": "white", "name": "Біла в крапку", "color": "#e6dfd0", "speck": true},
+    {"id": "black", "name": "Чорна в крапку", "color": "#1d1d20", "speck": true}
+  ],
   "workshops": [
     {
       "id": "wheel",
@@ -67,9 +74,9 @@
     }
   ],
   "gallery": [
-    {"img": "img/cups-hearts.webp", "w": 871, "h": 864, "alt": "Дві чашки з об'ємними сердечками, карамельна й рожева"},
-    {"img": "img/cup-blue.webp", "w": 653, "h": 834, "alt": "Кругла чашка в блакитній глазурі"},
-    {"img": "img/set-speckled.webp", "w": 871, "h": 864, "alt": "Набір посуду в крапку: склянки, вазочка, тарілки"},
+    {"img": "img/cups-hearts.webp", "glaze": "caramel", "w": 871, "h": 864, "alt": "Дві чашки з об'ємними сердечками, карамельна й рожева"},
+    {"img": "img/cup-blue.webp", "glaze": "blue", "w": 653, "h": 834, "alt": "Кругла чашка в блакитній глазурі"},
+    {"img": "img/set-speckled.webp", "glaze": "white", "w": 871, "h": 864, "alt": "Набір посуду в крапку: склянки, вазочка, тарілки"},
     {"img": "img/cup-raw.webp", "w": 871, "h": 1164, "alt": "Сира чашка з відбитком візерунка на столі студії"},
     {"img": "img/cup-zhyttia.webp", "w": 451, "h": 480, "alt": "Зелена чашка в горошок з написом Жити життя"},
     {"img": "img/stamp-pattern.webp", "w": 571, "h": 720, "alt": "На чашку наносять візерунок різьбленим валиком"},

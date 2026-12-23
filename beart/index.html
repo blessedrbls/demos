@@ -13,11 +13,11 @@
   <meta property="og:description" content="Гончарна студія в Харкові, Аерокосмічний проспект, 1.">
   <meta property="og:image" content="https://blessedrbls.github.io/demos/beart/img/og.jpg">
   <link rel="icon" href="img/icon.png" type="image/png">
-  <link rel="preload" href="data.json" as="fetch" crossorigin>
+  <link rel="preload" href="data.json?v=2" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Underdog&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#workshops">До майстер-класів</a>
@@ -63,16 +63,17 @@
 <section class="calc" id="calc">
   <div class="wrap calc__grid">
     <div class="calc__pick">
-      <h2 class="slabs"><span>Порахуй суму</span></h2>
+      <h2 class="slabs"><span>Зліпи</span><span>й порахуй</span></h2>
       <fieldset class="list"><legend>Майстер-клас</legend><div id="pick"></div></fieldset>
       <fieldset class="chips" id="opts"></fieldset>
     </div>
-    <div class="scene">
+    <div class="scene" id="stage">
       <div class="scene__top">
         <canvas id="wheel" role="img" aria-label="Глина на гончарному крузі набуває форми обраного виробу"></canvas>
         <img id="scene-img" class="cut" alt="" hidden>
         <p class="scene__tip" id="tip">Потягни глину вбік, і форма зміниться</p>
       </div>
+      <fieldset class="glazes" id="glazes"><legend>Приміряй глазур</legend></fieldset>
       <div class="shelf">
         <div class="faces" id="faces" aria-hidden="true"></div>
         <div class="shelf__edge">
@@ -155,6 +156,6 @@
 
 <footer class="foot wrap"><p>BeArt, гончарна студія, Харків</p><p>Демо сайту. Заявки нікуди не надсилаються.</p></footer>
 <noscript><p class="wrap">Щоб побачити ціни й записатися, увімкни JavaScript або зателефонуй: 050 035 00 27.</p></noscript>
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>
