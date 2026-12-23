@@ -342,7 +342,7 @@ const Wheel = (() => {
   };
 })();
 
-fetch("data.json?v=2").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(start).catch(e => {
+fetch("data.json?v=3").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(start).catch(e => {
   console.error(e);
   $("#shops").innerHTML = `<p>Не вдалося завантажити майстер-класи. Зателефонуй нам: <a href="tel:+380500350027">050 035 00 27</a></p>`;
 });
@@ -374,7 +374,7 @@ function start(D) {
     $("#new-year").hidden = false;
     $("#ny-title").textContent = D.newYear.title; stamp($("#ny-title"));
     $("#ny").innerHTML = list.filter(w => w.newYear).map(w => `<li><img class="ny__pic cut" src="${w.img}" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.alt)}">
-      <div><h3>${esc(w.name)}</h3><p>${w.facts.join(". ")}</p><p class="ny__price">${uah(w.price.perPerson)}</p><a class="link" href="#calc" data-pick="${w.id}">Обрати<span class="vh">: ${esc(w.name)}</span></a></div></li>`).join("");
+      <div><h3>${esc(w.name)}</h3><p>${w.facts.join(". ")}</p><p class="ny__price">${uah(w.price.perPerson)}${w.price.unit ? ` <small>${w.price.unit}</small>` : ""}</p><a class="link" href="#calc" data-pick="${w.id}">Обрати<span class="vh">: ${esc(w.name)}</span></a></div></li>`).join("");
   }
 
   // photos keep their proportions, every row is filled edge to edge
@@ -559,7 +559,7 @@ function start(D) {
     box.innerHTML = `<div><h3>Дякуємо, ${esc(name)}!</h3><p>${esc(w.name)}: ${esc(when)}.</p><p>Це заявка. Майстриня підтвердить час і вільні місця</p><button class="link" type="button" id="again">Заповнити ще одну заявку</button></div>
       <div><p class="done__cap">Приклад: так заявка приходить вам</p>
       <div class="tg"><div class="tg__top"><img src="img/logo.webp" width="40" height="40" alt=""><span>BeArt, заявки<small>бот</small></span></div>
-      <div class="tg__chat"><div class="tg__msg">${shot ? `<img class="tg__shot" src="${shot}" width="640" height="640" alt="Виріб, який клієнт зліпив на сайті">` : ""}<b>Нова заявка</b>${lines.map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("")}<time>${at}</time></div><div id="kb" aria-live="polite"></div></div></div></div>`;
+      <div class="tg__chat"><div class="tg__msg">${shot ? `<img class="tg__shot" src="${shot}" width="640" height="640" alt="Виріб, який клієнт зліпив на сайті">` : ""}<b>Нова заявка</b>${lines.map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("")}${w.id === "wheel" ? "<p>Випал і глазур окремо</p>" : ""}<time>${at}</time></div><div id="kb" aria-live="polite"></div></div></div></div>`;
     const kb = $("#kb"), ask = () => kb.innerHTML = `<div class="tg__kb"><button type="button" data-a="прийнято">Прийняти</button><button type="button" data-a="відхилено">Відхилити</button></div>`;
     ask();
     kb.addEventListener("click", ev => {
